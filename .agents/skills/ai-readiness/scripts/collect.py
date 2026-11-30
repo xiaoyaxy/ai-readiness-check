@@ -286,7 +286,8 @@ def collect_evidence(repo_input: str, out_dir: Path, repo_name_override: Optiona
             if is_test_file(rel):
                 test_files += 1
                 if len(sample_tests) < 10:
-                    sample_tests.append({"path": rel, "lines": lcount})
+                    ln, qt = first_non_empty_line(repo_dir / rel)
+                    sample_tests.append({"path": rel, "lines": lcount, "line": ln, "quote": qt})
             else:
                 source_files += 1
                 lang = SOURCE_EXT_LANG[ext]
@@ -296,7 +297,10 @@ def collect_evidence(repo_input: str, out_dir: Path, repo_name_override: Optiona
                     large_source_files += 1
 
     file_line_counts.sort(reverse=True)
-    largest_files = [{"path": rel, "lines": lc} for lc, rel in file_line_counts[:5]]
+    largest_files = []
+    for lc, rel in file_line_counts[:5]:
+        ln, qt = first_non_empty_line(repo_dir / rel)
+        largest_files.append({"path": rel, "lines": lc, "line": ln, "quote": qt})
     total_lang = sum(lang_counts.values())
     languages = (
         {k: round(v / total_lang, 3) for k, v in sorted(lang_counts.items(), key=lambda kv: kv[1], reverse=True)[:8]}

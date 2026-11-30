@@ -464,7 +464,7 @@ def build_script_checks(stats: Dict[str, Any], found: Dict[str, Any], searched: 
     tst_n = stats["test_files"]
     ratio = stats["test_to_source_ratio"]
     sample_tests = stats.get("sample_test_files", [])
-    b1_ev = [{"path": t["path"], "line": 1, "quote": f"测试文件（{t['lines']} 行）"} for t in sample_tests[:2]]
+    b1_ev = [{"path": t["path"], "line": int(t.get("line", 1)), "quote": str(t.get("quote", ""))[:200]} for t in sample_tests[:2]]
     if src_n == 0:
         put("B1", "na", [], ["test/", "tests/", "*_test.*", "*.spec.*"], "未检测到源码文件，无法计算测试文件占比。")
     elif ratio >= 0.2:
@@ -519,7 +519,7 @@ def build_script_checks(stats: Dict[str, Any], found: Dict[str, Any], searched: 
     large_n = stats["large_source_files_over_1000"]
     large_ratio = stats["large_source_ratio"]
     largest = stats.get("largest_files", [])
-    d4_ev = [{"path": x["path"], "line": 1, "quote": f"共 {x['lines']} 行"} for x in largest[:3]]
+    d4_ev = [{"path": x["path"], "line": int(x.get("line", 1)), "quote": str(x.get("quote", ""))[:200]} for x in largest[:3]]
     if src_n == 0:
         put("D4", "na", [], [], "未检测到源码文件。")
     elif large_ratio < 0.02:
