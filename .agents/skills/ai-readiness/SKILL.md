@@ -112,15 +112,17 @@ python3 <SKILL_DIR>/scripts/validate.py \
 
 ### 第 4 步：生成 `AGENTS.md` 草稿（或补充建议）
 
-写入 `<OUT_DIR>/<slug>/drafts/AGENTS.md`：
-- **当仓库尚未有智能体说明文件（`A1` 为 `fail`）**：生成一份 `AGENTS.md` 草稿，包含 6 个部分：
-  1. 项目是什么
-  2. 目录地图
-  3. 构建、测试与检查命令
-  4. 代码约定
-  5. 不要随意修改的区域
-  6. 提交前检查清单
-- **当仓库已有说明文件（`A1` 为 `pass`）**：不要覆盖生成新文件，改为在 `<OUT_DIR>/<slug>/drafts/AGENTS.md` 输出一份「现有说明文件补充建议」，指出已有文件位置及缺失条目。
+先用草稿生成脚本产出 100% 可溯源的基础草稿（若 `A1` 为 `pass` 会自动切换为「补充建议」模式），再结合你读到的真实文档证据润色（不编造任何未见于仓库的命令或规则）：
+
+```bash
+python3 <SKILL_DIR>/scripts/draft_scaffold.py \
+  --evidence <OUT_DIR>/<slug>/evidence.json \
+  --assessment <OUT_DIR>/<slug>/assessment.json
+```
+
+草稿写入 `<OUT_DIR>/<slug>/drafts/AGENTS.md`，须遵守以下规则：
+- **当仓库尚未有智能体说明文件（`A1` 为 `fail`）**：包含 6 个部分（项目简介、目录地图、构建/测试/检查命令、代码约定、不要随意修改的区域、提交前检查清单）。
+- **当仓库已有说明文件（`A1` 为 `pass`）**：不要覆盖生成新文件，改为输出「现有说明文件补充建议」，指出已有文件位置及缺失条目。
 - **可溯源规则**：
   - 每一条具体事实或命令后必须附 HTML 注释标明来源，例如 `<!-- 来源：package.json 的 scripts.test -->` 或 `<!-- 来源：README.md:24 -->`。
   - 仓库里查不到的信息必须写 `待补充`，严禁编造命令或规则。
