@@ -1,0 +1,17 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+
+# OS & Editors
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Local secrets & temporary runs
+.env
+.env.*
+!.env.example
+tmp/
+*.tmp
