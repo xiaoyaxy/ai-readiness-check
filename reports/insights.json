@@ -1,0 +1,5 @@
+[
+  "高工程成熟度不等于 AI 就绪：pallets/flask、pmndrs/zustand 与 spring-petclinic 的测试、文档和环境条件都比较扎实，但因缺少面向智能体的专用说明（维度 A 均低于 40 分警戒线），整体仍停留在「起步」。",
+  "AI 原生维护已明显拉开差距：modelcontextprotocol/python-sdk 同时维护 AGENTS.md（含定向单测模板、100% 覆盖率门槛与禁区）与可复用技能目录，综合得分 89 分达到「就绪」。",
+  "国内常见存量后台系统（如 elunez/eladmin）的瓶颈不仅在说明文件，更在于缺少自动化测试、CI 与本地一键依赖环境，导致智能体改动缺乏自检闭环。"
+]

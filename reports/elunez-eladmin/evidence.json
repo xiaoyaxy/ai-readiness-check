@@ -1,0 +1,734 @@
+{
+  "schema_version": "1.0",
+  "repo": {
+    "name": "elunez/eladmin",
+    "slug": "elunez-eladmin",
+    "url": "https://github.com/elunez/eladmin",
+    "commit": "646c58c30f2e9aecf998b054f05f4d9ba0008995",
+    "collected_at": "2026-12-01T17:56:14+09:00"
+  },
+  "stats": {
+    "files": 305,
+    "source_files": 271,
+    "test_files": 5,
+    "test_to_source_ratio": 0.0185,
+    "large_source_files_over_1000": 0,
+    "large_source_ratio": 0.0,
+    "languages": {
+      "Java": 0.993,
+      "SQL": 0.007
+    },
+    "largest_files": [
+      {
+        "path": "sql/eladmin.sql",
+        "lines": 848,
+        "line": 1,
+        "quote": "/*"
+      },
+      {
+        "path": "eladmin-common/src/main/java/me/zhengjie/utils/RedisUtils.java",
+        "lines": 809,
+        "line": 1,
+        "quote": "/*"
+      },
+      {
+        "path": "eladmin-system/src/main/java/me/zhengjie/modules/maint/service/impl/DeployServiceImpl.java",
+        "lines": 434,
+        "line": 1,
+        "quote": "/*"
+      },
+      {
+        "path": "eladmin-common/src/main/java/me/zhengjie/utils/FileUtil.java",
+        "lines": 428,
+        "line": 1,
+        "quote": "/*"
+      },
+      {
+        "path": "eladmin-generator/src/main/java/me/zhengjie/utils/GenUtil.java",
+        "lines": 422,
+        "line": 1,
+        "quote": "/*"
+      }
+    ],
+    "sample_test_files": [
+      {
+        "path": "eladmin-common/src/test/java/me/zhengjie/utils/DateUtilsTest.java",
+        "lines": 26,
+        "line": 1,
+        "quote": "package me.zhengjie.utils;"
+      },
+      {
+        "path": "eladmin-common/src/test/java/me/zhengjie/utils/EncryptUtilsTest.java",
+        "lines": 33,
+        "line": 1,
+        "quote": "package me.zhengjie.utils;"
+      },
+      {
+        "path": "eladmin-common/src/test/java/me/zhengjie/utils/FileUtilTest.java",
+        "lines": 36,
+        "line": 1,
+        "quote": "package me.zhengjie.utils;"
+      },
+      {
+        "path": "eladmin-common/src/test/java/me/zhengjie/utils/StringUtilsTest.java",
+        "lines": 48,
+        "line": 1,
+        "quote": "package me.zhengjie.utils;"
+      },
+      {
+        "path": "eladmin-system/src/test/java/me/zhengjie/EladminSystemApplicationTests.java",
+        "lines": 16,
+        "line": 1,
+        "quote": "package me.zhengjie;"
+      }
+    ]
+  },
+  "found": {
+    "agent_instructions": [],
+    "commands": {
+      "pom.xml": [
+        "mvn test",
+        "mvn package",
+        "mvn verify",
+        "mvn compile"
+      ]
+    },
+    "command_verification": {
+      "matched": [],
+      "unmatched": []
+    },
+    "multimodule": {
+      "is_multimodule": true,
+      "signals": [
+        {
+          "path": "pom.xml",
+          "line": 10,
+          "quote": "<modules>"
+        }
+      ],
+      "sub_instructions": []
+    },
+    "static_analysis": [],
+    "formatters": [],
+    "local_hooks": [],
+    "ci": [],
+    "coverage_thresholds": [],
+    "security_scanners": [],
+    "gitignore_env": [],
+    "review_rules": [],
+    "agent_permissions": [],
+    "readmes": [
+      {
+        "path": "README.md",
+        "lines": 137
+      }
+    ],
+    "arch_docs": [],
+    "generated_markers": [],
+    "generated_or_vendor_signals": [],
+    "contributing_docs": [],
+    "manifests": [
+      "pom.xml",
+      "eladmin-common/pom.xml",
+      "eladmin-generator/pom.xml",
+      "eladmin-logging/pom.xml",
+      "eladmin-system/pom.xml",
+      "eladmin-tools/pom.xml"
+    ],
+    "lockfiles": [],
+    "toolchain_pins": [
+      {
+        "path": "pom.xml",
+        "line": 31,
+        "quote": "<java.version>1.8</java.version>"
+      }
+    ],
+    "containers": [],
+    "config_examples": [],
+    "reusable_skills": [],
+    "scoped_rules": [],
+    "agent_hooks": [],
+    "mcp_configs": [],
+    "spec_templates": []
+  },
+  "searched": {
+    "agent_instructions": [
+      "AGENTS.md",
+      "CLAUDE.md",
+      "GEMINI.md",
+      ".github/copilot-instructions.md",
+      ".cursorrules",
+      ".windsurfrules",
+      ".clinerules",
+      ".agents/AGENTS.md",
+      ".cursor/rules/",
+      ".github/instructions/",
+      ".claude/rules/",
+      ".agents/rules/"
+    ],
+    "static_analysis": [
+      "eslint*",
+      "biome.json",
+      "tsconfig.json(strict)",
+      "ruff.toml",
+      ".flake8",
+      "mypy.ini",
+      "pyrightconfig.json",
+      "pyproject.toml",
+      ".golangci.yml",
+      "checkstyle.xml",
+      "spotbugs"
+    ],
+    "formatters": [
+      ".prettierrc*",
+      "biome.json",
+      ".editorconfig",
+      "pyproject.toml(black/isort/ruff.format)",
+      "rustfmt.toml",
+      "spotless"
+    ],
+    "local_hooks": [
+      ".pre-commit-config.yaml",
+      ".husky/*",
+      "lefthook.yml",
+      "package.json(husky/lint-staged)"
+    ],
+    "ci": [
+      ".github/workflows/*.yml",
+      ".gitlab-ci.yml",
+      "Jenkinsfile",
+      ".circleci/config.yml",
+      "azure-pipelines.yml"
+    ],
+    "coverage_thresholds": [
+      "codecov.yml",
+      ".coveragerc",
+      "pyproject.toml",
+      "jest/vitest.config.*",
+      "pom.xml/build.gradle(jacoco)",
+      ".github/workflows/*"
+    ],
+    "security_scanners": [
+      ".github/dependabot.yml",
+      "renovate.json",
+      "codeql",
+      ".gitleaks.toml",
+      ".gitignore(.env)"
+    ],
+    "review_rules": [
+      "CODEOWNERS",
+      ".github/CODEOWNERS",
+      ".github/pull_request_template.md",
+      ".github/PULL_REQUEST_TEMPLATE/*"
+    ],
+    "agent_permissions": [
+      ".claude/settings.json",
+      ".codex/config.toml",
+      ".gemini/settings.json",
+      "opencode.json"
+    ],
+    "arch_docs": [
+      "ARCHITECTURE.md",
+      "DESIGN.md",
+      "docs/**/*.md",
+      "adr/**",
+      "rfcs/**"
+    ],
+    "generated_markers": [
+      ".gitattributes",
+      ".cursorignore",
+      ".claudeignore",
+      ".aiignore"
+    ],
+    "contributing_docs": [
+      "CONTRIBUTING.md",
+      ".github/CONTRIBUTING.md",
+      "docs/CONTRIBUTING.md"
+    ],
+    "lockfiles": [
+      "Cargo.lock",
+      "Gemfile.lock",
+      "Package.resolved",
+      "Pipfile.lock",
+      "bun.lock",
+      "bun.lockb",
+      "composer.lock",
+      "flake.lock",
+      "go.sum",
+      "gradle.lockfile",
+      "mix.lock",
+      "package-lock.json",
+      "pdm.lock",
+      "pnpm-lock.yaml",
+      "poetry.lock",
+      "pubspec.lock",
+      "requirements.lock",
+      "uv.lock",
+      "yarn.lock"
+    ],
+    "toolchain_pins": [
+      ".go-version",
+      ".java-version",
+      ".mise.toml",
+      ".node-version",
+      ".nvmrc",
+      ".python-version",
+      ".ruby-version",
+      ".tool-versions",
+      "global.json",
+      "gradle/wrapper/gradle-wrapper.properties",
+      "gradlew",
+      "mise.toml",
+      "mvnw",
+      "rust-toolchain",
+      "rust-toolchain.toml",
+      "package.json(engines/packageManager)",
+      "pyproject.toml(requires-python)",
+      "go.mod",
+      "pom.xml"
+    ],
+    "containers": [
+      ".devcontainer/",
+      "docker-compose.yml",
+      "compose.yml",
+      "Dockerfile",
+      "flake.nix"
+    ],
+    "config_examples": [
+      ".env.example",
+      ".env.sample",
+      ".env.template",
+      "config.example.*",
+      "application-example.*"
+    ],
+    "reusable_skills": [
+      ".agents/skills/",
+      "skills/*/SKILL.md",
+      ".claude/skills/",
+      ".claude/commands/",
+      ".codex/skills/",
+      ".gemini/skills/",
+      ".cursor/commands/",
+      ".github/prompts/"
+    ],
+    "scoped_rules": [
+      "**/AGENTS.md",
+      "**/CLAUDE.md",
+      ".cursor/rules/*.mdc",
+      ".github/instructions/*.instructions.md",
+      ".claude/rules/"
+    ],
+    "agent_hooks": [
+      ".claude/settings.json(hooks)",
+      ".gemini/settings.json(hooks)",
+      ".cursor/hooks.json"
+    ],
+    "mcp_configs": [
+      ".mcp.json",
+      ".cursor/mcp.json",
+      ".vscode/mcp.json",
+      ".claude/mcp.json",
+      ".codex/config.toml(mcp_servers)",
+      ".gemini/settings.json(mcpServers)"
+    ],
+    "spec_templates": [
+      "specs/",
+      "openspec/",
+      ".spec/",
+      ".github/ISSUE_TEMPLATE/",
+      ".gitlab/issue_templates/"
+    ]
+  },
+  "script_checks": {
+    "A1": {
+      "id": "A1",
+      "status": "fail",
+      "method": "script",
+      "confidence": "high",
+      "evidence": [],
+      "searched": [
+        "AGENTS.md",
+        "CLAUDE.md",
+        "GEMINI.md",
+        ".github/copilot-instructions.md",
+        ".cursorrules",
+        ".windsurfrules",
+        ".clinerules",
+        ".agents/AGENTS.md",
+        ".cursor/rules/",
+        ".github/instructions/",
+        ".claude/rules/",
+        ".agents/rules/"
+      ],
+      "note": "未在约定路径发现给 AI 智能体读的项目说明文件。"
+    },
+    "A3": {
+      "id": "A3",
+      "status": "fail",
+      "method": "script",
+      "confidence": "high",
+      "evidence": [],
+      "searched": [
+        "AGENTS.md",
+        "CLAUDE.md",
+        "GEMINI.md",
+        ".github/copilot-instructions.md",
+        ".cursorrules",
+        ".windsurfrules",
+        ".clinerules",
+        ".agents/AGENTS.md",
+        ".cursor/rules/",
+        ".github/instructions/",
+        ".claude/rules/",
+        ".agents/rules/"
+      ],
+      "note": "缺少智能体说明文件，无可核对的说明命令。"
+    },
+    "A6": {
+      "id": "A6",
+      "status": "fail",
+      "method": "script",
+      "confidence": "high",
+      "evidence": [
+        {
+          "path": "pom.xml",
+          "line": 10,
+          "quote": "<modules>"
+        }
+      ],
+      "searched": [],
+      "note": "检测到多模块结构，但子目录中缺少分目录说明文件。"
+    },
+    "B1": {
+      "id": "B1",
+      "status": "fail",
+      "method": "script",
+      "confidence": "high",
+      "evidence": [
+        {
+          "path": "eladmin-common/src/test/java/me/zhengjie/utils/DateUtilsTest.java",
+          "line": 1,
+          "quote": "package me.zhengjie.utils;"
+        },
+        {
+          "path": "eladmin-common/src/test/java/me/zhengjie/utils/EncryptUtilsTest.java",
+          "line": 1,
+          "quote": "package me.zhengjie.utils;"
+        }
+      ],
+      "searched": [],
+      "note": "测试文件 5 个、源码文件 271 个，比例为 0.02（低于 0.05）。"
+    },
+    "B4": {
+      "id": "B4",
+      "status": "fail",
+      "method": "script",
+      "confidence": "high",
+      "evidence": [],
+      "searched": [
+        "eslint*",
+        "biome.json",
+        "tsconfig.json(strict)",
+        "ruff.toml",
+        ".flake8",
+        "mypy.ini",
+        "pyrightconfig.json",
+        "pyproject.toml",
+        ".golangci.yml",
+        "checkstyle.xml",
+        "spotbugs"
+      ],
+      "note": "未发现常见的静态检查或类型检查配置文件。"
+    },
+    "B5": {
+      "id": "B5",
+      "status": "fail",
+      "method": "script",
+      "confidence": "high",
+      "evidence": [],
+      "searched": [
+        ".prettierrc*",
+        "biome.json",
+        ".editorconfig",
+        "pyproject.toml(black/isort/ruff.format)",
+        "rustfmt.toml",
+        "spotless"
+      ],
+      "note": "未发现常见的代码格式化配置文件。"
+    },
+    "B6": {
+      "id": "B6",
+      "status": "fail",
+      "method": "script",
+      "confidence": "high",
+      "evidence": [],
+      "searched": [
+        ".pre-commit-config.yaml",
+        ".husky/*",
+        "lefthook.yml",
+        "package.json(husky/lint-staged)"
+      ],
+      "note": "未发现本地预提交钩子配置。"
+    },
+    "C3": {
+      "id": "C3",
+      "status": "fail",
+      "method": "script",
+      "confidence": "high",
+      "evidence": [],
+      "searched": [
+        "codecov.yml",
+        ".coveragerc",
+        "pyproject.toml",
+        "jest/vitest.config.*",
+        "pom.xml/build.gradle(jacoco)",
+        ".github/workflows/*"
+      ],
+      "note": "未发现测试覆盖率门槛配置。"
+    },
+    "C4": {
+      "id": "C4",
+      "status": "fail",
+      "method": "script",
+      "confidence": "high",
+      "evidence": [],
+      "searched": [
+        ".github/dependabot.yml",
+        "renovate.json",
+        "codeql",
+        ".gitleaks.toml",
+        ".gitignore(.env)"
+      ],
+      "note": "未发现依赖/密钥扫描配置，且 .gitignore 未排除 .env。"
+    },
+    "C5": {
+      "id": "C5",
+      "status": "fail",
+      "method": "script",
+      "confidence": "high",
+      "evidence": [],
+      "searched": [
+        "CODEOWNERS",
+        ".github/CODEOWNERS",
+        ".github/pull_request_template.md",
+        ".github/PULL_REQUEST_TEMPLATE/*"
+      ],
+      "note": "未发现 CODEOWNERS 或合并请求模板。"
+    },
+    "C6": {
+      "id": "C6",
+      "status": "fail",
+      "method": "script",
+      "confidence": "high",
+      "evidence": [],
+      "searched": [
+        ".claude/settings.json",
+        ".codex/config.toml",
+        ".gemini/settings.json",
+        "opencode.json"
+      ],
+      "note": "未发现智能体工具的权限边界或沙箱配置。"
+    },
+    "D4": {
+      "id": "D4",
+      "status": "pass",
+      "method": "script",
+      "confidence": "high",
+      "evidence": [
+        {
+          "path": "sql/eladmin.sql",
+          "line": 1,
+          "quote": "/*"
+        },
+        {
+          "path": "eladmin-common/src/main/java/me/zhengjie/utils/RedisUtils.java",
+          "line": 1,
+          "quote": "/*"
+        },
+        {
+          "path": "eladmin-system/src/main/java/me/zhengjie/modules/maint/service/impl/DeployServiceImpl.java",
+          "line": 1,
+          "quote": "/*"
+        }
+      ],
+      "searched": [],
+      "note": "超过 1000 行的源码文件共 0 个，占比 0.0%（低于 2%）。"
+    },
+    "D5": {
+      "id": "D5",
+      "status": "na",
+      "method": "script",
+      "confidence": "high",
+      "evidence": [],
+      "searched": [
+        ".gitattributes",
+        ".cursorignore",
+        ".claudeignore",
+        ".aiignore"
+      ],
+      "note": "未检测到明显的生成代码或第三方代码目录，记为不适用。"
+    },
+    "E1": {
+      "id": "E1",
+      "status": "fail",
+      "method": "script",
+      "confidence": "high",
+      "evidence": [],
+      "searched": [
+        "Cargo.lock",
+        "Gemfile.lock",
+        "Package.resolved",
+        "Pipfile.lock",
+        "bun.lock",
+        "bun.lockb",
+        "composer.lock",
+        "flake.lock",
+        "go.sum",
+        "gradle.lockfile",
+        "mix.lock",
+        "package-lock.json",
+        "pdm.lock",
+        "pnpm-lock.yaml",
+        "poetry.lock",
+        "pubspec.lock",
+        "requirements.lock",
+        "uv.lock",
+        "yarn.lock"
+      ],
+      "note": "检测到依赖清单（如 pom.xml），但缺少对应的锁文件。"
+    },
+    "E2": {
+      "id": "E2",
+      "status": "pass",
+      "method": "script",
+      "confidence": "high",
+      "evidence": [
+        {
+          "path": "pom.xml",
+          "line": 31,
+          "quote": "<java.version>1.8</java.version>"
+        }
+      ],
+      "searched": [],
+      "note": "已固定语言或构建工具链版本。"
+    },
+    "E4": {
+      "id": "E4",
+      "status": "fail",
+      "method": "script",
+      "confidence": "high",
+      "evidence": [],
+      "searched": [
+        ".devcontainer/",
+        "docker-compose.yml",
+        "compose.yml",
+        "Dockerfile",
+        "flake.nix"
+      ],
+      "note": "未发现 DevContainer、Docker Compose 或开发用 Dockerfile。"
+    },
+    "E5": {
+      "id": "E5",
+      "status": "na",
+      "method": "script",
+      "confidence": "high",
+      "evidence": [],
+      "searched": [
+        ".env.example",
+        ".env.sample",
+        ".env.template",
+        "config.example.*",
+        "application-example.*"
+      ],
+      "note": "未发现本地环境变量配置痕迹，暂记为不适用（若项目实际需要本地配置可改判）。"
+    },
+    "F1": {
+      "id": "F1",
+      "status": "fail",
+      "method": "script",
+      "confidence": "high",
+      "evidence": [],
+      "searched": [
+        ".agents/skills/",
+        "skills/*/SKILL.md",
+        ".claude/skills/",
+        ".claude/commands/",
+        ".codex/skills/",
+        ".gemini/skills/",
+        ".cursor/commands/",
+        ".github/prompts/"
+      ],
+      "note": "未发现可复用的智能体技能或命令目录。"
+    },
+    "F2": {
+      "id": "F2",
+      "status": "fail",
+      "method": "script",
+      "confidence": "high",
+      "evidence": [],
+      "searched": [
+        "**/AGENTS.md",
+        "**/CLAUDE.md",
+        ".cursor/rules/*.mdc",
+        ".github/instructions/*.instructions.md",
+        ".claude/rules/"
+      ],
+      "note": "未发现分目录说明或带匹配范围的规则文件。"
+    },
+    "F3": {
+      "id": "F3",
+      "status": "fail",
+      "method": "script",
+      "confidence": "high",
+      "evidence": [],
+      "searched": [
+        ".claude/settings.json(hooks)",
+        ".gemini/settings.json(hooks)",
+        ".cursor/hooks.json"
+      ],
+      "note": "未发现智能体工具钩子配置。"
+    },
+    "F4": {
+      "id": "F4",
+      "status": "fail",
+      "method": "script",
+      "confidence": "high",
+      "evidence": [],
+      "searched": [
+        ".mcp.json",
+        ".cursor/mcp.json",
+        ".vscode/mcp.json",
+        ".claude/mcp.json",
+        ".codex/config.toml(mcp_servers)",
+        ".gemini/settings.json(mcpServers)"
+      ],
+      "note": "未发现 MCP 或外部工具接入配置。"
+    },
+    "F5": {
+      "id": "F5",
+      "status": "fail",
+      "method": "script",
+      "confidence": "high",
+      "evidence": [],
+      "searched": [
+        "specs/",
+        "openspec/",
+        ".spec/",
+        ".github/ISSUE_TEMPLATE/",
+        ".gitlab/issue_templates/"
+      ],
+      "note": "未发现规格目录或问题模板。"
+    }
+  },
+  "tree": "eladmin/\n├── eladmin-common/\n│   ├── src/\n│   │   ├── main/\n│   │   └── test/\n│   └── pom.xml\n├── eladmin-generator/\n│   ├── src/\n│   │   └── main/\n│   └── pom.xml\n├── eladmin-logging/\n│   ├── src/\n│   │   └── main/\n│   └── pom.xml\n├── eladmin-system/\n│   ├── src/\n│   │   ├── main/\n│   │   └── test/\n│   └── pom.xml\n├── eladmin-tools/\n│   ├── src/\n│   │   └── main/\n│   └── pom.xml\n├── sql/\n│   ├── eladmin.sql\n│   └── quartz.sql\n├── .gitignore\n├── LICENSE\n├── pom.xml\n└── README.md",
+  "excerpts": [
+    {
+      "path": "README.md",
+      "start": 1,
+      "end": 137,
+      "total_lines": 137,
+      "text": "1: <h1 style=\"text-align: center\">ELADMIN 后台管理系统</h1>\n2: <div style=\"text-align: center\">\n3: \n4: [![AUR](https://img.shields.io/badge/license-Apache%20License%202.0-blue.svg)](https://github.com/elunez/eladmin/blob/master/LICENSE)\n5: [![star](https://gitee.com/elunez/eladmin/badge/star.svg?theme=white)](https://gitee.com/elunez/eladmin)\n6: [![GitHub stars](https://img.shields.io/github/stars/elunez/eladmin.svg?style=social&label=Stars)](https://github.com/elunez/eladmin)\n7: [![GitHub forks](https://img.shields.io/github/forks/elunez/eladmin.svg?style=social&label=Fork)](https://github.com/elunez/eladmin)\n8: \n9: </div>\n10: \n11: #### 项目简介\n12: 一个基于 Spring Boot 2.7.18 、 Spring Boot Jpa、 JWT、Spring Security、Redis、Vue的前后端分离的后台管理系统\n13: \n14: 现已发布基于 mybatis-plus 版本，项目地址：[https://github.com/elunez/eladmin-mp](https://github.com/elunez/eladmin-mp)、[https://gitee.com/elunez/eladmin-mp](https://gitee.com/elunez/eladmin-mp)。\n15: \n16: **开发文档：**  [https://eladmin.vip](https://eladmin.vip)\n17: \n18: **体验地址：**  [https://eladmin.vip/demo](https://eladmin.vip/demo)\n19: \n20: **账号密码：** `admin / 123456`\n21: \n22: #### 项目源码\n23: \n24: |     |   后端源码  |   前端源码  |\n25: |---  |--- | --- |\n26: |  github   |  https://github.com/elunez/eladmin   |  https://github.com/elunez/eladmin-web   |\n27: |  码云   |  https://gitee.com/elunez/eladmin   |  https://gitee.com/elunez/eladmin-web   |\n28: \n29: #### VPS推荐\n30: <a href=\"https://bwh81.net/aff.php?aff=70876\" target=\"_blank\">\n31: <img src=\"https://eladmin.vip/images/banner/side.jpeg\" style=\"width: 435px;border-radius: 2px;\">\n32: </a>\n33: \n34: 使用优惠码: `BWHCGLUKKB`，可获得 6.81% 的折扣 [查看介绍](https://bwhstock.in/)\n35: \n36: #### 主要特性\n37: - 使用最新技术栈，社区资源丰富。\n38: - 高效率开发，代码生成器可一键生成前后端代码\n39: - 支持数据字典，可方便地对一些状态进行管理\n40: - 支持接口限流，避免恶意请求导致服务层压力过大\n41: - 支持接口级别的功能权限与数据权限，可自定义操作\n42: - 自定义权限注解与匿名接口注解，可快速对接口拦截与放行\n43: - 对一些常用地前端组件封装：表格数据请求、数据字典等\n44: - 前后端统一异常拦截处理，统一输出异常，避免繁琐的判断\n45: - 支持在线用户管理与服务器性能监控，支持限制单用户登录\n46: - 支持运维管理，可方便地对远程服务器的应用进行部署与管理\n47: \n48: ####  系统功能\n49: - 用户管理：提供用户的相关配置，新增用户后，默认密码为123456\n50: - 角色管理：对权限与菜单进行分配，可根据部门设置角色的数据权限\n51: - 菜单管理：已实现菜单动态路由，后端可配置化，支持多级菜单\n52: - 部门管理：可配置系统组织架构，树形表格展示\n53: - 岗位管理：配置各个部门的职位\n54: - 字典管理：可维护常用一些固定的数据，如：状态，性别等\n55: - 系统日志：记录用户操作日志与异常日志，方便开发人员定位排错\n56: - SQL监控：采用druid 监控数据库访问性能，默认用户名admin，密码123456\n57: - 定时任务：整合Quartz做定时任务，加入任务日志，任务运行情况一目了然\n58: - 代码生成：高灵活度生成前后端代码，减少大量重复的工作任务\n59: - 邮件工具：配合富文本，发送html格式的邮件\n60: - 亚马逊S3云存储：支持市面上大多数对象存储，兼容亚马逊S3协议，如七牛云，阿里云等\n61: - 支付宝支付：整合了支付宝支付并且提供了测试账号，可自行测试\n62: - 服务监控：监控服务器的负载情况\n63: - 运维管理：一键部署你的应用\n64: \n65: #### 生产环境 JWT 密钥\n66: \n67: 使用 `prod` 环境前，必须通过环境变量 `JWT_BASE64_SECRET` 配置独立的 Base64 编码随机密钥，解码后至少 64 字节，例如：\n68: \n69: ```bash\n70: export JWT_BASE64_SECRET=\"$(openssl rand -base64 64 | tr -d '\\n')\"\n71: ```\n72: \n73: 密钥缺失、仅含空白、Base64 编码无效或解码后不足 64 字节时，应用拒绝初始化。密钥只生成一次并安全保存，在重启和同一部署的多个实例间复用；容器部署需要显式注入该环境变量。更换密钥后，已有 Token 失效，用户需要重新登录。`dev` 环境保留开发默认值，不应用于生产部署。\n74: \n75: #### 项目结构\n76: 项目采用按功能分模块的开发方式，结构如下\n77: \n78: - `eladmin-common` 为系统的公共模块，各种工具类，公共配置存在该模块\n79: \n80: - `eladmin-system` 为系统核心模块也是项目入口模块，也是最终需要打包部署的模块\n81: \n82: - `eladmin-logging` 为系统的日志模块，其他模块如果需要记录日志需要引入该模块\n83: \n84: - `eladmin-tools` 为第三方工具模块，包含：邮件、亚马逊S3云存储、本地存储、支付宝\n85: \n86: - `eladmin-generator` 为系统的代码生成模块，支持生成前后端CRUD代码\n87: \n88: #### 详细结构\n89: \n90: ```\n91: - eladmin-common 公共模块\n92:     - annotation 为系统自定义注解\n93:     - aspect 自定义注解的切面\n94:     - base 提供了Entity、DTO基类和mapstruct的通用mapper\n95:     - config 项目通用配置\n96:         - Web配置跨域与静态资源映射、Swagger配置，文件上传临时路径配置\n97:         - Redis配置，Redission配置, 异步线程池配置\n98:         - 权限拦截配置、AuthorityConfig、Druid 删除广告配置\n99:     - exception 项目统一异常的处理\n100:     - utils 系统通用工具类，列举一些常用的工具类\n101:         - BigDecimaUtils 金额计算工具类\n102:         - RequestHolder 请求工具类\n103:         - SecurityUtils 安全工具类\n104:         - StringUtils 字符串工具类\n105:         - SpringBeanHolder Spring Bean工具类\n106:         - RedisUtils Redis工具类\n107:         - EncryptUtils 加密工具类\n108:         - FileUtil 文件工具类\n109: - eladmin-system 系统核心模块（系统启动入口）\n110:     - sysrunner 程序启动后处理数据\n111: \t- modules 系统相关模块(登录授权、系统监控、定时任务、系统模块、运维模块)\n112: - eladmin-logging 系统日志模块\n113: - eladmin-tools 系统第三方工具模块\n114:     - email 邮件工具\n115:     - amazon 亚马逊S3云存储工具\n116:     - alipay 支付宝支付工具\n117:     - local-storage 本地存储工具\n118: - eladmin-generator 系统代码生成模块\n119: ```\n120: \n121: #### 特别鸣谢\n122: \n123: - 感谢 [PanJiaChen](https://github.com/PanJiaChen/vue-element-admin) 大佬提供的前端模板\n124: \n125: - 感谢 [Moxun](https://github.com/moxun1639) 大佬提供的前端 Curd 通用组件\n126: \n127: - 感谢 [zhy6599](https://gitee.com/zhy6599) 大佬提供的后端运维管理相关功能\n128: \n129: - 感谢 [j.yao.SUSE](https://github.com/everhopingandwaiting) 大佬提供的匿名接口与Redis限流等功能\n130: \n131: - 感谢 [d15801543974](https://github.com/d15801543974) 大佬提供的基于注解的通用查询方式\n132: \n133: #### 项目捐赠\n134: 项目的发展离不开你的支持，请作者喝杯咖啡吧☕  [Donate](https://eladmin.vip/pages/030101/)\n135: \n136: #### 反馈交流\n137: - QQ交流群：891137268 、947578238、659622532"
+    }
+  ],
+  "security_notices": []
+}

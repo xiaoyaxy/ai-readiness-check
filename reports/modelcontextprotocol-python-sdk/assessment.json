@@ -1,0 +1,648 @@
+{
+  "schema_version": "1.0",
+  "repo": {
+    "name": "modelcontextprotocol/python-sdk",
+    "commit": "77001c96f9507be0f4d009b83210a384a5e08bda"
+  },
+  "checks": [
+    {
+      "id": "A1",
+      "status": "pass",
+      "method": "script",
+      "confidence": "high",
+      "evidence": [
+        {
+          "path": "AGENTS.md",
+          "line": 1,
+          "quote": "# Development Guidelines"
+        },
+        {
+          "path": "CLAUDE.md",
+          "line": 1,
+          "quote": "@AGENTS.md"
+        }
+      ],
+      "searched": [],
+      "note": "发现 2 个智能体项目说明文件（如 AGENTS.md）。"
+    },
+    {
+      "id": "A2",
+      "status": "pass",
+      "method": "judgment",
+      "confidence": "high",
+      "evidence": [
+        {
+          "path": "AGENTS.md",
+          "line": 70,
+          "quote": "- Framework: `uv run --frozen pytest`"
+        },
+        {
+          "path": "AGENTS.md",
+          "line": 152,
+          "quote": "- Format: `uv run --frozen ruff format .`"
+        },
+        {
+          "path": "AGENTS.md",
+          "line": 154,
+          "quote": "- Type check: `uv run --frozen pyright`"
+        }
+      ],
+      "searched": [],
+      "note": "AGENTS.md 清晰列出了依赖管理、全量/局部测试、格式化、lint 与类型检查的可直接执行命令。"
+    },
+    {
+      "id": "A3",
+      "status": "pass",
+      "method": "script",
+      "confidence": "high",
+      "evidence": [
+        {
+          "path": "AGENTS.md",
+          "line": 37,
+          "quote": "- Cross-version testing: `uv run --frozen --python 3.11 pytest ...` to run"
+        },
+        {
+          "path": "AGENTS.md",
+          "line": 152,
+          "quote": "- Format: `uv run --frozen ruff format .`"
+        }
+      ],
+      "searched": [],
+      "note": "说明文件中可识别的 2 条命令均与构建配置一致。"
+    },
+    {
+      "id": "A4",
+      "status": "pass",
+      "method": "judgment",
+      "confidence": "high",
+      "evidence": [
+        {
+          "path": "AGENTS.md",
+          "line": 54,
+          "quote": "- `src/mcp/__init__.py` defines the public API surface via `__all__`."
+        },
+        {
+          "path": "AGENTS.md",
+          "line": 81,
+          "quote": "- Test files mirror the source tree: `src/mcp/client/stdio.py` →"
+        }
+      ],
+      "searched": [],
+      "note": "AGENTS.md 明确交代了分支模型、公共 API 入口、源码与测试镜像关系及 docs 组织方式。"
+    },
+    {
+      "id": "A5",
+      "status": "pass",
+      "method": "judgment",
+      "confidence": "high",
+      "evidence": [
+        {
+          "path": "AGENTS.md",
+          "line": 28,
+          "quote": "- ONLY use uv, NEVER pip"
+        },
+        {
+          "path": "AGENTS.md",
+          "line": 40,
+          "quote": "- FORBIDDEN: `uv pip install`, `@latest` syntax"
+        },
+        {
+          "path": "AGENTS.md",
+          "line": 166,
+          "quote": "- **FORBIDDEN** `except Exception:` - unless in top-level handlers"
+        }
+      ],
+      "searched": [],
+      "note": "非常详尽地写明了包管理禁令、编码规范、异步测试约束、覆盖率 pragma 禁区及 PR 关联 Issue 要求。"
+    },
+    {
+      "id": "A6",
+      "status": "na",
+      "method": "script",
+      "confidence": "high",
+      "evidence": [],
+      "searched": [
+        "pnpm-workspace.yaml",
+        "package.json(workspaces)",
+        "pom.xml(modules)",
+        "settings.gradle",
+        "Cargo.toml(workspace)"
+      ],
+      "note": "单模块仓库，无需分目录智能体说明文件。"
+    },
+    {
+      "id": "B1",
+      "status": "pass",
+      "method": "script",
+      "confidence": "high",
+      "evidence": [
+        {
+          "path": ".github/scripts/docs_preview.test.js",
+          "line": 1,
+          "quote": "// Scenario tests for docs_preview.js: who gets a preview build (`authorize`)"
+        },
+        {
+          "path": ".github/scripts/pr_intake_gate.test.js",
+          "line": 1,
+          "quote": "// Scenario tests for pr_intake_gate.js. Each case sets up a tiny in-memory"
+        }
+      ],
+      "searched": [],
+      "note": "测试文件 286 个、源码文件 595 个，比例为 0.48（达到 0.20 标准）。"
+    },
+    {
+      "id": "B2",
+      "status": "pass",
+      "method": "judgment",
+      "confidence": "high",
+      "evidence": [
+        {
+          "path": "AGENTS.md",
+          "line": 102,
+          "quote": "- Full check: `./scripts/test` (~23s)."
+        },
+        {
+          "path": "CONTRIBUTING.md",
+          "line": 116,
+          "quote": "uv run pytest"
+        }
+      ],
+      "searched": [],
+      "note": "AGENTS.md 与 CONTRIBUTING.md 均写明了全量测试与覆盖率检查命令。"
+    },
+    {
+      "id": "B3",
+      "status": "pass",
+      "method": "judgment",
+      "confidence": "high",
+      "evidence": [
+        {
+          "path": "AGENTS.md",
+          "line": 110,
+          "quote": "uv run --frozen coverage run -m pytest tests/path/test_foo.py"
+        }
+      ],
+      "searched": [],
+      "note": "AGENTS.md 专门提供了带局部覆盖率校验的定向单文件测试命令模板。"
+    },
+    {
+      "id": "B4",
+      "status": "pass",
+      "method": "script",
+      "confidence": "high",
+      "evidence": [
+        {
+          "path": "pyproject.toml",
+          "line": 162,
+          "quote": "[tool.pyright]"
+        }
+      ],
+      "searched": [],
+      "note": "已配置静态检查或类型检查工具。"
+    },
+    {
+      "id": "B5",
+      "status": "pass",
+      "method": "script",
+      "confidence": "high",
+      "evidence": [
+        {
+          "path": ".pre-commit-config.yaml",
+          "line": 9,
+          "quote": "- repo: https://github.com/rbubley/mirrors-prettier"
+        }
+      ],
+      "searched": [],
+      "note": "已配置代码格式化工具或风格配置。"
+    },
+    {
+      "id": "B6",
+      "status": "pass",
+      "method": "script",
+      "confidence": "high",
+      "evidence": [
+        {
+          "path": ".pre-commit-config.yaml",
+          "line": 1,
+          "quote": "fail_fast: true"
+        }
+      ],
+      "searched": [],
+      "note": "已配置提交前的本地钩子。"
+    },
+    {
+      "id": "C1",
+      "status": "pass",
+      "method": "judgment",
+      "confidence": "high",
+      "evidence": [
+        {
+          "path": ".github/workflows/main.yml",
+          "line": 7,
+          "quote": "pull_request:"
+        },
+        {
+          "path": ".github/workflows/shared.yml",
+          "line": 94,
+          "quote": "uv run --frozen --no-sync coverage run -m pytest -n auto"
+        }
+      ],
+      "searched": [],
+      "note": "CI 在 pull_request 上跨多版本 Python 与系统矩阵运行 pytest 覆盖率测试及协议一致性测试。"
+    },
+    {
+      "id": "C2",
+      "status": "pass",
+      "method": "judgment",
+      "confidence": "high",
+      "evidence": [
+        {
+          "path": ".github/workflows/shared.yml",
+          "line": 29,
+          "quote": "- uses: pre-commit/action@2c7b3805fd2a0fd8c1884dcaebf91fc102a13ecd # v3.0.1"
+        },
+        {
+          "path": ".pre-commit-config.yaml",
+          "line": 45,
+          "quote": "- id: pyright"
+        }
+      ],
+      "searched": [],
+      "note": "CI 通过 pre-commit 流水线执行 ruff、ruff-format、pyright 类型检查和 lockfile 校验。"
+    },
+    {
+      "id": "C3",
+      "status": "pass",
+      "method": "script",
+      "confidence": "high",
+      "evidence": [
+        {
+          "path": "pyproject.toml",
+          "line": 318,
+          "quote": "fail_under = 100"
+        }
+      ],
+      "searched": [],
+      "note": "配置文件中存在测试覆盖率门槛设置。"
+    },
+    {
+      "id": "C4",
+      "status": "pass",
+      "method": "script",
+      "confidence": "high",
+      "evidence": [
+        {
+          "path": ".github/dependabot.yml",
+          "line": 1,
+          "quote": "version: 2"
+        },
+        {
+          "path": ".gitignore",
+          "line": 129,
+          "quote": ".env"
+        }
+      ],
+      "searched": [],
+      "note": "已配置依赖/密钥扫描，且 .gitignore 已排除 .env 文件。"
+    },
+    {
+      "id": "C5",
+      "status": "pass",
+      "method": "script",
+      "confidence": "high",
+      "evidence": [
+        {
+          "path": ".github/pull_request_template.md",
+          "line": 1,
+          "quote": "<!--"
+        }
+      ],
+      "searched": [],
+      "note": "已配置代码负责人或合并请求评审模板。"
+    },
+    {
+      "id": "C6",
+      "status": "fail",
+      "method": "script",
+      "confidence": "high",
+      "evidence": [],
+      "searched": [
+        ".claude/settings.json",
+        ".codex/config.toml",
+        ".gemini/settings.json",
+        "opencode.json"
+      ],
+      "note": "未发现智能体工具的权限边界或沙箱配置。"
+    },
+    {
+      "id": "D1",
+      "status": "pass",
+      "method": "judgment",
+      "confidence": "high",
+      "evidence": [
+        {
+          "path": "README.md",
+          "line": 5,
+          "quote": "<strong>Python implementation of the Model Context Protocol (MCP)</strong>"
+        },
+        {
+          "path": "README.md",
+          "line": 37,
+          "quote": "uv add \"mcp[cli]\""
+        }
+      ],
+      "searched": [],
+      "note": "README 清晰说明了 MCP 定位、安装方式及 15 行可运行服务端/客户端示例。"
+    },
+    {
+      "id": "D2",
+      "status": "pass",
+      "method": "judgment",
+      "confidence": "medium",
+      "evidence": [
+        {
+          "path": "docs/migration.md",
+          "line": 1,
+          "quote": "# Migration Guide: v1 to v2"
+        }
+      ],
+      "searched": [],
+      "note": "docs/ 下包含详尽的 v1→v2 迁移设计说明、服务端/客户端进阶文档与扩展机制文档。"
+    },
+    {
+      "id": "D3",
+      "status": "pass",
+      "method": "judgment",
+      "confidence": "high",
+      "evidence": [
+        {
+          "path": "src/mcp/__init__.py",
+          "line": 1,
+          "quote": "from mcp_types import ("
+        }
+      ],
+      "searched": [],
+      "note": "src/mcp、src/mcp-types、tests、docs、examples、scripts 分层清晰且测试目录与源码镜像对应。"
+    },
+    {
+      "id": "D4",
+      "status": "pass",
+      "method": "script",
+      "confidence": "high",
+      "evidence": [
+        {
+          "path": "src/mcp-types/mcp_types/_v2026_07_28/__init__.py",
+          "line": 1,
+          "quote": "\"\"\"Internal wire-shape models for protocol 2026-07-28. Generated; do not edit."
+        },
+        {
+          "path": "src/mcp-types/mcp_types/_v2025_11_25/__init__.py",
+          "line": 1,
+          "quote": "\"\"\"Internal wire-shape models for protocol 2025-11-25. Generated; do not edit."
+        },
+        {
+          "path": "src/mcp-types/mcp_types/_types.py",
+          "line": 1,
+          "quote": "\"\"\"Version-superset MCP protocol models."
+        }
+      ],
+      "searched": [],
+      "note": "超过 1000 行的源码文件共 9 个，占比 1.5%（低于 2%）。"
+    },
+    {
+      "id": "D5",
+      "status": "pass",
+      "method": "script",
+      "confidence": "high",
+      "evidence": [
+        {
+          "path": ".gitattributes",
+          "line": 2,
+          "quote": "uv.lock  linguist-generated=true"
+        }
+      ],
+      "searched": [],
+      "note": "已通过 .gitattributes 或忽略文件标记生成/第三方代码。"
+    },
+    {
+      "id": "D6",
+      "status": "pass",
+      "method": "judgment",
+      "confidence": "high",
+      "evidence": [
+        {
+          "path": "CONTRIBUTING.md",
+          "line": 79,
+          "quote": "## Development Setup"
+        },
+        {
+          "path": "CONTRIBUTING.md",
+          "line": 157,
+          "quote": "## Pull Requests"
+        }
+      ],
+      "searched": [],
+      "note": "CONTRIBUTING.md 系统写明了环境搭建、分支策略、测试检查、文档翻译禁区和 PR 认领流程。"
+    },
+    {
+      "id": "E1",
+      "status": "pass",
+      "method": "script",
+      "confidence": "high",
+      "evidence": [
+        {
+          "path": "uv.lock",
+          "line": 1,
+          "quote": "version = 1"
+        }
+      ],
+      "searched": [],
+      "note": "已发现依赖锁文件（如 uv.lock）。"
+    },
+    {
+      "id": "E2",
+      "status": "pass",
+      "method": "script",
+      "confidence": "high",
+      "evidence": [
+        {
+          "path": "pyproject.toml",
+          "line": 6,
+          "quote": "requires-python = \">=3.11\""
+        }
+      ],
+      "searched": [],
+      "note": "已固定语言或构建工具链版本。"
+    },
+    {
+      "id": "E3",
+      "status": "pass",
+      "method": "judgment",
+      "confidence": "high",
+      "evidence": [
+        {
+          "path": "CONTRIBUTING.md",
+          "line": 88,
+          "quote": "uv sync --frozen --all-extras --dev"
+        }
+      ],
+      "searched": [],
+      "note": "文档明确提供一条 uv sync --frozen 命令完成全部开发依赖安装，并配有 uv.lock。"
+    },
+    {
+      "id": "E4",
+      "status": "fail",
+      "method": "script",
+      "confidence": "high",
+      "evidence": [],
+      "searched": [
+        ".devcontainer/",
+        "docker-compose.yml",
+        "compose.yml",
+        "Dockerfile",
+        "flake.nix"
+      ],
+      "note": "未发现 DevContainer、Docker Compose 或开发用 Dockerfile。"
+    },
+    {
+      "id": "E5",
+      "status": "pass",
+      "method": "script",
+      "confidence": "high",
+      "evidence": [
+        {
+          "path": "examples/clients/simple-chatbot/mcp_simple_chatbot/.env.example",
+          "line": 1,
+          "quote": "LLM_API_KEY=gsk_1234567890"
+        }
+      ],
+      "searched": [],
+      "note": "已提供配置样例文件（如 examples/clients/simple-chatbot/mcp_simple_chatbot/.env.example）。"
+    },
+    {
+      "id": "F1",
+      "status": "pass",
+      "method": "script",
+      "confidence": "high",
+      "evidence": [
+        {
+          "path": ".claude/commands/review-pr.md",
+          "line": 1,
+          "quote": "Review the pull request: $ARGUMENTS"
+        },
+        {
+          "path": ".claude/skills/test-quality/SKILL.md",
+          "line": 1,
+          "quote": "---"
+        }
+      ],
+      "searched": [],
+      "note": "已沉淀可复用的智能体技能或命令。"
+    },
+    {
+      "id": "F2",
+      "status": "fail",
+      "method": "script",
+      "confidence": "high",
+      "evidence": [],
+      "searched": [
+        "**/AGENTS.md",
+        "**/CLAUDE.md",
+        ".cursor/rules/*.mdc",
+        ".github/instructions/*.instructions.md",
+        ".claude/rules/"
+      ],
+      "note": "未发现分目录说明或带匹配范围的规则文件。"
+    },
+    {
+      "id": "F3",
+      "status": "fail",
+      "method": "script",
+      "confidence": "high",
+      "evidence": [],
+      "searched": [
+        ".claude/settings.json(hooks)",
+        ".gemini/settings.json(hooks)",
+        ".cursor/hooks.json"
+      ],
+      "note": "未发现智能体工具钩子配置。"
+    },
+    {
+      "id": "F4",
+      "status": "fail",
+      "method": "script",
+      "confidence": "high",
+      "evidence": [],
+      "searched": [
+        ".mcp.json",
+        ".cursor/mcp.json",
+        ".vscode/mcp.json",
+        ".claude/mcp.json",
+        ".codex/config.toml(mcp_servers)",
+        ".gemini/settings.json(mcpServers)"
+      ],
+      "note": "未发现 MCP 或外部工具接入配置。"
+    },
+    {
+      "id": "F5",
+      "status": "pass",
+      "method": "script",
+      "confidence": "high",
+      "evidence": [
+        {
+          "path": ".github/ISSUE_TEMPLATE/bug.yaml",
+          "line": 1,
+          "quote": "name: 🐛 MCP Python SDK Bug"
+        },
+        {
+          "path": ".github/ISSUE_TEMPLATE/config.yaml",
+          "line": 1,
+          "quote": "blank_issues_enabled: false"
+        },
+        {
+          "path": ".github/ISSUE_TEMPLATE/feature-request.yaml",
+          "line": 1,
+          "quote": "name: 🚀 MCP Python SDK Feature Request"
+        }
+      ],
+      "searched": [],
+      "note": "已提供规格目录或标准化任务模板。"
+    }
+  ],
+  "prediction": [
+    "智能体进入仓库第一眼即可从 AGENTS.md 与 CLAUDE.md 获取精准命令、禁区和 100% 覆盖率要求，几乎无需盲目试错 [A1, A2, A5]。",
+    "改完代码后既可用定向命令快速验证单文件，又有 100% 覆盖率门槛、pyright、ruff 与 pre-commit 形成强自检闭环 [B2, B3, C2, C3]。",
+    "主要可继续完善的点在于仓库级智能体权限边界、容器化开发环境以及按目录细分的规则沉淀 [C6, E4, F2]。"
+  ],
+  "top_fixes": [
+    {
+      "title": "为智能体工具增加仓库级权限与沙箱配置",
+      "why": "已有丰富技能与工作流，补齐仓库级只读/命令白名单边界可降低误操作风险",
+      "how": "在 .claude/settings.json 或跨工具配置中声明允许的 uv/pytest/ruff 命令及禁止操作",
+      "effort": "小",
+      "checks": [
+        "C6",
+        "F3"
+      ]
+    },
+    {
+      "title": "提供 DevContainer 开发环境配置",
+      "why": "进一步统一 Python 3.11+、uv 与 Node 24（用于测试工作流脚本）的本地环境",
+      "how": "新增 .devcontainer/devcontainer.json 预装 Python、uv 与 Node",
+      "effort": "小",
+      "checks": [
+        "E4"
+      ]
+    },
+    {
+      "title": "按子目录沉淀细粒度规则（如 i18n/ 或 examples/）",
+      "why": "仓库内对 i18n 生成文件和 examples 有特殊约束，放到对应目录的 AGENTS.md 可避免上下文遗漏",
+      "how": "在 i18n/ 与 examples/ 下添加简短的局部规则文件",
+      "effort": "小",
+      "checks": [
+        "F2"
+      ]
+    }
+  ],
+  "security_notices": []
+}

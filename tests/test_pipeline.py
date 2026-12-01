@@ -189,6 +189,27 @@ class TestPipelineEndToEnd(unittest.TestCase):
             self.assertIn("发现疑似提示词注入文本", report_html)
             self.assertEqual(re.findall(r"\{\{[A-Z0-9_]+\}\}", report_html), [])
 
+    def test_detector_badcase_regressions(self):
+        with tempfile.TemporaryDirectory() as td:
+            base = Path(td)
+            repo = init_sample_repo(base / "reg", with_agents=False, with_ci=False, with_lock=True)
+            # Bad Case 1: bare jacoco version in pom.xml must NOT pass C3
+            (repo / "pom.xml").write_text("<project><properties><jacoco.version>0.8.16</jacoco.version></properties></project>\n", encoding="utf-8")
+            # Bad Case 2: pnpm-workspace.yaml without packages: must NOT trigger A6 multimodule
+            (repo / "pnpm-workspace.yaml").write_text("allowBuilds:\n  esbuild: false\n", encoding="utf-8")
+            # Bad Case 3: remove .prettierrc, add prettier key in package.json -> B5 still passes
+            (repo / ".prettierrc").unlink()
+            pkg = json.loads((repo / "package.json").read_text(encoding="utf-8"))
+            pkg["prettier"] = {"semi": False}
+            (repo / "package.json").write_text(json.dumps(pkg, indent=2), encoding="utf-8")
+
+            out_dir = base / "out"
+            _, ev_path, _ = collect_evidence(str(repo), out_dir, repo_name_override="demo/reg")
+            ev = json.loads(ev_path.read_text(encoding="utf-8"))
+            self.assertEqual(ev["script_checks"]["C3"]["status"], "fail")
+            self.assertEqual(ev["script_checks"]["A6"]["status"], "na")
+            self.assertEqual(ev["script_checks"]["B5"]["status"], "pass")
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -1,0 +1,666 @@
+{
+  "schema_version": "1.0",
+  "repo": {
+    "name": "spring-projects/spring-petclinic",
+    "commit": "6b2ad3e46f086bcafdb102314a605e837f582e1e"
+  },
+  "checks": [
+    {
+      "id": "A1",
+      "status": "fail",
+      "method": "script",
+      "confidence": "high",
+      "evidence": [],
+      "searched": [
+        "AGENTS.md",
+        "CLAUDE.md",
+        "GEMINI.md",
+        ".github/copilot-instructions.md",
+        ".cursorrules",
+        ".windsurfrules",
+        ".clinerules",
+        ".agents/AGENTS.md",
+        ".cursor/rules/",
+        ".github/instructions/",
+        ".claude/rules/",
+        ".agents/rules/"
+      ],
+      "note": "未在约定路径发现给 AI 智能体读的项目说明文件。"
+    },
+    {
+      "id": "A2",
+      "status": "partial",
+      "method": "judgment",
+      "confidence": "high",
+      "evidence": [
+        {
+          "path": "README.md",
+          "line": 28,
+          "quote": "./mvnw spring-boot:run"
+        },
+        {
+          "path": "README.md",
+          "line": 33,
+          "quote": "./gradlew bootRun"
+        }
+      ],
+      "searched": [],
+      "note": "缺少专用智能体说明（A1 不通过），README 中写了启动和构建命令，但未写出运行测试命令，按规则最高给部分通过。"
+    },
+    {
+      "id": "A3",
+      "status": "fail",
+      "method": "script",
+      "confidence": "high",
+      "evidence": [],
+      "searched": [
+        "AGENTS.md",
+        "CLAUDE.md",
+        "GEMINI.md",
+        ".github/copilot-instructions.md",
+        ".cursorrules",
+        ".windsurfrules",
+        ".clinerules",
+        ".agents/AGENTS.md",
+        ".cursor/rules/",
+        ".github/instructions/",
+        ".claude/rules/",
+        ".agents/rules/"
+      ],
+      "note": "缺少智能体说明文件，无可核对的说明命令。"
+    },
+    {
+      "id": "A4",
+      "status": "partial",
+      "method": "judgment",
+      "confidence": "medium",
+      "evidence": [
+        {
+          "path": "README.md",
+          "line": 150,
+          "quote": "|The Main Class | [PetClinicApplication]"
+        }
+      ],
+      "searched": [],
+      "note": "缺少专用智能体说明，README 仅在表格中列出了入口类、配置与缓存文件，未系统说明各业务模块目录职责。"
+    },
+    {
+      "id": "A5",
+      "status": "partial",
+      "method": "judgment",
+      "confidence": "high",
+      "evidence": [
+        {
+          "path": "README.md",
+          "line": 176,
+          "quote": "All commits must include a __Signed-off-by__ trailer"
+        }
+      ],
+      "searched": [],
+      "note": "缺少专用智能体说明，README 末尾提到 EditorConfig 与 DCO 签名要求，但未说明编码禁区或生成资源边界。"
+    },
+    {
+      "id": "A6",
+      "status": "na",
+      "method": "script",
+      "confidence": "high",
+      "evidence": [],
+      "searched": [
+        "pnpm-workspace.yaml",
+        "package.json(workspaces)",
+        "pom.xml(modules)",
+        "settings.gradle",
+        "Cargo.toml(workspace)"
+      ],
+      "note": "单模块仓库，无需分目录智能体说明文件。"
+    },
+    {
+      "id": "B1",
+      "status": "pass",
+      "method": "script",
+      "confidence": "high",
+      "evidence": [
+        {
+          "path": "src/test/java/org/springframework/samples/petclinic/MySqlIntegrationTests.java",
+          "line": 1,
+          "quote": "/*"
+        },
+        {
+          "path": "src/test/java/org/springframework/samples/petclinic/MysqlTestApplication.java",
+          "line": 1,
+          "quote": "/*"
+        }
+      ],
+      "searched": [],
+      "note": "测试文件 20 个、源码文件 37 个，比例为 0.54（达到 0.20 标准）。"
+    },
+    {
+      "id": "B2",
+      "status": "partial",
+      "method": "judgment",
+      "confidence": "high",
+      "evidence": [
+        {
+          "path": ".github/workflows/maven-build.yml",
+          "line": 29,
+          "quote": "run: ./mvnw -B verify"
+        }
+      ],
+      "searched": [],
+      "note": "CI 和 Maven/Gradle 配置中存在测试命令（./mvnw verify），但 README 正文未显式写出运行全量测试的命令。"
+    },
+    {
+      "id": "B3",
+      "status": "fail",
+      "method": "judgment",
+      "confidence": "high",
+      "evidence": [],
+      "searched": [
+        "README.md",
+        "CONTRIBUTING.md"
+      ],
+      "note": "文档未说明如何只运行单个测试类或部分测试用例。"
+    },
+    {
+      "id": "B4",
+      "status": "pass",
+      "method": "script",
+      "confidence": "high",
+      "evidence": [
+        {
+          "path": "src/checkstyle/nohttp-checkstyle-suppressions.xml",
+          "line": 1,
+          "quote": "<?xml version=\"1.0\"?>"
+        },
+        {
+          "path": "src/checkstyle/nohttp-checkstyle.xml",
+          "line": 1,
+          "quote": "<?xml version=\"1.0\"?>"
+        },
+        {
+          "path": "pom.xml",
+          "line": 29,
+          "quote": "<!-- Checkstyle needs to stay on v12 since v13 sets minimal jdk to 21 - https://checkstyle.org/releasenotes.html#Release_13.0.0 -->"
+        }
+      ],
+      "searched": [],
+      "note": "已配置静态检查或类型检查工具。"
+    },
+    {
+      "id": "B5",
+      "status": "pass",
+      "method": "script",
+      "confidence": "high",
+      "evidence": [
+        {
+          "path": ".editorconfig",
+          "line": 1,
+          "quote": "# top-most EditorConfig file"
+        },
+        {
+          "path": "pom.xml",
+          "line": 175,
+          "quote": "<artifactId>spring-javaformat-maven-plugin</artifactId>"
+        }
+      ],
+      "searched": [],
+      "note": "已配置代码格式化工具或风格配置。"
+    },
+    {
+      "id": "B6",
+      "status": "fail",
+      "method": "script",
+      "confidence": "high",
+      "evidence": [],
+      "searched": [
+        ".pre-commit-config.yaml",
+        ".husky/*",
+        "lefthook.yml",
+        "package.json(husky/lint-staged)"
+      ],
+      "note": "未发现本地预提交钩子配置。"
+    },
+    {
+      "id": "C1",
+      "status": "pass",
+      "method": "judgment",
+      "confidence": "high",
+      "evidence": [
+        {
+          "path": ".github/workflows/maven-build.yml",
+          "line": 9,
+          "quote": "pull_request:"
+        },
+        {
+          "path": ".github/workflows/maven-build.yml",
+          "line": 29,
+          "quote": "run: ./mvnw -B verify"
+        }
+      ],
+      "searched": [],
+      "note": "GitHub Actions 在 pull_request 上执行 ./mvnw -B verify（包含完整测试）。"
+    },
+    {
+      "id": "C2",
+      "status": "pass",
+      "method": "judgment",
+      "confidence": "high",
+      "evidence": [
+        {
+          "path": ".github/workflows/maven-build.yml",
+          "line": 29,
+          "quote": "run: ./mvnw -B verify"
+        },
+        {
+          "path": "pom.xml",
+          "line": 30,
+          "quote": "<checkstyle.version>12.3.1</checkstyle.version>"
+        }
+      ],
+      "searched": [],
+      "note": "Maven verify 阶段集成 Checkstyle 与 Spring JavaFormat 校验并在 CI 中执行。"
+    },
+    {
+      "id": "C3",
+      "status": "fail",
+      "method": "script",
+      "confidence": "high",
+      "evidence": [],
+      "searched": [
+        "codecov.yml",
+        ".coveragerc",
+        "pyproject.toml",
+        "jest/vitest.config.*",
+        "pom.xml/build.gradle(jacoco)",
+        ".github/workflows/*"
+      ],
+      "note": "未发现测试覆盖率门槛配置。"
+    },
+    {
+      "id": "C4",
+      "status": "fail",
+      "method": "script",
+      "confidence": "high",
+      "evidence": [],
+      "searched": [
+        ".github/dependabot.yml",
+        "renovate.json",
+        "codeql",
+        ".gitleaks.toml",
+        ".gitignore(.env)"
+      ],
+      "note": "未发现依赖/密钥扫描配置，且 .gitignore 未排除 .env。"
+    },
+    {
+      "id": "C5",
+      "status": "fail",
+      "method": "script",
+      "confidence": "high",
+      "evidence": [],
+      "searched": [
+        "CODEOWNERS",
+        ".github/CODEOWNERS",
+        ".github/pull_request_template.md",
+        ".github/PULL_REQUEST_TEMPLATE/*"
+      ],
+      "note": "未发现 CODEOWNERS 或合并请求模板。"
+    },
+    {
+      "id": "C6",
+      "status": "fail",
+      "method": "script",
+      "confidence": "high",
+      "evidence": [],
+      "searched": [
+        ".claude/settings.json",
+        ".codex/config.toml",
+        ".gemini/settings.json",
+        "opencode.json"
+      ],
+      "note": "未发现智能体工具的权限边界或沙箱配置。"
+    },
+    {
+      "id": "D1",
+      "status": "pass",
+      "method": "judgment",
+      "confidence": "high",
+      "evidence": [
+        {
+          "path": "README.md",
+          "line": 16,
+          "quote": "Spring Petclinic is a [Spring Boot](https://spring.io/guides/gs/spring-boot) application"
+        },
+        {
+          "path": "README.md",
+          "line": 28,
+          "quote": "./mvnw spring-boot:run"
+        }
+      ],
+      "searched": [],
+      "note": "README 清晰说明了项目定位以及 Maven/Gradle 本地启动方式。"
+    },
+    {
+      "id": "D2",
+      "status": "fail",
+      "method": "judgment",
+      "confidence": "high",
+      "evidence": [],
+      "searched": [
+        "ARCHITECTURE.md",
+        "DESIGN.md",
+        "docs/"
+      ],
+      "note": "仓库内没有架构或设计文档，README 仅链接到一份标注为过时的外部幻灯片。"
+    },
+    {
+      "id": "D3",
+      "status": "pass",
+      "method": "judgment",
+      "confidence": "high",
+      "evidence": [
+        {
+          "path": "src/main/java/org/springframework/samples/petclinic/PetClinicApplication.java",
+          "line": 1,
+          "quote": "/*"
+        }
+      ],
+      "searched": [],
+      "note": "按标准 Spring Boot 领域包（owner、vet、system、model）划分，目录层次清晰。"
+    },
+    {
+      "id": "D4",
+      "status": "pass",
+      "method": "script",
+      "confidence": "high",
+      "evidence": [
+        {
+          "path": "src/main/java/org/springframework/samples/petclinic/owner/PetController.java",
+          "line": 1,
+          "quote": "/*"
+        },
+        {
+          "path": "src/main/java/org/springframework/samples/petclinic/owner/OwnerController.java",
+          "line": 1,
+          "quote": "/*"
+        },
+        {
+          "path": "src/main/java/org/springframework/samples/petclinic/owner/Owner.java",
+          "line": 1,
+          "quote": "/*"
+        }
+      ],
+      "searched": [],
+      "note": "超过 1000 行的源码文件共 0 个，占比 0.0%（低于 2%）。"
+    },
+    {
+      "id": "D5",
+      "status": "na",
+      "method": "script",
+      "confidence": "high",
+      "evidence": [],
+      "searched": [
+        ".gitattributes",
+        ".cursorignore",
+        ".claudeignore",
+        ".aiignore"
+      ],
+      "note": "未检测到明显的生成代码或第三方代码目录，记为不适用。"
+    },
+    {
+      "id": "D6",
+      "status": "partial",
+      "method": "judgment",
+      "confidence": "medium",
+      "evidence": [
+        {
+          "path": "README.md",
+          "line": 172,
+          "quote": "## Contributing"
+        },
+        {
+          "path": "README.md",
+          "line": 176,
+          "quote": "All commits must include a __Signed-off-by__ trailer"
+        }
+      ],
+      "searched": [],
+      "note": "没有独立的 CONTRIBUTING.md，但在 README 末尾简要说明了 Issue 渠道、代码风格和 DCO 提交要求。"
+    },
+    {
+      "id": "E1",
+      "status": "fail",
+      "method": "script",
+      "confidence": "high",
+      "evidence": [],
+      "searched": [
+        "Cargo.lock",
+        "Gemfile.lock",
+        "Package.resolved",
+        "Pipfile.lock",
+        "bun.lock",
+        "bun.lockb",
+        "composer.lock",
+        "flake.lock",
+        "go.sum",
+        "gradle.lockfile",
+        "mix.lock",
+        "package-lock.json",
+        "pdm.lock",
+        "pnpm-lock.yaml",
+        "poetry.lock",
+        "pubspec.lock",
+        "requirements.lock",
+        "uv.lock",
+        "yarn.lock"
+      ],
+      "note": "检测到依赖清单（如 build.gradle），但缺少对应的锁文件。"
+    },
+    {
+      "id": "E2",
+      "status": "pass",
+      "method": "script",
+      "confidence": "high",
+      "evidence": [
+        {
+          "path": "gradlew",
+          "line": 1,
+          "quote": "#!/bin/sh"
+        },
+        {
+          "path": "mvnw",
+          "line": 1,
+          "quote": "#!/bin/sh"
+        },
+        {
+          "path": "gradle/wrapper/gradle-wrapper.properties",
+          "line": 1,
+          "quote": "distributionBase=GRADLE_USER_HOME"
+        }
+      ],
+      "searched": [],
+      "note": "已固定语言或构建工具链版本。"
+    },
+    {
+      "id": "E3",
+      "status": "pass",
+      "method": "judgment",
+      "confidence": "high",
+      "evidence": [
+        {
+          "path": "README.md",
+          "line": 28,
+          "quote": "./mvnw spring-boot:run"
+        }
+      ],
+      "searched": [],
+      "note": "自带 Maven/Gradle Wrapper 和内存 H2 数据库，一条 ./mvnw 命令即可完成依赖拉取并启动。"
+    },
+    {
+      "id": "E4",
+      "status": "pass",
+      "method": "script",
+      "confidence": "high",
+      "evidence": [
+        {
+          "path": "docker-compose.yml",
+          "line": 1,
+          "quote": "services:"
+        },
+        {
+          "path": ".devcontainer/Dockerfile",
+          "line": 1,
+          "quote": "# Not actually used by the devcontainer, but it is used by gitpod"
+        },
+        {
+          "path": ".devcontainer/devcontainer-lock.json",
+          "line": 1,
+          "quote": "{"
+        }
+      ],
+      "searched": [],
+      "note": "已提供容器化或可复现开发环境配置。"
+    },
+    {
+      "id": "E5",
+      "status": "na",
+      "method": "script",
+      "confidence": "high",
+      "evidence": [],
+      "searched": [
+        ".env.example",
+        ".env.sample",
+        ".env.template",
+        "config.example.*",
+        "application-example.*"
+      ],
+      "note": "未发现本地环境变量配置痕迹，暂记为不适用（若项目实际需要本地配置可改判）。"
+    },
+    {
+      "id": "F1",
+      "status": "fail",
+      "method": "script",
+      "confidence": "high",
+      "evidence": [],
+      "searched": [
+        ".agents/skills/",
+        "skills/*/SKILL.md",
+        ".claude/skills/",
+        ".claude/commands/",
+        ".codex/skills/",
+        ".gemini/skills/",
+        ".cursor/commands/",
+        ".github/prompts/"
+      ],
+      "note": "未发现可复用的智能体技能或命令目录。"
+    },
+    {
+      "id": "F2",
+      "status": "fail",
+      "method": "script",
+      "confidence": "high",
+      "evidence": [],
+      "searched": [
+        "**/AGENTS.md",
+        "**/CLAUDE.md",
+        ".cursor/rules/*.mdc",
+        ".github/instructions/*.instructions.md",
+        ".claude/rules/"
+      ],
+      "note": "未发现分目录说明或带匹配范围的规则文件。"
+    },
+    {
+      "id": "F3",
+      "status": "fail",
+      "method": "script",
+      "confidence": "high",
+      "evidence": [],
+      "searched": [
+        ".claude/settings.json(hooks)",
+        ".gemini/settings.json(hooks)",
+        ".cursor/hooks.json"
+      ],
+      "note": "未发现智能体工具钩子配置。"
+    },
+    {
+      "id": "F4",
+      "status": "fail",
+      "method": "script",
+      "confidence": "high",
+      "evidence": [],
+      "searched": [
+        ".mcp.json",
+        ".cursor/mcp.json",
+        ".vscode/mcp.json",
+        ".claude/mcp.json",
+        ".codex/config.toml(mcp_servers)",
+        ".gemini/settings.json(mcpServers)"
+      ],
+      "note": "未发现 MCP 或外部工具接入配置。"
+    },
+    {
+      "id": "F5",
+      "status": "fail",
+      "method": "script",
+      "confidence": "high",
+      "evidence": [],
+      "searched": [
+        "specs/",
+        "openspec/",
+        ".spec/",
+        ".github/ISSUE_TEMPLATE/",
+        ".gitlab/issue_templates/"
+      ],
+      "note": "未发现规格目录或问题模板。"
+    }
+  ],
+  "prediction": [
+    "仓库没有给智能体读的说明文件，智能体会从 README 知道怎么启动，但容易漏掉提交必须带 Signed-off-by 与运行 Checkstyle 检查 [A1, A5]。",
+    "文档未写明全量与单个测试命令，智能体改完代码后需要翻看 CI 或 pom.xml 才能确认该跑 ./mvnw verify [B2, B3]。",
+    "好在测试占比超过 50% 且 PR 流水线跑校验，智能体改动若破坏功能或格式通常能被拦住 [B1, C1, C2]。"
+  ],
+  "top_fixes": [
+    {
+      "title": "新增根目录 AGENTS.md",
+      "why": "维度 A 仅 30 分（低于 40 分封顶警戒线），补齐说明可大幅拉升总分并消除后续升级的封顶障碍",
+      "how": "总结目录结构、./mvnw verify 全量与单测命令、Checkstyle/格式校验和 DCO 提交要求",
+      "effort": "小",
+      "checks": [
+        "A1",
+        "A2",
+        "A4",
+        "A5"
+      ]
+    },
+    {
+      "title": "在文档中明确单测与全量测试命令",
+      "why": "让智能体改完单个领域包后能快速做局部回归验证",
+      "how": "在 AGENTS.md 和 README 补充 ./mvnw test 与 ./mvnw test -Dtest=OwnerControllerTests 示例",
+      "effort": "小",
+      "checks": [
+        "B2",
+        "B3"
+      ]
+    },
+    {
+      "title": "补充依赖扫描与合并请求评审模板",
+      "why": "缺少 Dependabot、CODEOWNERS 与 PR 模板会让自动化变更缺少审查门禁",
+      "how": "添加 .github/dependabot.yml 与 .github/pull_request_template.md",
+      "effort": "小",
+      "checks": [
+        "C4",
+        "C5"
+      ]
+    },
+    {
+      "title": "增加 Maven 依赖锁定或校验策略并配置覆盖率阈值",
+      "why": "防止依赖解析漂移，并在 CI 中为测试覆盖率建立明确下限",
+      "how": "在 JaCoCo 插件中配置 check 目标与最低覆盖率规则",
+      "effort": "中",
+      "checks": [
+        "C3",
+        "E1"
+      ]
+    }
+  ],
+  "security_notices": []
+}

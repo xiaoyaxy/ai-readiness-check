@@ -376,7 +376,10 @@ def collect_evidence(repo_input: str, out_dir: Path, repo_name_override: Optiona
     formatters = [make_hit(repo_dir, rel) for rel in all_files if any(rx.search(rel) for rx in fmt_regexes)]
     for fname, rx in [
         ("pyproject.toml", re.compile(r"^\s*\[tool\.(black|isort|ruff\.format)\b")),
-        ("pom.xml", re.compile(r"(spotless|google-java-format)", re.IGNORECASE)),
+        ("package.json", re.compile(r'"prettier"\s*:')),
+        (".pre-commit-config.yaml", re.compile(r"(ruff-format|mirrors-prettier|\bblack\b|id:\s*prettier)")),
+        (".pre-commit-config.yml", re.compile(r"(ruff-format|mirrors-prettier|\bblack\b|id:\s*prettier)")),
+        ("pom.xml", re.compile(r"(spotless|google-java-format|spring-javaformat)", re.IGNORECASE)),
         ("build.gradle", re.compile(r"(spotless|google-java-format|ktfmt)", re.IGNORECASE)),
         ("build.gradle.kts", re.compile(r"(spotless|google-java-format|ktfmt)", re.IGNORECASE)),
     ]:
@@ -406,8 +409,12 @@ def collect_evidence(repo_input: str, out_dir: Path, repo_name_override: Optiona
         or rel in (".gitlab-ci.yml", "Jenkinsfile", ".circleci/config.yml", ".travis.yml", "azure-pipelines.yml", ".buildkite/pipeline.yml", "bitbucket-pipelines.yml")
     ]
 
-    # C3: coverage thresholds
-    cov_re = re.compile(r"(coverageThreshold|fail_under|--cov-fail-under|thresholds\s*:|jacoco|codecov|target\s*:\s*\d+%)", re.IGNORECASE)
+    # C3: coverage thresholds (must indicate an actual threshold/gate, not just reporting plugin)
+    cov_re = re.compile(
+        r"(coverageThreshold|fail_under|--cov-fail-under|thresholds\s*:|violationRules|"
+        r"jacocoTestCoverageVerification|<minimum>\s*0?\.\d+|target\s*:\s*\d+%)",
+        re.IGNORECASE,
+    )
     coverage_thresholds: List[Dict[str, Any]] = []
     for rel in all_files:
         if rel in ("codecov.yml", ".codecov.yml", ".github/codecov.yml", ".coveragerc", "pyproject.toml", "package.json", "pom.xml", "build.gradle", "build.gradle.kts") or re.match(r"^(jest|vitest)\.config\.(js|mjs|cjs|ts)$", rel) or (rel.startswith(".github/workflows/") and rel.endswith((".yml", ".yaml"))):

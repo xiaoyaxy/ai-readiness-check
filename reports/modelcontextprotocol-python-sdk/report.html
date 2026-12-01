@@ -1,0 +1,750 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>modelcontextprotocol/python-sdk · 项目AI就绪度体检</title>
+<style>
+:root {
+  --bg: #f8fafc;
+  --surface: #ffffff;
+  --surface-subtle: #f1f5f9;
+  --border: #e2e8f0;
+  --border-strong: #cbd5e1;
+  --text: #0f172a;
+  --text-secondary: #475569;
+  --text-muted: #64748b;
+  --accent: #2563eb;
+  --accent-soft: #eff6ff;
+  --pass: #15803d;
+  --pass-bg: #dcfce7;
+  --partial: #b45309;
+  --partial-bg: #fef3c7;
+  --fail: #b91c1c;
+  --fail-bg: #fee2e2;
+  --na: #475569;
+  --na-bg: #e2e8f0;
+  --bar-track: #e2e8f0;
+  --bar-ok: #2563eb;
+  --bar-high: #16a34a;
+  --bar-warn: #dc2626;
+  --code-bg: #f1f5f9;
+  --shadow: 0 1px 2px rgba(15, 23, 42, 0.05);
+  --radius: 12px;
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0b1120;
+    --surface: #111827;
+    --surface-subtle: #1e293b;
+    --border: #1f2937;
+    --border-strong: #334155;
+    --text: #f1f5f9;
+    --text-secondary: #cbd5e1;
+    --text-muted: #94a3b8;
+    --accent: #60a5fa;
+    --accent-soft: rgba(59, 130, 246, 0.14);
+    --pass: #4ade80;
+    --pass-bg: rgba(34, 197, 94, 0.16);
+    --partial: #fbbf24;
+    --partial-bg: rgba(245, 158, 11, 0.16);
+    --fail: #f87171;
+    --fail-bg: rgba(239, 68, 68, 0.16);
+    --na: #94a3b8;
+    --na-bg: rgba(148, 163, 184, 0.16);
+    --bar-track: #1e293b;
+    --bar-ok: #60a5fa;
+    --bar-high: #4ade80;
+    --bar-warn: #f87171;
+    --code-bg: #0f172a;
+    --shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+  }
+}
+
+:root[data-theme="dark"] {
+  --bg: #0b1120;
+  --surface: #111827;
+  --surface-subtle: #1e293b;
+  --border: #1f2937;
+  --border-strong: #334155;
+  --text: #f1f5f9;
+  --text-secondary: #cbd5e1;
+  --text-muted: #94a3b8;
+  --accent: #60a5fa;
+  --accent-soft: rgba(59, 130, 246, 0.14);
+  --pass: #4ade80;
+  --pass-bg: rgba(34, 197, 94, 0.16);
+  --partial: #fbbf24;
+  --partial-bg: rgba(245, 158, 11, 0.16);
+  --fail: #f87171;
+  --fail-bg: rgba(239, 68, 68, 0.16);
+  --na: #94a3b8;
+  --na-bg: rgba(148, 163, 184, 0.16);
+  --bar-track: #1e293b;
+  --bar-ok: #60a5fa;
+  --bar-high: #4ade80;
+  --bar-warn: #f87171;
+  --code-bg: #0f172a;
+  --shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+code, pre { font-family: var(--font-mono); }
+
+.container {
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 24px 20px 64px;
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+  font-size: 13px;
+  color: var(--text-muted);
+}
+.topbar-left { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.brand-pill {
+  font-weight: 600;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 13px;
+  font-family: inherit;
+  cursor: pointer;
+}
+.btn:hover { background: var(--surface-subtle); }
+
+.disclaimer {
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: var(--surface-subtle);
+  border: 1px solid var(--border);
+  color: var(--text-secondary);
+  font-size: 13px;
+  margin-bottom: 20px;
+}
+
+.security-banner {
+  padding: 14px 16px;
+  border-radius: var(--radius);
+  background: var(--fail-bg);
+  border: 1px solid var(--fail);
+  color: var(--text);
+  margin-bottom: 20px;
+}
+.security-banner h3 { margin: 0 0 6px; font-size: 15px; color: var(--fail); }
+.security-banner ul { margin: 6px 0 0; padding-left: 18px; font-size: 13px; }
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 22px 24px;
+  box-shadow: var(--shadow);
+  margin-bottom: 20px;
+}
+
+.header-title {
+  margin: 0 0 8px;
+  font-size: 26px;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  word-break: break-word;
+}
+.meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  font-size: 13px;
+  color: var(--text-muted);
+  margin-bottom: 18px;
+}
+.meta-row code {
+  background: var(--code-bg);
+  padding: 1px 6px;
+  border-radius: 5px;
+  font-size: 12px;
+  color: var(--text);
+}
+
+.verdict-grid {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 20px 24px;
+  align-items: center;
+}
+.score-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: 132px;
+  padding: 16px 20px;
+  border-radius: 12px;
+  background: var(--surface-subtle);
+  border: 1px solid var(--border);
+}
+.score-num {
+  font-size: 40px;
+  font-weight: 700;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+.score-sub { font-size: 12px; color: var(--text-muted); margin-top: 4px; }
+
+.grade-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 600;
+}
+.grade-ready { background: var(--pass-bg); color: var(--pass); }
+.grade-usable { background: var(--accent-soft); color: var(--accent); }
+.grade-starter { background: var(--partial-bg); color: var(--partial); }
+.grade-not-ready { background: var(--fail-bg); color: var(--fail); }
+
+.verdict-summary { margin: 10px 0 12px; font-size: 15px; color: var(--text); }
+.cap-alert {
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: var(--partial-bg);
+  color: var(--partial);
+  font-size: 13px;
+  margin-bottom: 12px;
+  font-weight: 500;
+}
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip {
+  font-size: 12px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: var(--surface-subtle);
+  border: 1px solid var(--border);
+  color: var(--text-secondary);
+  font-variant-numeric: tabular-nums;
+}
+
+.section-title {
+  margin: 0 0 14px;
+  font-size: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.section-sub { font-size: 13px; font-weight: 400; color: var(--text-muted); }
+
+.prediction-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+.prediction-item {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: var(--surface-subtle);
+  border-left: 3px solid var(--accent);
+  font-size: 14px;
+}
+.prediction-num {
+  flex-shrink: 0;
+  width: 22px;
+  height: 22px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 2px;
+}
+
+.check-ref {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  padding: 1px 6px;
+  border-radius: 5px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  margin: 0 2px;
+}
+
+.dim-list { display: grid; gap: 14px; }
+.dim-row { display: grid; gap: 6px; }
+.dim-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  font-size: 14px;
+}
+.dim-name { font-weight: 600; }
+.dim-weight { font-size: 12px; color: var(--text-muted); font-weight: 400; margin-left: 6px; }
+.dim-question { font-size: 12px; color: var(--text-muted); }
+.dim-score { font-weight: 700; font-variant-numeric: tabular-nums; font-size: 15px; }
+.dim-score.warn { color: var(--fail); }
+.bar-track {
+  position: relative;
+  height: 10px;
+  border-radius: 999px;
+  background: var(--bar-track);
+  overflow: hidden;
+}
+.bar-threshold {
+  position: absolute;
+  left: 40%;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: var(--border-strong);
+  z-index: 2;
+}
+.bar-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: var(--bar-ok);
+}
+.bar-fill.high { background: var(--bar-high); }
+.bar-fill.warn { background: var(--bar-warn); }
+
+.fix-list { display: grid; gap: 12px; }
+.fix-card {
+  padding: 14px 16px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--surface-subtle);
+}
+.fix-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 6px;
+}
+.fix-title { font-weight: 600; font-size: 15px; }
+.effort-pill {
+  font-size: 12px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-weight: 600;
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  color: var(--text-secondary);
+}
+.fix-body { font-size: 13px; color: var(--text-secondary); margin: 4px 0; }
+.fix-body strong { color: var(--text); }
+
+.filter-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+.filter-btn {
+  padding: 5px 11px;
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--text-secondary);
+  font-size: 12px;
+  font-family: inherit;
+  cursor: pointer;
+}
+.filter-btn.active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #ffffff;
+}
+
+.dim-group { margin-bottom: 22px; }
+.dim-group:last-child { margin-bottom: 0; }
+.dim-group-title {
+  font-size: 15px;
+  font-weight: 600;
+  margin: 0 0 10px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.table-wrap { overflow-x: auto; }
+table.checks-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+table.checks-table th {
+  text-align: left;
+  font-weight: 600;
+  color: var(--text-muted);
+  font-size: 12px;
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--border);
+  white-space: nowrap;
+}
+table.checks-table td {
+  padding: 10px 10px;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+}
+table.checks-table tr:last-child td { border-bottom: none; }
+table.checks-table tr.hidden-row { display: none; }
+
+.check-id { font-family: var(--font-mono); font-weight: 700; white-space: nowrap; }
+.check-title { font-weight: 600; color: var(--text); margin-bottom: 2px; }
+.check-note { color: var(--text-secondary); font-size: 12.5px; }
+
+.status-badge {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.status-pass { background: var(--pass-bg); color: var(--pass); }
+.status-partial { background: var(--partial-bg); color: var(--partial); }
+.status-fail { background: var(--fail-bg); color: var(--fail); }
+.status-na { background: var(--na-bg); color: var(--na); }
+
+.method-meta { font-size: 12px; color: var(--text-muted); white-space: nowrap; }
+.evidence-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.evidence-item { font-size: 12px; word-break: break-word; }
+.evidence-path {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  background: var(--code-bg);
+  padding: 1px 5px;
+  border-radius: 4px;
+}
+.evidence-quote {
+  display: block;
+  margin-top: 2px;
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+}
+.searched-list { font-size: 12px; color: var(--text-muted); }
+
+.largest-files {
+  margin-top: 14px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: var(--surface-subtle);
+  font-size: 12.5px;
+}
+.largest-files h4 { margin: 0 0 6px; font-size: 13px; }
+.largest-files ul { margin: 0; padding-left: 18px; }
+
+.draft-box {
+  position: relative;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--code-bg);
+  overflow: hidden;
+}
+.draft-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 14px;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface-subtle);
+  font-size: 12.5px;
+  color: var(--text-muted);
+}
+.draft-pre {
+  margin: 0;
+  padding: 16px;
+  overflow-x: auto;
+  font-size: 12.5px;
+  line-height: 1.55;
+  white-space: pre-wrap;
+  word-break: break-word;
+  max-height: 460px;
+}
+
+.method-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 14px;
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+.method-card {
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: var(--surface-subtle);
+}
+.method-card h4 { margin: 0 0 6px; font-size: 14px; color: var(--text); }
+.method-card ul { margin: 0; padding-left: 18px; }
+
+footer {
+  margin-top: 28px;
+  text-align: center;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+@media (max-width: 720px) {
+  .container { padding: 16px 14px 48px; }
+  .card { padding: 16px; }
+  .header-title { font-size: 21px; }
+  .verdict-grid { grid-template-columns: 1fr; }
+  .score-box { flex-direction: row; gap: 14px; justify-content: flex-start; }
+  table.checks-table thead { display: none; }
+  table.checks-table, table.checks-table tbody, table.checks-table tr, table.checks-table td {
+    display: block;
+    width: 100%;
+  }
+  table.checks-table tr {
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  table.checks-table td {
+    padding: 4px 0;
+    border-bottom: none;
+  }
+}
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="topbar">
+    <div class="topbar-left">
+      <span class="brand-pill">项目AI就绪度体检</span>
+      <a href="../index.html">← 返回汇总对比</a>
+    </div>
+    <button class="btn" id="themeToggle" type="button" aria-label="切换浅色或深色主题">切换主题</button>
+  </div>
+
+  <div class="disclaimer">
+    本报告只评估该仓库在某一提交下对 AI 编程智能体的就绪程度，不代表对项目质量的评价。
+  </div>
+
+  
+
+  <section class="card">
+    <h1 class="header-title"><a href="https://github.com/modelcontextprotocol/python-sdk" target="_blank" rel="noopener noreferrer">modelcontextprotocol/python-sdk</a></h1>
+    <div class="meta-row">
+      <span>提交哈希：<code title="77001c96f9507be0f4d009b83210a384a5e08bda">77001c9</code></span>
+      <span>体检日期：2026-12-01</span>
+      <span>文件总数：1726（源码 595 / 测试 286）</span>
+    </div>
+
+    <div class="verdict-grid">
+      <div class="score-box">
+        <div class="score-num">89</div>
+        <div class="score-sub">加权总分 / 100</div>
+      </div>
+      <div>
+        <span class="grade-badge grade-ready">就绪</span>
+        <p class="verdict-summary">modelcontextprotocol/python-sdk 综合得分 89 分，核心说明、自检手段与门禁较完整，已具备让 AI 编程智能体稳定协作的基础条件。</p>
+        
+        <div class="chips">
+          <span class="chip">通过 28</span><span class="chip">部分通过 0</span><span class="chip">不通过 5</span><span class="chip">不适用 1</span><span class="chip">语言：Python 99% · Shell 1% · JavaScript 0%</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2 class="section-title">现在把智能体放进来会怎样 <span class="section-sub">基于本次检查证据的三条具体预测</span></h2>
+    <ol class="prediction-list">
+      <li class="prediction-item"><span class="prediction-num">1</span><div>智能体进入仓库第一眼即可从 AGENTS.md 与 CLAUDE.md 获取精准命令、禁区和 100% 覆盖率要求，几乎无需盲目试错 [<a class="check-ref" href="#check-A1">A1</a>, <a class="check-ref" href="#check-A2">A2</a>, <a class="check-ref" href="#check-A5">A5</a>]。</div></li><li class="prediction-item"><span class="prediction-num">2</span><div>改完代码后既可用定向命令快速验证单文件，又有 100% 覆盖率门槛、pyright、ruff 与 pre-commit 形成强自检闭环 [<a class="check-ref" href="#check-B2">B2</a>, <a class="check-ref" href="#check-B3">B3</a>, <a class="check-ref" href="#check-C2">C2</a>, <a class="check-ref" href="#check-C3">C3</a>]。</div></li><li class="prediction-item"><span class="prediction-num">3</span><div>主要可继续完善的点在于仓库级智能体权限边界、容器化开发环境以及按目录细分的规则沉淀 [<a class="check-ref" href="#check-C6">C6</a>, <a class="check-ref" href="#check-E4">E4</a>, <a class="check-ref" href="#check-F2">F2</a>]。</div></li>
+    </ol>
+  </section>
+
+  <section class="card">
+    <h2 class="section-title">六个维度的得分 <span class="section-sub">竖线为 40 分警戒线（A 或 B 低于 40 分触发封顶）</span></h2>
+    <div class="dim-list">
+      <div class="dim-row">  <div class="dim-head">    <div><span class="dim-name">A. 给 AI 的项目说明</span><span class="dim-weight">权重 25%</span><div class="dim-question">智能体进来第一眼，能不能知道这个项目怎么构建、怎么测、有什么规矩</div></div>    <div class="dim-score">100 分</div>  </div>  <div class="bar-track">    <div class="bar-threshold" title="40 分警戒线"></div>    <div class="bar-fill high" style="width: 100%;"></div>  </div></div><div class="dim-row">  <div class="dim-head">    <div><span class="dim-name">B. 可验证性</span><span class="dim-weight">权重 25%</span><div class="dim-question">智能体改完代码，能不能自己检查改对了没有</div></div>    <div class="dim-score">100 分</div>  </div>  <div class="bar-track">    <div class="bar-threshold" title="40 分警戒线"></div>    <div class="bar-fill high" style="width: 100%;"></div>  </div></div><div class="dim-row">  <div class="dim-head">    <div><span class="dim-name">C. 门禁与安全边界</span><span class="dim-weight">权重 15%</span><div class="dim-question">智能体改错了，有没有东西拦住</div></div>    <div class="dim-score">83 分</div>  </div>  <div class="bar-track">    <div class="bar-threshold" title="40 分警戒线"></div>    <div class="bar-fill high" style="width: 83%;"></div>  </div></div><div class="dim-row">  <div class="dim-head">    <div><span class="dim-name">D. 可理解性</span><span class="dim-weight">权重 15%</span><div class="dim-question">仓库的结构和文档，是否让智能体容易找到该改的地方</div></div>    <div class="dim-score">100 分</div>  </div>  <div class="bar-track">    <div class="bar-threshold" title="40 分警戒线"></div>    <div class="bar-fill high" style="width: 100%;"></div>  </div></div><div class="dim-row">  <div class="dim-head">    <div><span class="dim-name">E. 环境可复现</span><span class="dim-weight">权重 10%</span><div class="dim-question">智能体能不能把环境搭起来</div></div>    <div class="dim-score">80 分</div>  </div>  <div class="bar-track">    <div class="bar-threshold" title="40 分警戒线"></div>    <div class="bar-fill high" style="width: 80%;"></div>  </div></div><div class="dim-row">  <div class="dim-head">    <div><span class="dim-name">F. 可复用的规则与技能</span><span class="dim-weight">权重 10%</span><div class="dim-question">团队有没有把做法沉淀成智能体能直接用的资产</div></div>    <div class="dim-score">40 分</div>  </div>  <div class="bar-track">    <div class="bar-threshold" title="40 分警戒线"></div>    <div class="bar-fill " style="width: 40%;"></div>  </div></div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2 class="section-title">最值得做的五件事 <span class="section-sub">按“影响大、成本小”排序</span></h2>
+    <div class="fix-list">
+      <div class="fix-card">  <div class="fix-head">    <div class="fix-title">1. 为智能体工具增加仓库级权限与沙箱配置</div>    <div><a class="check-ref" href="#check-C6">C6</a> <a class="check-ref" href="#check-F3">F3</a> <span class="effort-pill">工作量：小</span></div>  </div>  <div class="fix-body"><strong>为什么：</strong>已有丰富技能与工作流，补齐仓库级只读/命令白名单边界可降低误操作风险</div>  <div class="fix-body"><strong>怎么做：</strong>在 .claude/settings.json 或跨工具配置中声明允许的 uv/pytest/ruff 命令及禁止操作</div></div><div class="fix-card">  <div class="fix-head">    <div class="fix-title">2. 提供 DevContainer 开发环境配置</div>    <div><a class="check-ref" href="#check-E4">E4</a> <span class="effort-pill">工作量：小</span></div>  </div>  <div class="fix-body"><strong>为什么：</strong>进一步统一 Python 3.11+、uv 与 Node 24（用于测试工作流脚本）的本地环境</div>  <div class="fix-body"><strong>怎么做：</strong>新增 .devcontainer/devcontainer.json 预装 Python、uv 与 Node</div></div><div class="fix-card">  <div class="fix-head">    <div class="fix-title">3. 按子目录沉淀细粒度规则（如 i18n/ 或 examples/）</div>    <div><a class="check-ref" href="#check-F2">F2</a> <span class="effort-pill">工作量：小</span></div>  </div>  <div class="fix-body"><strong>为什么：</strong>仓库内对 i18n 生成文件和 examples 有特殊约束，放到对应目录的 AGENTS.md 可避免上下文遗漏</div>  <div class="fix-body"><strong>怎么做：</strong>在 i18n/ 与 examples/ 下添加简短的局部规则文件</div></div>
+    </div>
+  </section>
+
+  <section class="card" id="checks">
+    <h2 class="section-title">逐项检查（34 项） <span class="section-sub">所有结论均绑定具体提交下的真实文件与行号</span></h2>
+    <div class="filter-bar" role="group" aria-label="按检查状态筛选">
+      <button class="filter-btn active" type="button" data-filter="all">全部 (34)</button>
+      <button class="filter-btn" type="button" data-filter="fail">不通过 (5)</button>
+      <button class="filter-btn" type="button" data-filter="partial">部分通过 (0)</button>
+      <button class="filter-btn" type="button" data-filter="pass">通过 (28)</button>
+      <button class="filter-btn" type="button" data-filter="na">不适用 (1)</button>
+    </div>
+    <div class="dim-group">  <h3 class="dim-group-title"><span>A. 给 AI 的项目说明</span><span>100 分</span></h3>  <div class="table-wrap"><table class="checks-table">    <thead><tr><th style="width:48px;">编号</th><th>检查项与说明</th><th style="width:92px;">状态</th><th style="width:105px;">取证与把握</th><th style="width:36%;">证据</th></tr></thead>    <tbody><tr id="check-A1" data-status="pass">  <td class="check-id">A1</td>  <td><div class="check-title">是否有给智能体读的说明文件</div><div class="check-note">发现 2 个智能体项目说明文件（如 AGENTS.md）。</div></td>  <td><span class="status-badge status-pass">通过</span></td>  <td class="method-meta">脚本取证<br>把握：高</td>  <td><ul class="evidence-list"><li class="evidence-item"><a class="evidence-path" href="https://github.com/modelcontextprotocol/python-sdk/blob/77001c96f9507be0f4d009b83210a384a5e08bda/AGENTS.md#L1" target="_blank" rel="noopener noreferrer">AGENTS.md:1</a><span class="evidence-quote"># Development Guidelines</span></li><li class="evidence-item"><a class="evidence-path" href="https://github.com/modelcontextprotocol/python-sdk/blob/77001c96f9507be0f4d009b83210a384a5e08bda/CLAUDE.md#L1" target="_blank" rel="noopener noreferrer">CLAUDE.md:1</a><span class="evidence-quote">@AGENTS.md</span></li></ul></td></tr><tr id="check-A2" data-status="pass">  <td class="check-id">A2</td>  <td><div class="check-title">是否写明构建、测试、运行的命令</div><div class="check-note">AGENTS.md 清晰列出了依赖管理、全量/局部测试、格式化、lint 与类型检查的可直接执行命令。</div></td>  <td><span class="status-badge status-pass">通过</span></td>  <td class="method-meta">智能体判断<br>把握：高</td>  <td><ul class="evidence-list"><li class="evidence-item"><a class="evidence-path" href="https://github.com/modelcontextprotocol/python-sdk/blob/77001c96f9507be0f4d009b83210a384a5e08bda/AGENTS.md#L70" target="_blank" rel="noopener noreferrer">AGENTS.md:70</a><span class="evidence-quote">- Framework: `uv run --frozen pytest`</span></li><li class="evidence-item"><a class="evidence-path" href="https://github.com/modelcontextprotocol/python-sdk/blob/77001c96f9507be0f4d009b83210a384a5e08bda/AGENTS.md#L152" target="_blank" rel="noopener noreferrer">AGENTS.md:152</a><span class="evidence-quote">- Format: `uv run --frozen ruff format .`</span></li><li class="evidence-item"><a class="evidence-path" href="https://github.com/modelcontextprotocol/python-sdk/blob/77001c96f9507be0f4d009b83210a384a5e08bda/AGENTS.md#L154" target="_blank" rel="noopener noreferrer">AGENTS.md:154</a><span class="evidence-quote">- Type check: `uv run --frozen pyright`</span></li></ul></td></tr><tr id="check-A3" data-status="pass">  <td class="check-id">A3</td>  <td><div class="check-title">写的命令是否对得上</div><div class="check-note">说明文件中可识别的 2 条命令均与构建配置一致。</div></td>  <td><span class="status-badge status-pass">通过</span></td>  <td class="method-meta">脚本取证<br>把握：高</td>  <td><ul class="evidence-list"><li class="evidence-item"><a class="evidence-path" href="https://github.com/modelcontextprotocol/python-sdk/blob/77001c96f9507be0f4d009b83210a384a5e08bda/AGENTS.md#L37" target="_blank" rel="noopener noreferrer">AGENTS.md:37</a><span class="evidence-quote">- Cross-version testing: `uv run --frozen --python 3.11 pytest ...` to run</span></li><li class="evidence-item"><a class="evidence-path" href="https://github.com/modelcontextprotocol/python-sdk/blob/77001c96f9507be0f4d009b83210a384a5e08bda/AGENTS.md#L152" target="_blank" rel="noopener noreferrer">AGENTS.md:152</a><span class="evidence-quote">- Format: `uv run --frozen ruff format .`</span></li></ul></td></tr><tr id="check-A4" data-status="pass">  <td class="check-id">A4</td>  <td><div class="check-title">是否说明架构和各目录的职责</div><div class="check-note">AGENTS.md 明确交代了分支模型、公共 API 入口、源码与测试镜像关系及 docs 组织方式。</div></td>  <td><span class="status-badge status-pass">通过</span></td>  <td class="method-meta">智能体判断<br>把握：高</td>  <td><ul class="evidence-list"><li class="evidence-item"><a class="evidence-path" href="https://github.com/modelcontextprotocol/python-sdk/blob/77001c96f9507be0f4d009b83210a384a5e08bda/AGENTS.md#L54" target="_blank" rel="noopener noreferrer">AGENTS.md:54</a><span class="evidence-quote">- `src/mcp/__init__.py` defines the public API surface via `__all__`.</span></li><li class="evidence-item"><a class="evidence-path" href="https://github.com/modelcontextprotocol/python-sdk/blob/77001c96f9507be0f4d009b83210a384a5e08bda/AGENTS.md#L81" target="_blank" rel="noopener noreferrer">AGENTS.md:81</a><span class="evidence-quote">- Test files mirror the source tree: `src/mcp/client/stdio.py` →</span></li></ul></td></tr><tr id="check-A5" data-status="pass">  <td class="check-id">A5</td>  <td><div class="check-title">是否写明约定和禁区</div><div class="check-note">非常详尽地写明了包管理禁令、编码规范、异步测试约束、覆盖率 pragma 禁区及 PR 关联 Issue 要求。</div></td>  <td><span class="status-badge status-pass">通过</span></td>  <td class="method-meta">智能体判断<br>把握：高</td>  <td><ul class="evidence-list"><li class="evidence-item"><a class="evidence-path" href="https://github.com/modelcontextprotocol/python-sdk/blob/77001c96f9507be0f4d009b83210a384a5e08bda/AGENTS.md#L28" target="_blank" rel="noopener noreferrer">AGENTS.md:28</a><span class="evidence-quote">- ONLY use uv, NEVER pip</span></li><li class="evidence-item"><a class="evidence-path" href="https://github.com/modelcontextprotocol/python-sdk/blob/77001c96f9507be0f4d009b83210a384a5e08bda/AGENTS.md#L40" target="_blank" rel="noopener noreferrer">AGENTS.md:40</a><span class="evidence-quote">- FORBIDDEN: `uv pip install`, `@latest` syntax</span></li><li class="evidence-item"><a class="evidence-path" href="https://github.com/modelcontextprotocol/python-sdk/blob/77001c96f9507be0f4d009b83210a384a5e08bda/AGENTS.md#L166" target="_blank" rel="noopener noreferrer">AGENTS.md:166</a><span class="evidence-quote">- **FORBIDDEN** `except Exception:` - unless in top-level handlers</span></li></ul></td></tr><tr id="check-A6" data-status="na">  <td class="check-id">A6</td>  <td><div class="check-title">多模块仓库是否有分目录的说明</div><div class="check-note">单模块仓库，无需分目录智能体说明文件。</div></td>  <td><span class="status-badge status-na">不适用</span></td>  <td class="method-meta">脚本取证<br>把握：高</td>  <td><div class="searched-list">已查找：pnpm-workspace.yaml, package.json(workspaces), pom.xml(modules), settings.gradle, Cargo.toml(workspace)（未找到）</div></td></tr></tbody>  </table></div></div><div class="dim-group">  <h3 class="dim-group-title"><span>B. 可验证性</span><span>100 分</span></h3>  <div class="table-wrap"><table class="checks-table">    <thead><tr><th style="width:48px;">编号</th><th>检查项与说明</th><th style="width:92px;">状态</th><th style="width:105px;">取证与把握</th><th style="width:36%;">证据</th></tr></thead>    <tbody><tr id="check-B1" data-status="pass">  <td class="check-id">B1</td>  <td><div class="check-title">是否有自动化测试</div><div class="check-note">测试文件 286 个、源码文件 595 个，比例为 0.48（达到 0.20 标准）。</div></td>  <td><span class="status-badge status-pass">通过</span></td>  <td class="method-meta">脚本取证<br>把握：高</td>  <td><ul class="evidence-list"><li class="evidence-item"><a class="evidence-path" href="https://github.com/modelcontextprotocol/python-sdk/blob/77001c96f9507be0f4d009b83210a384a5e08bda/.github/scripts/docs_preview.test.js#L1" target="_blank" rel="noopener noreferrer">.github/scripts/docs_preview.test.js:1</a><span class="evidence-quote">// Scenario tests for docs_preview.js: who gets a preview build (`authorize`)</span></li><li class="evidence-item"><a class="evidence-path" href="https://github.com/modelcontextprotocol/python-sdk/blob/77001c96f9507be0f4d009b83210a384a5e08bda/.github/scripts/pr_intake_gate.test.js#L1" target="_blank" rel="noopener noreferrer">.github/scripts/pr_intake_gate.test.js:1</a><span class="evidence-quote">// Scenario tests for pr_intake_gate.js. Each case sets up a tiny in-memory</span></li></ul></td></tr><tr id="check-B2" data-status="pass">  <td class="check-id">B2</td>  <td><div class="check-title">是否有一条写在文档里的命令能跑全部测试</div><div class="check-note">AGENTS.md 与 CONTRIBUTING.md 均写明了全量测试与覆盖率检查命令。</div></td>  <td><span class="status-badge status-pass">通过</span></td>  <td class="method-meta">智能体判断<br>把握：高</td>  <td><ul class="evidence-list"><li class="evidence-item"><a class="evidence-path" href="https://github.com/modelcontextprotocol/python-sdk/blob/77001c96f9507be0f4d009b83210a384a5e08bda/AGENTS.md#L102" target="_blank" rel="noopener noreferrer">AGENTS.md:102</a><span class="evidence-quote">- Full check: `./scripts/test` (~23s).</span></li><li class="evidence-item"><a class="evidence-path" href="https://github.com/modelcontextprotocol/python-sdk/blob/77001c96f9507be0f4d009b83210a384a5e08bda/CONTRIBUTING.md#L116" target="_blank" rel="noopener noreferrer">CONTRIBUTING.md:116</a><span class="evidence-quote">uv run pytest</span></li></ul></td></tr><tr id="check-B3" data-status="pass">  <td class="check-id">B3</td>  <td><div class="check-title">是否说明怎么只跑一个或一部分测试</div><div class="check-note">AGENTS.md 专门提供了带局部覆盖率校验的定向单文件测试命令模板。</div></td>  <td><span class="status-badge status-pass">通过</span></td>  <td class="method-meta">智能体判断<br>把握：高</td>  <td><ul class="evidence-list"><li class="evidence-item"><a class="evidence-path" href="https://github.com/modelcontextprotocol/python-sdk/blob/77001c96f9507be0f4d009b83210a384a5e08bda/AGENTS.md#L110" target="_blank" rel="noopener noreferrer">AGENTS.md:110</a><span class="evidence-quote">uv run --frozen coverage run -m pytest tests/path/test_foo.py</span></li></ul></td></tr><tr id="check-B4" data-status="pass">  <td class="check-id">B4</td>  <td><div class="check-title">是否配置了静态检查或类型检查</div><div class="check-note">已配置静态检查或类型检查工具。</div></td>  <td><span class="status-badge status-pass">通过</span></td>  <td class="method-meta">脚本取证<br>把握：高</td>  <td><ul class="evidence-list"><li class="evidence-item"><a class="evidence-path" href="https://github.com/modelcontextprotocol/python-sdk/blob/77001c96f9507be0f4d009b83210a384a5e08bda/pyproject.toml#L162" target="_blank" rel="noopener noreferrer">pyproject.toml:162</a><span class="evidence-quote">[tool.pyright]</span></li></ul></td></tr><tr id="check-B5" data-status="pass">  <td class="check-id">B5</td>  <td><div class="check-title">是否配置了代码格式化</div><div class="check-note">已配置代码格式化工具或风格配置。</div></td>  <td><span class="status-badge status-pass">通过</span></td>  <td class="method-meta">脚本取证<br>把握：高</td>  <td><ul class="evidence-list"><li class="evidence-item"><a class="evidence-path" href="https://github.com/modelcontextprotocol/python-sdk/blob/77001c96f9507be0f4d009b83210a384a5e08bda/.pre-commit-config.yaml#L9" target="_blank" rel="noopener noreferrer">.pre-commit-config.yaml:9</a><span class="evidence-quote">- repo: https://github.com/rbubley/mirrors-prettier</span></li></ul></td></tr><tr id="check-B6" data-status="pass">  <td class="check-id">B6</td>  <td><div class="check-title">是否有提交前的本地钩子</div><div class="check-note">已配置提交前的本地钩子。</div></td>  <td><span class="status-badge status-pass">通过</span></td>  <td class="method-meta">脚本取证<br>把握：高</td>  <td><ul class="evidence-list"><li class="evidence-item"><a class="evidence-path" href="https://github.com/modelcontextprotocol/python-sdk/blob/77001c96f9507be0f4d009b83210a384a5e08bda/.pre-commit-config.yaml#L1" target="_blank" rel="noopener noreferrer">.pre-commit-config.yaml:1</a><span class="evidence-quote">fail_fast: true</span></li></ul></td></tr></tbody>  </table></div></div><div class="dim-group">  <h3 class="dim-group-title"><span>C. 门禁与安全边界</span><span>83 分</span></h3>  <div class="table-wrap"><table class="checks-table">    <thead><tr><th style="width:48px;">编号</th><th>检查项与说明</th><th style="width:92px;">状态</th><th style="width:105px;">取证与把握</th><th style="width:36%;">证据</th></tr></thead>    <tbody><tr id="check-C1" data-status="pass">  <td class="check-id">C1</td>  <td><div class="check-title">持续集成是否在合并请求上跑测试</div><div class="check-note">CI 在 pull_request 上跨多版本 Python 与系统矩阵运行 pytest 覆盖率测试及协议一致性测试。</div></td>  <td><span class="status-badge status-pass">通过</span></td>  <td class="method-meta">智能体判断<br>把握：高</td>  <td><ul class="evidence-list"><li class="evidence-item"><a class="evidence-path" href="https://github.com/modelcontextprotocol/python-sdk/blob/77001c96f9507be0f4d009b83210a384a5e08bda/.github/workflows/main.yml#L7" target="_blank" rel="noopener noreferrer">.github/workflows/main.yml:7</a><span class="evidence-quote">pull_request:</span></li><li class="evidence-item"><a class="evidence-path" href="https://github.com/modelcontextprotocol/python-sdk/blob/77001c96f9507be0f4d009b83210a384a5e08bda/.github/workflows/shared.yml#L94" target="_blank" rel="noopener noreferrer">.github/workflows/shared.yml:94</a><span class="evidence-quote">uv run --frozen --no-sync coverage run -m pytest -n auto</span></li></ul></td></tr><tr id="check-C2" data-status="pass">  <td class="check-id">C2</td>  <td><div class="check-title">持续集成是否跑静态检查</div><div class="check-note">CI 通过 pre-commit 流水线执行 ruff、ruff-format、pyright 类型检查和 lockfile 校验。</div></td>  <td><span class="status-badge status-pass">通过</span></td>  <td class="method-meta">智能体判断<br>把握：高</td>  <td><ul class="evidence-list"><li class="evidence-item"><a class="evidence-path" href="https://github.com/modelcontextprotocol/python-sdk/blob/77001c96f9507be0f4d009b83210a384a5e08bda/.github/workflows/shared.yml#L29" target="_blank" rel="noopener noreferrer">.github/workflows/shared.yml:29</a><span class="evidence-quote">- uses: pre-commit/action@2c7b3805fd2a0fd8c1884dcaebf91fc102a13ecd # v3.0.1</span></li><li class="evidence-item"><a class="evidence-path" href="https://github.com/modelcontextprotocol/python-sdk/blob/77001c96f9507be0f4d009b83210a384a5e08bda/.pre-commit-config.yaml#L45" target="_blank" rel="noopener noreferrer">.pre-commit-config.yaml:45</a><span class="evidence-quote">- id: pyright</span></li></ul></td></tr><tr id="check-C3" data-status="pass">  <td class="check-id">C3</td>  <td><div class="check-title">覆盖率是否有门槛</div><div class="check-note">配置文件中存在测试覆盖率门槛设置。</div></td>  <td><span class="status-badge status-pass">通过</span></td>  <td class="method-meta">脚本取证<br>把握：高</td>  <td><ul class="evidence-list"><li class="evidence-item"><a class="evidence-path" href="https://github.com/modelcontextprotocol/python-sdk/blob/77001c96f9507be0f4d009b83210a384a5e08bda/pyproject.toml#L318" target="_blank" rel="noopener noreferrer">pyproject.toml:318</a><span class="evidence-quote">fail_under = 100</span></li></ul></td></tr><tr id="check-C4" data-status="pass">  <td class="check-id">C4</td>  <td><div class="check-title">是否有依赖和密钥扫描</div><div class="check-note">已配置依赖/密钥扫描，且 .gitignore 已排除 .env 文件。</div></td>  <td><span class="status-badge status-pass">通过</span></td>  <td class="method-meta">脚本取证<br>把握：高</td>  <td><ul class="evidence-list"><li class="evidence-item"><a class="evidence-path" href="https://github.com/modelcontextprotocol/python-sdk/blob/77001c96f9507be0f4d009b83210a384a5e08bda/.github/dependabot.yml#L1" target="_blank" rel="noopener noreferrer">.github/dependabot.yml:1</a><span class="evidence-quote">version: 2</span></li><li class="evidence-item"><a class="evidence-path" href="https://github.com/modelcontextprotocol/python-sdk/blob/77001c96f9507be0f4d009b83210a384a5e08bda/.gitignore#L129" target="_blank" rel="noopener noreferrer">.gitignore:129</a><span class="evidence-quote">.env</span></li></ul></td></tr><tr id="check-C5" data-status="pass">  <td class="check-id">C5</td>  <td><div class="check-title">是否有评审规则</div><div class="check-note">已配置代码负责人或合并请求评审模板。</div></td>  <td><span class="status-badge status-pass">通过</span></td>  <td class="method-meta">脚本取证<br>把握：高</td>  <td><ul class="evidence-list"><li class="evidence-item"><a class="evidence-path" href="https://github.com/modelcontextprotocol/python-sdk/blob/77001c96f9507be0f4d009b83210a384a5e08bda/.github/pull_request_template.md#L1" target="_blank" rel="noopener noreferrer">.github/pull_request_template.md:1</a><span class="evidence-quote">&lt;!--</span></li></ul></td></tr><tr id="check-C6" data-status="fail">  <td class="check-id">C6</td>  <td><div class="check-title">是否给智能体设了权限边界</div><div class="check-note">未发现智能体工具的权限边界或沙箱配置。</div></td>  <td><span class="status-badge status-fail">不通过</span></td>  <td class="method-meta">脚本取证<br>把握：高</td>  <td><div class="searched-list">已查找：.claude/settings.json, .codex/config.toml, .gemini/settings.json, opencode.json（未找到）</div></td></tr></tbody>  </table></div></div><div class="dim-group">  <h3 class="dim-group-title"><span>D. 可理解性</span><span>100 分</span></h3>  <div class="table-wrap"><table class="checks-table">    <thead><tr><th style="width:48px;">编号</th><th>检查项与说明</th><th style="width:92px;">状态</th><th style="width:105px;">取证与把握</th><th style="width:36%;">证据</th></tr></thead>    <tbody><tr id="check-D1" data-status="pass">  <td class="check-id">D1</td>  <td><div class="check-title">README 是否说明项目是什么、怎么跑起来</div><div class="check-note">README 清晰说明了 MCP 定位、安装方式及 15 行可运行服务端/客户端示例。</div></td>  <td><span class="status-badge status-pass">通过</span></td>  <td class="method-meta">智能体判断<br>把握：高</td>  <td><ul class="evidence-list"><li class="evidence-item"><a class="evidence-path" href="https://github.com/modelcontextprotocol/python-sdk/blob/77001c96f9507be0f4d009b83210a384a5e08bda/README.md#L5" target="_blank" rel="noopener noreferrer">README.md:5</a><span class="evidence-quote">&lt;strong&gt;Python implementation of the Model Context Protocol (MCP)&lt;/strong&gt;</span></li><li class="evidence-item"><a class="evidence-path" href="https://github.com/modelcontextprotocol/python-sdk/blob/77001c96f9507be0f4d009b83210a384a5e08bda/README.md#L37" target="_blank" rel="noopener noreferrer">README.md:37</a><span class="evidence-quote">uv add &quot;mcp[cli]&quot;</span></li></ul></td></tr><tr id="check-D2" data-status="pass">  <td class="check-id">D2</td>  <td><div class="check-title">是否有架构或设计文档</div><div class="check-note">docs/ 下包含详尽的 v1→v2 迁移设计说明、服务端/客户端进阶文档与扩展机制文档。</div></td>  <td><span class="status-badge status-pass">通过</span></td>  <td class="method-meta">智能体判断<br>把握：中</td>  <td><ul class="evidence-list"><li class="evidence-item"><a class="evidence-path" href="https://github.com/modelcontextprotocol/python-sdk/blob/77001c96f9507be0f4d009b83210a384a5e08bda/docs/migration.md#L1" target="_blank" rel="noopener noreferrer">docs/migration.md:1</a><span class="evidence-quote"># Migration Guide: v1 to v2</span></li></ul></td></tr><tr id="check-D3" data-status="pass">  <td class="check-id">D3</td>  <td><div class="check-title">目录结构是否清晰、模块边界是否明确</div><div class="check-note">src/mcp、src/mcp-types、tests、docs、examples、scripts 分层清晰且测试目录与源码镜像对应。</div></td>  <td><span class="status-badge status-pass">通过</span></td>  <td class="method-meta">智能体判断<br>把握：高</td>  <td><ul class="evidence-list"><li class="evidence-item"><a class="evidence-path" href="https://github.com/modelcontextprotocol/python-sdk/blob/77001c96f9507be0f4d009b83210a384a5e08bda/src/mcp/__init__.py#L1" target="_blank" rel="noopener noreferrer">src/mcp/__init__.py:1</a><span class="evidence-quote">from mcp_types import (</span></li></ul></td></tr><tr id="check-D4" data-status="pass">  <td class="check-id">D4</td>  <td><div class="check-title">超大源码文件的占比</div><div class="check-note">超过 1000 行的源码文件共 9 个，占比 1.5%（低于 2%）。</div></td>  <td><span class="status-badge status-pass">通过</span></td>  <td class="method-meta">脚本取证<br>把握：高</td>  <td><ul class="evidence-list"><li class="evidence-item"><a class="evidence-path" href="https://github.com/modelcontextprotocol/python-sdk/blob/77001c96f9507be0f4d009b83210a384a5e08bda/src/mcp-types/mcp_types/_v2026_07_28/__init__.py#L1" target="_blank" rel="noopener noreferrer">src/mcp-types/mcp_types/_v2026_07_28/__init__.py:1</a><span class="evidence-quote">&quot;&quot;&quot;Internal wire-shape models for protocol 2026-07-28. Generated; do not edit.</span></li><li class="evidence-item"><a class="evidence-path" href="https://github.com/modelcontextprotocol/python-sdk/blob/77001c96f9507be0f4d009b83210a384a5e08bda/src/mcp-types/mcp_types/_v2025_11_25/__init__.py#L1" target="_blank" rel="noopener noreferrer">src/mcp-types/mcp_types/_v2025_11_25/__init__.py:1</a><span class="evidence-quote">&quot;&quot;&quot;Internal wire-shape models for protocol 2025-11-25. Generated; do not edit.</span></li><li class="evidence-item"><a class="evidence-path" href="https://github.com/modelcontextprotocol/python-sdk/blob/77001c96f9507be0f4d009b83210a384a5e08bda/src/mcp-types/mcp_types/_types.py#L1" target="_blank" rel="noopener noreferrer">src/mcp-types/mcp_types/_types.py:1</a><span class="evidence-quote">&quot;&quot;&quot;Version-superset MCP protocol models.</span></li></ul></td></tr><tr id="check-D5" data-status="pass">  <td class="check-id">D5</td>  <td><div class="check-title">生成代码和第三方代码是否有标记</div><div class="check-note">已通过 .gitattributes 或忽略文件标记生成/第三方代码。</div></td>  <td><span class="status-badge status-pass">通过</span></td>  <td class="method-meta">脚本取证<br>把握：高</td>  <td><ul class="evidence-list"><li class="evidence-item"><a class="evidence-path" href="https://github.com/modelcontextprotocol/python-sdk/blob/77001c96f9507be0f4d009b83210a384a5e08bda/.gitattributes#L2" target="_blank" rel="noopener noreferrer">.gitattributes:2</a><span class="evidence-quote">uv.lock  linguist-generated=true</span></li></ul></td></tr><tr id="check-D6" data-status="pass">  <td class="check-id">D6</td>  <td><div class="check-title">是否有贡献指南</div><div class="check-note">CONTRIBUTING.md 系统写明了环境搭建、分支策略、测试检查、文档翻译禁区和 PR 认领流程。</div></td>  <td><span class="status-badge status-pass">通过</span></td>  <td class="method-meta">智能体判断<br>把握：高</td>  <td><ul class="evidence-list"><li class="evidence-item"><a class="evidence-path" href="https://github.com/modelcontextprotocol/python-sdk/blob/77001c96f9507be0f4d009b83210a384a5e08bda/CONTRIBUTING.md#L79" target="_blank" rel="noopener noreferrer">CONTRIBUTING.md:79</a><span class="evidence-quote">## Development Setup</span></li><li class="evidence-item"><a class="evidence-path" href="https://github.com/modelcontextprotocol/python-sdk/blob/77001c96f9507be0f4d009b83210a384a5e08bda/CONTRIBUTING.md#L157" target="_blank" rel="noopener noreferrer">CONTRIBUTING.md:157</a><span class="evidence-quote">## Pull Requests</span></li></ul></td></tr></tbody>  </table></div></div><div class="dim-group">  <h3 class="dim-group-title"><span>E. 环境可复现</span><span>80 分</span></h3>  <div class="table-wrap"><table class="checks-table">    <thead><tr><th style="width:48px;">编号</th><th>检查项与说明</th><th style="width:92px;">状态</th><th style="width:105px;">取证与把握</th><th style="width:36%;">证据</th></tr></thead>    <tbody><tr id="check-E1" data-status="pass">  <td class="check-id">E1</td>  <td><div class="check-title">依赖是否锁定</div><div class="check-note">已发现依赖锁文件（如 uv.lock）。</div></td>  <td><span class="status-badge status-pass">通过</span></td>  <td class="method-meta">脚本取证<br>把握：高</td>  <td><ul class="evidence-list"><li class="evidence-item"><a class="evidence-path" href="https://github.com/modelcontextprotocol/python-sdk/blob/77001c96f9507be0f4d009b83210a384a5e08bda/uv.lock#L1" target="_blank" rel="noopener noreferrer">uv.lock:1</a><span class="evidence-quote">version = 1</span></li></ul></td></tr><tr id="check-E2" data-status="pass">  <td class="check-id">E2</td>  <td><div class="check-title">工具链版本是否固定</div><div class="check-note">已固定语言或构建工具链版本。</div></td>  <td><span class="status-badge status-pass">通过</span></td>  <td class="method-meta">脚本取证<br>把握：高</td>  <td><ul class="evidence-list"><li class="evidence-item"><a class="evidence-path" href="https://github.com/modelcontextprotocol/python-sdk/blob/77001c96f9507be0f4d009b83210a384a5e08bda/pyproject.toml#L6" target="_blank" rel="noopener noreferrer">pyproject.toml:6</a><span class="evidence-quote">requires-python = &quot;&gt;=3.11&quot;</span></li></ul></td></tr><tr id="check-E3" data-status="pass">  <td class="check-id">E3</td>  <td><div class="check-title">是否有一条命令完成环境准备</div><div class="check-note">文档明确提供一条 uv sync --frozen 命令完成全部开发依赖安装，并配有 uv.lock。</div></td>  <td><span class="status-badge status-pass">通过</span></td>  <td class="method-meta">智能体判断<br>把握：高</td>  <td><ul class="evidence-list"><li class="evidence-item"><a class="evidence-path" href="https://github.com/modelcontextprotocol/python-sdk/blob/77001c96f9507be0f4d009b83210a384a5e08bda/CONTRIBUTING.md#L88" target="_blank" rel="noopener noreferrer">CONTRIBUTING.md:88</a><span class="evidence-quote">uv sync --frozen --all-extras --dev</span></li></ul></td></tr><tr id="check-E4" data-status="fail">  <td class="check-id">E4</td>  <td><div class="check-title">是否有容器化的开发环境</div><div class="check-note">未发现 DevContainer、Docker Compose 或开发用 Dockerfile。</div></td>  <td><span class="status-badge status-fail">不通过</span></td>  <td class="method-meta">脚本取证<br>把握：高</td>  <td><div class="searched-list">已查找：.devcontainer/, docker-compose.yml, compose.yml, Dockerfile, flake.nix（未找到）</div></td></tr><tr id="check-E5" data-status="pass">  <td class="check-id">E5</td>  <td><div class="check-title">是否有配置样例</div><div class="check-note">已提供配置样例文件（如 examples/clients/simple-chatbot/mcp_simple_chatbot/.env.example）。</div></td>  <td><span class="status-badge status-pass">通过</span></td>  <td class="method-meta">脚本取证<br>把握：高</td>  <td><ul class="evidence-list"><li class="evidence-item"><a class="evidence-path" href="https://github.com/modelcontextprotocol/python-sdk/blob/77001c96f9507be0f4d009b83210a384a5e08bda/examples/clients/simple-chatbot/mcp_simple_chatbot/.env.example#L1" target="_blank" rel="noopener noreferrer">examples/clients/simple-chatbot/mcp_simple_chatbot/.env.example:1</a><span class="evidence-quote">LLM_API_KEY=gsk_1234567890</span></li></ul></td></tr></tbody>  </table></div></div><div class="dim-group">  <h3 class="dim-group-title"><span>F. 可复用的规则与技能</span><span>40 分</span></h3>  <div class="table-wrap"><table class="checks-table">    <thead><tr><th style="width:48px;">编号</th><th>检查项与说明</th><th style="width:92px;">状态</th><th style="width:105px;">取证与把握</th><th style="width:36%;">证据</th></tr></thead>    <tbody><tr id="check-F1" data-status="pass">  <td class="check-id">F1</td>  <td><div class="check-title">是否有可复用的技能或命令</div><div class="check-note">已沉淀可复用的智能体技能或命令。</div></td>  <td><span class="status-badge status-pass">通过</span></td>  <td class="method-meta">脚本取证<br>把握：高</td>  <td><ul class="evidence-list"><li class="evidence-item"><a class="evidence-path" href="https://github.com/modelcontextprotocol/python-sdk/blob/77001c96f9507be0f4d009b83210a384a5e08bda/.claude/commands/review-pr.md#L1" target="_blank" rel="noopener noreferrer">.claude/commands/review-pr.md:1</a><span class="evidence-quote">Review the pull request: $ARGUMENTS</span></li><li class="evidence-item"><a class="evidence-path" href="https://github.com/modelcontextprotocol/python-sdk/blob/77001c96f9507be0f4d009b83210a384a5e08bda/.claude/skills/test-quality/SKILL.md#L1" target="_blank" rel="noopener noreferrer">.claude/skills/test-quality/SKILL.md:1</a><span class="evidence-quote">---</span></li></ul></td></tr><tr id="check-F2" data-status="fail">  <td class="check-id">F2</td>  <td><div class="check-title">是否有按目录或文件类型生效的规则</div><div class="check-note">未发现分目录说明或带匹配范围的规则文件。</div></td>  <td><span class="status-badge status-fail">不通过</span></td>  <td class="method-meta">脚本取证<br>把握：高</td>  <td><div class="searched-list">已查找：**/AGENTS.md, **/CLAUDE.md, .cursor/rules/*.mdc, .github/instructions/*.instructions.md, .claude/rules/（未找到）</div></td></tr><tr id="check-F3" data-status="fail">  <td class="check-id">F3</td>  <td><div class="check-title">是否配置了钩子</div><div class="check-note">未发现智能体工具钩子配置。</div></td>  <td><span class="status-badge status-fail">不通过</span></td>  <td class="method-meta">脚本取证<br>把握：高</td>  <td><div class="searched-list">已查找：.claude/settings.json(hooks), .gemini/settings.json(hooks), .cursor/hooks.json（未找到）</div></td></tr><tr id="check-F4" data-status="fail">  <td class="check-id">F4</td>  <td><div class="check-title">是否接入了外部工具</div><div class="check-note">未发现 MCP 或外部工具接入配置。</div></td>  <td><span class="status-badge status-fail">不通过</span></td>  <td class="method-meta">脚本取证<br>把握：高</td>  <td><div class="searched-list">已查找：.mcp.json, .cursor/mcp.json, .vscode/mcp.json, .claude/mcp.json, .codex/config.toml(mcp_servers), .gemini/settings.json(mcpServers)（未找到）</div></td></tr><tr id="check-F5" data-status="pass">  <td class="check-id">F5</td>  <td><div class="check-title">是否有规格或任务模板</div><div class="check-note">已提供规格目录或标准化任务模板。</div></td>  <td><span class="status-badge status-pass">通过</span></td>  <td class="method-meta">脚本取证<br>把握：高</td>  <td><ul class="evidence-list"><li class="evidence-item"><a class="evidence-path" href="https://github.com/modelcontextprotocol/python-sdk/blob/77001c96f9507be0f4d009b83210a384a5e08bda/.github/ISSUE_TEMPLATE/bug.yaml#L1" target="_blank" rel="noopener noreferrer">.github/ISSUE_TEMPLATE/bug.yaml:1</a><span class="evidence-quote">name: 🐛 MCP Python SDK Bug</span></li><li class="evidence-item"><a class="evidence-path" href="https://github.com/modelcontextprotocol/python-sdk/blob/77001c96f9507be0f4d009b83210a384a5e08bda/.github/ISSUE_TEMPLATE/config.yaml#L1" target="_blank" rel="noopener noreferrer">.github/ISSUE_TEMPLATE/config.yaml:1</a><span class="evidence-quote">blank_issues_enabled: false</span></li><li class="evidence-item"><a class="evidence-path" href="https://github.com/modelcontextprotocol/python-sdk/blob/77001c96f9507be0f4d009b83210a384a5e08bda/.github/ISSUE_TEMPLATE/feature-request.yaml#L1" target="_blank" rel="noopener noreferrer">.github/ISSUE_TEMPLATE/feature-request.yaml:1</a><span class="evidence-quote">name: 🚀 MCP Python SDK Feature Request</span></li></ul></td></tr></tbody>  </table></div></div>
+    <div class="largest-files"><h4>D4 补充：最大的 5 个源码文件（超 1000 行占比 1.5%）</h4><ul><li><a href="https://github.com/modelcontextprotocol/python-sdk/blob/77001c96f9507be0f4d009b83210a384a5e08bda/src/mcp-types/mcp_types/_v2026_07_28/__init__.py#L1" target="_blank" rel="noopener noreferrer"><code>src/mcp-types/mcp_types/_v2026_07_28/__init__.py</code></a>（3321 行）</li><li><a href="https://github.com/modelcontextprotocol/python-sdk/blob/77001c96f9507be0f4d009b83210a384a5e08bda/src/mcp-types/mcp_types/_v2025_11_25/__init__.py#L1" target="_blank" rel="noopener noreferrer"><code>src/mcp-types/mcp_types/_v2025_11_25/__init__.py</code></a>（3093 行）</li><li><a href="https://github.com/modelcontextprotocol/python-sdk/blob/77001c96f9507be0f4d009b83210a384a5e08bda/src/mcp-types/mcp_types/_types.py#L1" target="_blank" rel="noopener noreferrer"><code>src/mcp-types/mcp_types/_types.py</code></a>（2202 行）</li><li><a href="https://github.com/modelcontextprotocol/python-sdk/blob/77001c96f9507be0f4d009b83210a384a5e08bda/src/mcp/client/session.py#L1" target="_blank" rel="noopener noreferrer"><code>src/mcp/client/session.py</code></a>（1506 行）</li><li><a href="https://github.com/modelcontextprotocol/python-sdk/blob/77001c96f9507be0f4d009b83210a384a5e08bda/src/mcp/server/mcpserver/server.py#L1" target="_blank" rel="noopener noreferrer"><code>src/mcp/server/mcpserver/server.py</code></a>（1423 行）</li></ul></div>
+  </section>
+
+  <section class="card" id="draft">
+    <h2 class="section-title">现有说明文件补充建议 <span class="section-sub">每条信息均标注仓库来源，未找到项写“待补充”</span></h2>
+    <div class="draft-box">
+      <div class="draft-toolbar">
+        <span><code>drafts/AGENTS.md</code>（14 行）</span>
+        <button class="btn" id="copyDraftBtn" type="button">复制草稿</button>
+      </div>
+      <pre class="draft-pre" id="draftContent"># 现有智能体说明文件补充建议（modelcontextprotocol/python-sdk）
+
+&gt; 仓库在提交 `77001c9` 下已存在说明文件（`AGENTS.md`、`CLAUDE.md`），因此不覆盖生成新文件，仅列出可补充项。
+
+## 1. 已有说明文件
+- `AGENTS.md`（166 行） &lt;!-- 来源：AGENTS.md:1 --&gt;
+- `CLAUDE.md`（1 行） &lt;!-- 来源：CLAUDE.md:1 --&gt;
+
+## 2. 建议补充的内容
+- 核心说明与验证命令相关检查项均已通过，暂无迫切补充项 &lt;!-- 来源：本次体检维度 A/B/E --&gt;
+
+## 3. 仓库内可核对的现有命令
+- `pytest` &lt;!-- 来源：pyproject.toml 的 tool.pytest --&gt;
+- `ruff check .` &lt;!-- 来源：pyproject.toml 的 tool.ruff --&gt;
+</pre>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2 class="section-title">方法说明</h2>
+    <div class="method-grid">
+      <div class="method-card">
+        <h4>检查了什么</h4>
+        <ul>
+          <li>A 给 AI 的项目说明（25%）、B 可验证性（25%）</li>
+          <li>C 门禁与安全边界（15%）、D 可理解性（15%）</li>
+          <li>E 环境可复现（10%）、F 可复用的规则与技能（10%）</li>
+        </ul>
+      </div>
+      <div class="method-card">
+        <h4>没有检查什么</h4>
+        <ul>
+          <li>不运行目标仓库的任何代码、构建或测试脚本</li>
+          <li>不评价业务逻辑好坏、架构优劣或项目本身质量</li>
+          <li>不修改目标仓库，不接入私有仓库凭证</li>
+        </ul>
+      </div>
+      <div class="method-card">
+        <h4>分数与封顶怎么算</h4>
+        <ul>
+          <li>通过=1、部分通过=0.5、不通过=0、不适用不计入</li>
+          <li>80+ 就绪、60–79 基本可用、40–59 起步、40 以下未就绪</li>
+          <li>A 或 B 任一维度低于 40 分时，总等级封顶为「起步」</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <footer>项目AI就绪度体检 · 纯静态单文件报告 · 零外部依赖</footer>
+</div>
+<script>
+(function () {
+  var root = document.documentElement;
+  var toggle = document.getElementById("themeToggle");
+  var saved = null;
+  try { saved = localStorage.getItem("ai-readiness-theme"); } catch (e) {}
+  if (saved === "light" || saved === "dark") { root.setAttribute("data-theme", saved); }
+  function currentTheme() {
+    var attr = root.getAttribute("data-theme");
+    if (attr === "light" || attr === "dark") return attr;
+    return window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  }
+  function syncBtn() {
+    if (toggle) toggle.textContent = currentTheme() === "dark" ? "切换浅色" : "切换深色";
+  }
+  syncBtn();
+  if (toggle) {
+    toggle.addEventListener("click", function () {
+      var next = currentTheme() === "dark" ? "light" : "dark";
+      root.setAttribute("data-theme", next);
+      try { localStorage.setItem("ai-readiness-theme", next); } catch (e) {}
+      syncBtn();
+    });
+  }
+
+  var filterBtns = document.querySelectorAll(".filter-btn");
+  var rows = document.querySelectorAll("tr[data-status]");
+  filterBtns.forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var target = btn.getAttribute("data-filter");
+      filterBtns.forEach(function (b) { b.classList.remove("active"); });
+      btn.classList.add("active");
+      rows.forEach(function (r) {
+        if (target === "all" || r.getAttribute("data-status") === target) {
+          r.classList.remove("hidden-row");
+        } else {
+          r.classList.add("hidden-row");
+        }
+      });
+    });
+  });
+
+  var copyBtn = document.getElementById("copyDraftBtn");
+  var draftEl = document.getElementById("draftContent");
+  if (copyBtn && draftEl) {
+    copyBtn.addEventListener("click", function () {
+      var text = draftEl.textContent || "";
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function () {
+          copyBtn.textContent = "已复制";
+          setTimeout(function () { copyBtn.textContent = "复制草稿"; }, 1800);
+        });
+      } else {
+        var ta = document.createElement("textarea");
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+        copyBtn.textContent = "已复制";
+        setTimeout(function () { copyBtn.textContent = "复制草稿"; }, 1800);
+      }
+    });
+  }
+})();
+</script>
+</body>
+</html>

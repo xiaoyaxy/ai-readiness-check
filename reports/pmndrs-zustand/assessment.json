@@ -1,0 +1,647 @@
+{
+  "schema_version": "1.0",
+  "repo": {
+    "name": "pmndrs/zustand",
+    "commit": "5d66d53be80363b94491868b41325ea058fd16bb"
+  },
+  "checks": [
+    {
+      "id": "A1",
+      "status": "fail",
+      "method": "script",
+      "confidence": "high",
+      "evidence": [],
+      "searched": [
+        "AGENTS.md",
+        "CLAUDE.md",
+        "GEMINI.md",
+        ".github/copilot-instructions.md",
+        ".cursorrules",
+        ".windsurfrules",
+        ".clinerules",
+        ".agents/AGENTS.md",
+        ".cursor/rules/",
+        ".github/instructions/",
+        ".claude/rules/",
+        ".agents/rules/"
+      ],
+      "note": "未在约定路径发现给 AI 智能体读的项目说明文件。"
+    },
+    {
+      "id": "A2",
+      "status": "partial",
+      "method": "judgment",
+      "confidence": "high",
+      "evidence": [
+        {
+          "path": "CONTRIBUTING.md",
+          "line": 61,
+          "quote": "4. Run `pnpm run build` to build the library."
+        },
+        {
+          "path": "CONTRIBUTING.md",
+          "line": 62,
+          "quote": "5. Run the tests by running `pnpm run test` and ensure that they pass."
+        }
+      ],
+      "searched": [],
+      "note": "缺少专用智能体说明（A1 不通过），CONTRIBUTING.md 写明了安装、构建、格式化与测试命令，按规则最高给部分通过。"
+    },
+    {
+      "id": "A3",
+      "status": "fail",
+      "method": "script",
+      "confidence": "high",
+      "evidence": [],
+      "searched": [
+        "AGENTS.md",
+        "CLAUDE.md",
+        "GEMINI.md",
+        ".github/copilot-instructions.md",
+        ".cursorrules",
+        ".windsurfrules",
+        ".clinerules",
+        ".agents/AGENTS.md",
+        ".cursor/rules/",
+        ".github/instructions/",
+        ".claude/rules/",
+        ".agents/rules/"
+      ],
+      "note": "缺少智能体说明文件，无可核对的说明命令。"
+    },
+    {
+      "id": "A4",
+      "status": "fail",
+      "method": "judgment",
+      "confidence": "high",
+      "evidence": [],
+      "searched": [
+        "AGENTS.md",
+        "README.md",
+        "CONTRIBUTING.md"
+      ],
+      "note": "未在说明文档中介绍 src/ 下 vanilla、react、middleware 等核心模块职责。"
+    },
+    {
+      "id": "A5",
+      "status": "partial",
+      "method": "judgment",
+      "confidence": "high",
+      "evidence": [
+        {
+          "path": "CONTRIBUTING.md",
+          "line": 17,
+          "quote": "We are applying [conventional commit spec]"
+        },
+        {
+          "path": "CONTRIBUTING.md",
+          "line": 68,
+          "quote": "We don't accept direct pull requests from contributors."
+        }
+      ],
+      "searched": [],
+      "note": "缺少专用智能体说明，CONTRIBUTING.md 明确了约定式提交与不接受直接 PR 的流程规则，但未注明生成产物禁区。"
+    },
+    {
+      "id": "A6",
+      "status": "na",
+      "method": "script",
+      "confidence": "high",
+      "evidence": [],
+      "searched": [
+        "pnpm-workspace.yaml",
+        "package.json(workspaces)",
+        "pom.xml(modules)",
+        "settings.gradle",
+        "Cargo.toml(workspace)"
+      ],
+      "note": "单模块仓库，无需分目录智能体说明文件。"
+    },
+    {
+      "id": "B1",
+      "status": "pass",
+      "method": "script",
+      "confidence": "high",
+      "evidence": [
+        {
+          "path": "tests/basic.test.tsx",
+          "line": 1,
+          "quote": "import {"
+        },
+        {
+          "path": "tests/devtools.test.tsx",
+          "line": 1,
+          "quote": "import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'"
+        }
+      ],
+      "searched": [],
+      "note": "测试文件 16 个、源码文件 36 个，比例为 0.44（达到 0.20 标准）。"
+    },
+    {
+      "id": "B2",
+      "status": "pass",
+      "method": "judgment",
+      "confidence": "high",
+      "evidence": [
+        {
+          "path": "CONTRIBUTING.md",
+          "line": 62,
+          "quote": "5. Run the tests by running `pnpm run test` and ensure that they pass."
+        },
+        {
+          "path": "package.json",
+          "line": 79,
+          "quote": "\"test\": \"pnpm run \\\"/^test:.*/\\\"\","
+        }
+      ],
+      "searched": [],
+      "note": "文档和 package.json 均明确给出 pnpm run test 一键跑全部格式、类型、lint 与单元测试。"
+    },
+    {
+      "id": "B3",
+      "status": "fail",
+      "method": "judgment",
+      "confidence": "high",
+      "evidence": [],
+      "searched": [
+        "README.md",
+        "CONTRIBUTING.md"
+      ],
+      "note": "文档未说明如何只运行单个 Vitest 测试文件或单条用例。"
+    },
+    {
+      "id": "B4",
+      "status": "pass",
+      "method": "script",
+      "confidence": "high",
+      "evidence": [
+        {
+          "path": "eslint.config.mjs",
+          "line": 1,
+          "quote": "import eslint from '@eslint/js'"
+        },
+        {
+          "path": "examples/demo/eslint.config.js",
+          "line": 1,
+          "quote": "import eslint from '@eslint/js'"
+        },
+        {
+          "path": "tsconfig.json",
+          "line": 4,
+          "quote": "\"strict\": true,"
+        }
+      ],
+      "searched": [],
+      "note": "已配置静态检查或类型检查工具。"
+    },
+    {
+      "id": "B5",
+      "status": "pass",
+      "method": "script",
+      "confidence": "high",
+      "evidence": [
+        {
+          "path": "package.json",
+          "line": 92,
+          "quote": "\"prettier\": {"
+        }
+      ],
+      "searched": [],
+      "note": "已配置代码格式化工具或风格配置。"
+    },
+    {
+      "id": "B6",
+      "status": "fail",
+      "method": "script",
+      "confidence": "high",
+      "evidence": [],
+      "searched": [
+        ".pre-commit-config.yaml",
+        ".husky/*",
+        "lefthook.yml",
+        "package.json(husky/lint-staged)"
+      ],
+      "note": "未发现本地预提交钩子配置。"
+    },
+    {
+      "id": "C1",
+      "status": "pass",
+      "method": "judgment",
+      "confidence": "high",
+      "evidence": [
+        {
+          "path": ".github/workflows/test.yml",
+          "line": 6,
+          "quote": "pull_request:"
+        },
+        {
+          "path": ".github/workflows/test.yml",
+          "line": 28,
+          "quote": "- run: pnpm run test:spec"
+        }
+      ],
+      "searched": [],
+      "note": "GitHub Actions 在 pull_request 上执行 pnpm run test:spec 与构建检查。"
+    },
+    {
+      "id": "C2",
+      "status": "pass",
+      "method": "judgment",
+      "confidence": "high",
+      "evidence": [
+        {
+          "path": ".github/workflows/test.yml",
+          "line": 25,
+          "quote": "- run: pnpm run test:format"
+        },
+        {
+          "path": ".github/workflows/test.yml",
+          "line": 26,
+          "quote": "- run: pnpm run test:types"
+        },
+        {
+          "path": ".github/workflows/test.yml",
+          "line": 27,
+          "quote": "- run: pnpm run test:lint"
+        }
+      ],
+      "searched": [],
+      "note": "PR 流水线依次运行格式检查、TypeScript 类型检查和 ESLint。"
+    },
+    {
+      "id": "C3",
+      "status": "fail",
+      "method": "script",
+      "confidence": "high",
+      "evidence": [],
+      "searched": [
+        "codecov.yml",
+        ".coveragerc",
+        "pyproject.toml",
+        "jest/vitest.config.*",
+        "pom.xml/build.gradle(jacoco)",
+        ".github/workflows/*"
+      ],
+      "note": "未发现测试覆盖率门槛配置。"
+    },
+    {
+      "id": "C4",
+      "status": "partial",
+      "method": "script",
+      "confidence": "high",
+      "evidence": [
+        {
+          "path": ".github/dependabot.yml",
+          "line": 1,
+          "quote": "version: 2"
+        }
+      ],
+      "searched": [],
+      "note": "仅满足部分要求，缺少.gitignore 中排除 .env 的规则。"
+    },
+    {
+      "id": "C5",
+      "status": "pass",
+      "method": "script",
+      "confidence": "high",
+      "evidence": [
+        {
+          "path": ".github/pull_request_template.md",
+          "line": 1,
+          "quote": "## Related Bug Reports or Discussions"
+        }
+      ],
+      "searched": [],
+      "note": "已配置代码负责人或合并请求评审模板。"
+    },
+    {
+      "id": "C6",
+      "status": "fail",
+      "method": "script",
+      "confidence": "high",
+      "evidence": [],
+      "searched": [
+        ".claude/settings.json",
+        ".codex/config.toml",
+        ".gemini/settings.json",
+        "opencode.json"
+      ],
+      "note": "未发现智能体工具的权限边界或沙箱配置。"
+    },
+    {
+      "id": "D1",
+      "status": "pass",
+      "method": "judgment",
+      "confidence": "high",
+      "evidence": [
+        {
+          "path": "README.md",
+          "line": 17,
+          "quote": "A small, fast and scalable bearbones state-management solution"
+        },
+        {
+          "path": "README.md",
+          "line": 24,
+          "quote": "npm install zustand"
+        }
+      ],
+      "searched": [],
+      "note": "README 清晰介绍了库定位、安装命令和最小使用示例。"
+    },
+    {
+      "id": "D2",
+      "status": "partial",
+      "method": "judgment",
+      "confidence": "medium",
+      "evidence": [
+        {
+          "path": "docs/learn/guides/immutable-state-and-merging.md",
+          "line": 1,
+          "quote": "---"
+        }
+      ],
+      "searched": [],
+      "note": "docs/ 下有丰富的用户指南和 API 文档，但缺少面向维护者的内部架构或实现设计文档。"
+    },
+    {
+      "id": "D3",
+      "status": "pass",
+      "method": "judgment",
+      "confidence": "high",
+      "evidence": [
+        {
+          "path": "src/index.ts",
+          "line": 1,
+          "quote": "export * from './vanilla.ts'"
+        },
+        {
+          "path": "src/index.ts",
+          "line": 2,
+          "quote": "export * from './react.ts'"
+        }
+      ],
+      "searched": [],
+      "note": "src/、tests/、docs/、examples/ 层次分明，vanilla 与 react 核心实现职责清晰。"
+    },
+    {
+      "id": "D4",
+      "status": "pass",
+      "method": "script",
+      "confidence": "high",
+      "evidence": [
+        {
+          "path": "src/middleware/devtools.ts",
+          "line": 1,
+          "quote": "import type {} from '@redux-devtools/extension'"
+        },
+        {
+          "path": "src/middleware/persist.ts",
+          "line": 1,
+          "quote": "import type {"
+        },
+        {
+          "path": "examples/demo/src/components/Scene.jsx",
+          "line": 1,
+          "quote": "import { Mesh, PlaneGeometry, Group, Vector3, MathUtils } from 'three'"
+        }
+      ],
+      "searched": [],
+      "note": "超过 1000 行的源码文件共 0 个，占比 0.0%（低于 2%）。"
+    },
+    {
+      "id": "D5",
+      "status": "pass",
+      "method": "script",
+      "confidence": "high",
+      "evidence": [
+        {
+          "path": ".prettierignore",
+          "line": 1,
+          "quote": "dist"
+        }
+      ],
+      "searched": [],
+      "note": "已通过 .gitattributes 或忽略文件标记生成/第三方代码。"
+    },
+    {
+      "id": "D6",
+      "status": "pass",
+      "method": "judgment",
+      "confidence": "high",
+      "evidence": [
+        {
+          "path": "CONTRIBUTING.md",
+          "line": 17,
+          "quote": "We are applying [conventional commit spec]"
+        },
+        {
+          "path": "CONTRIBUTING.md",
+          "line": 58,
+          "quote": "1. Run `pnpm install` to install dependencies."
+        }
+      ],
+      "searched": [],
+      "note": "CONTRIBUTING.md 完整写明了开发环境、构建测试、提交规范与评审流程。"
+    },
+    {
+      "id": "E1",
+      "status": "pass",
+      "method": "script",
+      "confidence": "high",
+      "evidence": [
+        {
+          "path": "pnpm-lock.yaml",
+          "line": 1,
+          "quote": "lockfileVersion: '9.0'"
+        }
+      ],
+      "searched": [],
+      "note": "已发现依赖锁文件（如 pnpm-lock.yaml）。"
+    },
+    {
+      "id": "E2",
+      "status": "pass",
+      "method": "script",
+      "confidence": "high",
+      "evidence": [
+        {
+          "path": "package.json",
+          "line": 89,
+          "quote": "\"engines\": {"
+        }
+      ],
+      "searched": [],
+      "note": "已固定语言或构建工具链版本。"
+    },
+    {
+      "id": "E3",
+      "status": "pass",
+      "method": "judgment",
+      "confidence": "high",
+      "evidence": [
+        {
+          "path": "CONTRIBUTING.md",
+          "line": 58,
+          "quote": "1. Run `pnpm install` to install dependencies."
+        },
+        {
+          "path": "pnpm-lock.yaml",
+          "line": 1,
+          "quote": "lockfileVersion: '9.0'"
+        }
+      ],
+      "searched": [],
+      "note": "文档明确说明通过 pnpm install 一条命令完成依赖安装，且存在 pnpm-lock.yaml。"
+    },
+    {
+      "id": "E4",
+      "status": "fail",
+      "method": "script",
+      "confidence": "high",
+      "evidence": [],
+      "searched": [
+        ".devcontainer/",
+        "docker-compose.yml",
+        "compose.yml",
+        "Dockerfile",
+        "flake.nix"
+      ],
+      "note": "未发现 DevContainer、Docker Compose 或开发用 Dockerfile。"
+    },
+    {
+      "id": "E5",
+      "status": "na",
+      "method": "script",
+      "confidence": "high",
+      "evidence": [],
+      "searched": [
+        ".env.example",
+        ".env.sample",
+        ".env.template",
+        "config.example.*",
+        "application-example.*"
+      ],
+      "note": "未发现本地环境变量配置痕迹，暂记为不适用（若项目实际需要本地配置可改判）。"
+    },
+    {
+      "id": "F1",
+      "status": "fail",
+      "method": "script",
+      "confidence": "high",
+      "evidence": [],
+      "searched": [
+        ".agents/skills/",
+        "skills/*/SKILL.md",
+        ".claude/skills/",
+        ".claude/commands/",
+        ".codex/skills/",
+        ".gemini/skills/",
+        ".cursor/commands/",
+        ".github/prompts/"
+      ],
+      "note": "未发现可复用的智能体技能或命令目录。"
+    },
+    {
+      "id": "F2",
+      "status": "fail",
+      "method": "script",
+      "confidence": "high",
+      "evidence": [],
+      "searched": [
+        "**/AGENTS.md",
+        "**/CLAUDE.md",
+        ".cursor/rules/*.mdc",
+        ".github/instructions/*.instructions.md",
+        ".claude/rules/"
+      ],
+      "note": "未发现分目录说明或带匹配范围的规则文件。"
+    },
+    {
+      "id": "F3",
+      "status": "fail",
+      "method": "script",
+      "confidence": "high",
+      "evidence": [],
+      "searched": [
+        ".claude/settings.json(hooks)",
+        ".gemini/settings.json(hooks)",
+        ".cursor/hooks.json"
+      ],
+      "note": "未发现智能体工具钩子配置。"
+    },
+    {
+      "id": "F4",
+      "status": "fail",
+      "method": "script",
+      "confidence": "high",
+      "evidence": [],
+      "searched": [
+        ".mcp.json",
+        ".cursor/mcp.json",
+        ".vscode/mcp.json",
+        ".claude/mcp.json",
+        ".codex/config.toml(mcp_servers)",
+        ".gemini/settings.json(mcpServers)"
+      ],
+      "note": "未发现 MCP 或外部工具接入配置。"
+    },
+    {
+      "id": "F5",
+      "status": "pass",
+      "method": "script",
+      "confidence": "high",
+      "evidence": [
+        {
+          "path": ".github/ISSUE_TEMPLATE/bug_report.md",
+          "line": 1,
+          "quote": "---"
+        },
+        {
+          "path": ".github/ISSUE_TEMPLATE/config.yml",
+          "line": 1,
+          "quote": "blank_issues_enabled: false"
+        }
+      ],
+      "searched": [],
+      "note": "已提供规格目录或标准化任务模板。"
+    }
+  ],
+  "prediction": [
+    "缺少根目录 AGENTS.md，智能体虽然能在 CONTRIBUTING.md 找到命令，但容易漏读模块架构职责与自定义构建脚本细节 [A1, A4]。",
+    "缺少本地预提交钩子与单测过滤说明，智能体在高频迭代时可能每次都跑全量检查或提交前忘记跑 pnpm run fix:format [B3, B6]。",
+    "由于已配置严格 TypeScript、ESLint、Prettier、pnpm 锁文件与完整 PR 门禁，补上 AGENTS.md 后即可快速达到高就绪水平 [B4, C1, C2, E1]。"
+  ],
+  "top_fixes": [
+    {
+      "title": "新增根目录 AGENTS.md",
+      "why": "维度 A 仅 20 分（低于 40 分警戒线），补齐专用说明即可快速突破 60 分并避开封顶限制",
+      "how": "提炼 CONTRIBUTING.md 的 pnpm 命令、约定式提交规则，并补充 src/ 模块地图与单测过滤命令（pnpm vitest run <file>）",
+      "effort": "小",
+      "checks": [
+        "A1",
+        "A4",
+        "B3"
+      ]
+    },
+    {
+      "title": "配置本地提交前钩子",
+      "why": "把格式、lint 和类型检查前置到本地提交阶段，减少 CI 往返",
+      "how": "使用 Husky/Lefthook 或 simple-git-hooks 在 pre-commit 运行 lint-staged 与类型检查",
+      "effort": "小",
+      "checks": [
+        "B6"
+      ]
+    },
+    {
+      "title": "配置测试覆盖率阈值并完善 .gitignore 安全规则",
+      "why": "明确测试覆盖底线，并在 .gitignore 中显式忽略 .env 防止误提交",
+      "how": "在 Vitest 配置增加 coverage.thresholds，并在 .gitignore 补充 .env*",
+      "effort": "小",
+      "checks": [
+        "C3",
+        "C4"
+      ]
+    }
+  ],
+  "security_notices": []
+}

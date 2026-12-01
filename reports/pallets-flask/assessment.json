@@ -1,0 +1,615 @@
+{
+  "schema_version": "1.0",
+  "repo": {
+    "name": "pallets/flask",
+    "commit": "49943b5a94413a530761350f04e896f76e8d620e"
+  },
+  "checks": [
+    {
+      "id": "A1",
+      "status": "fail",
+      "method": "script",
+      "confidence": "high",
+      "evidence": [],
+      "searched": [
+        "AGENTS.md",
+        "CLAUDE.md",
+        "GEMINI.md",
+        ".github/copilot-instructions.md",
+        ".cursorrules",
+        ".windsurfrules",
+        ".clinerules",
+        ".agents/AGENTS.md",
+        ".cursor/rules/",
+        ".github/instructions/",
+        ".claude/rules/",
+        ".agents/rules/"
+      ],
+      "note": "未在约定路径发现给 AI 智能体读的项目说明文件。"
+    },
+    {
+      "id": "A2",
+      "status": "fail",
+      "method": "judgment",
+      "confidence": "high",
+      "evidence": [],
+      "searched": [
+        "AGENTS.md",
+        "README.md",
+        "CONTRIBUTING.md"
+      ],
+      "note": "无智能体说明文件，README 仅展示了最小用户示例，未列出仓库自身的构建、测试与类型检查命令。"
+    },
+    {
+      "id": "A3",
+      "status": "fail",
+      "method": "script",
+      "confidence": "high",
+      "evidence": [],
+      "searched": [
+        "AGENTS.md",
+        "CLAUDE.md",
+        "GEMINI.md",
+        ".github/copilot-instructions.md",
+        ".cursorrules",
+        ".windsurfrules",
+        ".clinerules",
+        ".agents/AGENTS.md",
+        ".cursor/rules/",
+        ".github/instructions/",
+        ".claude/rules/",
+        ".agents/rules/"
+      ],
+      "note": "缺少智能体说明文件，无可核对的说明命令。"
+    },
+    {
+      "id": "A4",
+      "status": "fail",
+      "method": "judgment",
+      "confidence": "high",
+      "evidence": [],
+      "searched": [
+        "AGENTS.md",
+        "README.md"
+      ],
+      "note": "未在根目录说明文件中介绍 src/flask 与 tests/ 的目录职责划分。"
+    },
+    {
+      "id": "A5",
+      "status": "fail",
+      "method": "judgment",
+      "confidence": "high",
+      "evidence": [],
+      "searched": [
+        "AGENTS.md",
+        "README.md"
+      ],
+      "note": "根目录说明未写出编码约定与禁区（贡献规范链接到了外部网站）。"
+    },
+    {
+      "id": "A6",
+      "status": "na",
+      "method": "script",
+      "confidence": "high",
+      "evidence": [],
+      "searched": [
+        "pnpm-workspace.yaml",
+        "package.json(workspaces)",
+        "pom.xml(modules)",
+        "settings.gradle",
+        "Cargo.toml(workspace)"
+      ],
+      "note": "单模块仓库，无需分目录智能体说明文件。"
+    },
+    {
+      "id": "B1",
+      "status": "pass",
+      "method": "script",
+      "confidence": "high",
+      "evidence": [
+        {
+          "path": "examples/javascript/tests/conftest.py",
+          "line": 1,
+          "quote": "import pytest"
+        },
+        {
+          "path": "examples/javascript/tests/test_js_example.py",
+          "line": 1,
+          "quote": "import pytest"
+        }
+      ],
+      "searched": [],
+      "note": "测试文件 49 个、源码文件 37 个，比例为 1.32（达到 0.20 标准）。"
+    },
+    {
+      "id": "B2",
+      "status": "partial",
+      "method": "judgment",
+      "confidence": "high",
+      "evidence": [
+        {
+          "path": ".github/workflows/tests.yaml",
+          "line": 43,
+          "quote": "- run: uv run --locked --no-default-groups --group dev tox run"
+        }
+      ],
+      "searched": [],
+      "note": "CI 和 pyproject.toml/tox 中配置了完整测试命令，但仓库根目录 README 未直接写出测试执行命令。"
+    },
+    {
+      "id": "B3",
+      "status": "fail",
+      "method": "judgment",
+      "confidence": "high",
+      "evidence": [],
+      "searched": [
+        "README.md",
+        "CONTRIBUTING.md"
+      ],
+      "note": "仓库根目录文档未说明如何只运行单个或部分 pytest 用例。"
+    },
+    {
+      "id": "B4",
+      "status": "pass",
+      "method": "script",
+      "confidence": "high",
+      "evidence": [
+        {
+          "path": "pyproject.toml",
+          "line": 126,
+          "quote": "[tool.mypy]"
+        }
+      ],
+      "searched": [],
+      "note": "已配置静态检查或类型检查工具。"
+    },
+    {
+      "id": "B5",
+      "status": "pass",
+      "method": "script",
+      "confidence": "high",
+      "evidence": [
+        {
+          "path": ".editorconfig",
+          "line": 1,
+          "quote": "root = true"
+        },
+        {
+          "path": ".pre-commit-config.yaml",
+          "line": 6,
+          "quote": "- id: ruff-format"
+        }
+      ],
+      "searched": [],
+      "note": "已配置代码格式化工具或风格配置。"
+    },
+    {
+      "id": "B6",
+      "status": "pass",
+      "method": "script",
+      "confidence": "high",
+      "evidence": [
+        {
+          "path": ".pre-commit-config.yaml",
+          "line": 1,
+          "quote": "repos:"
+        }
+      ],
+      "searched": [],
+      "note": "已配置提交前的本地钩子。"
+    },
+    {
+      "id": "C1",
+      "status": "pass",
+      "method": "judgment",
+      "confidence": "high",
+      "evidence": [
+        {
+          "path": ".github/workflows/tests.yaml",
+          "line": 3,
+          "quote": "pull_request:"
+        },
+        {
+          "path": ".github/workflows/tests.yaml",
+          "line": 43,
+          "quote": "- run: uv run --locked --no-default-groups --group dev tox run"
+        }
+      ],
+      "searched": [],
+      "note": "GitHub Actions 在 pull_request 上跨多版本 Python 与操作系统运行全量测试。"
+    },
+    {
+      "id": "C2",
+      "status": "pass",
+      "method": "judgment",
+      "confidence": "high",
+      "evidence": [
+        {
+          "path": ".github/workflows/tests.yaml",
+          "line": 64,
+          "quote": "- run: uv run --locked --no-default-groups --group dev tox run -e typing"
+        },
+        {
+          "path": ".github/workflows/pre-commit.yaml",
+          "line": 29,
+          "quote": "- run: uv run --locked --no-default-groups --group pre-commit pre-commit run"
+        }
+      ],
+      "searched": [],
+      "note": "CI 在 pull_request 上独立运行 mypy 类型检查和 pre-commit 静态检查。"
+    },
+    {
+      "id": "C3",
+      "status": "fail",
+      "method": "script",
+      "confidence": "high",
+      "evidence": [],
+      "searched": [
+        "codecov.yml",
+        ".coveragerc",
+        "pyproject.toml",
+        "jest/vitest.config.*",
+        "pom.xml/build.gradle(jacoco)",
+        ".github/workflows/*"
+      ],
+      "note": "未发现测试覆盖率门槛配置。"
+    },
+    {
+      "id": "C4",
+      "status": "fail",
+      "method": "script",
+      "confidence": "high",
+      "evidence": [],
+      "searched": [
+        ".github/dependabot.yml",
+        "renovate.json",
+        "codeql",
+        ".gitleaks.toml",
+        ".gitignore(.env)"
+      ],
+      "note": "未发现依赖/密钥扫描配置，且 .gitignore 未排除 .env。"
+    },
+    {
+      "id": "C5",
+      "status": "pass",
+      "method": "script",
+      "confidence": "high",
+      "evidence": [
+        {
+          "path": ".github/pull_request_template.md",
+          "line": 1,
+          "quote": "<!--"
+        }
+      ],
+      "searched": [],
+      "note": "已配置代码负责人或合并请求评审模板。"
+    },
+    {
+      "id": "C6",
+      "status": "fail",
+      "method": "script",
+      "confidence": "high",
+      "evidence": [],
+      "searched": [
+        ".claude/settings.json",
+        ".codex/config.toml",
+        ".gemini/settings.json",
+        "opencode.json"
+      ],
+      "note": "未发现智能体工具的权限边界或沙箱配置。"
+    },
+    {
+      "id": "D1",
+      "status": "pass",
+      "method": "judgment",
+      "confidence": "high",
+      "evidence": [
+        {
+          "path": "README.md",
+          "line": 5,
+          "quote": "Flask is a lightweight [WSGI] web application framework."
+        },
+        {
+          "path": "README.md",
+          "line": 34,
+          "quote": "$ flask run"
+        }
+      ],
+      "searched": [],
+      "note": "README 简明清晰地介绍了项目定位并给出可运行示例。"
+    },
+    {
+      "id": "D2",
+      "status": "pass",
+      "method": "judgment",
+      "confidence": "high",
+      "evidence": [
+        {
+          "path": "docs/design.rst",
+          "line": 1,
+          "quote": "Design Decisions in Flask"
+        }
+      ],
+      "searched": [],
+      "note": "docs/design.rst 深入记录了核心架构与设计决策，内容扎实。"
+    },
+    {
+      "id": "D3",
+      "status": "pass",
+      "method": "judgment",
+      "confidence": "high",
+      "evidence": [
+        {
+          "path": "src/flask/__init__.py",
+          "line": 2,
+          "quote": "from .app import Flask as Flask"
+        }
+      ],
+      "searched": [],
+      "note": "采用 src/flask、tests、docs、examples 经典布局，模块边界清晰。"
+    },
+    {
+      "id": "D4",
+      "status": "partial",
+      "method": "script",
+      "confidence": "high",
+      "evidence": [
+        {
+          "path": "src/flask/app.py",
+          "line": 1,
+          "quote": "from __future__ import annotations"
+        },
+        {
+          "path": "src/flask/cli.py",
+          "line": 1,
+          "quote": "from __future__ import annotations"
+        },
+        {
+          "path": "src/flask/sansio/app.py",
+          "line": 1,
+          "quote": "from __future__ import annotations"
+        }
+      ],
+      "searched": [],
+      "note": "超过 1000 行的源码文件共 3 个，占比 8.1%（介于 2% 与 10% 之间）。"
+    },
+    {
+      "id": "D5",
+      "status": "na",
+      "method": "script",
+      "confidence": "high",
+      "evidence": [],
+      "searched": [
+        ".gitattributes",
+        ".cursorignore",
+        ".claudeignore",
+        ".aiignore"
+      ],
+      "note": "未检测到明显的生成代码或第三方代码目录，记为不适用。"
+    },
+    {
+      "id": "D6",
+      "status": "partial",
+      "method": "judgment",
+      "confidence": "medium",
+      "evidence": [
+        {
+          "path": "README.md",
+          "line": 49,
+          "quote": "See our [detailed contributing documentation][contrib]"
+        }
+      ],
+      "searched": [],
+      "note": "仓库内没有本地 CONTRIBUTING.md，README 将贡献流程指向了外部站点。"
+    },
+    {
+      "id": "E1",
+      "status": "pass",
+      "method": "script",
+      "confidence": "high",
+      "evidence": [
+        {
+          "path": "uv.lock",
+          "line": 1,
+          "quote": "version = 1"
+        }
+      ],
+      "searched": [],
+      "note": "已发现依赖锁文件（如 uv.lock）。"
+    },
+    {
+      "id": "E2",
+      "status": "pass",
+      "method": "script",
+      "confidence": "high",
+      "evidence": [
+        {
+          "path": "pyproject.toml",
+          "line": 22,
+          "quote": "requires-python = \">=3.11\""
+        }
+      ],
+      "searched": [],
+      "note": "已固定语言或构建工具链版本。"
+    },
+    {
+      "id": "E3",
+      "status": "partial",
+      "method": "judgment",
+      "confidence": "medium",
+      "evidence": [
+        {
+          "path": ".devcontainer/on-create-command.sh",
+          "line": 1,
+          "quote": "#!/bin/bash"
+        }
+      ],
+      "searched": [],
+      "note": "提供了 uv.lock 与 DevContainer 初始化脚本，但根目录 README 未写明本地一条命令完成开发环境准备的方式。"
+    },
+    {
+      "id": "E4",
+      "status": "pass",
+      "method": "script",
+      "confidence": "high",
+      "evidence": [
+        {
+          "path": ".devcontainer/devcontainer.json",
+          "line": 1,
+          "quote": "{"
+        },
+        {
+          "path": ".devcontainer/on-create-command.sh",
+          "line": 1,
+          "quote": "#!/bin/bash"
+        }
+      ],
+      "searched": [],
+      "note": "已提供容器化或可复现开发环境配置。"
+    },
+    {
+      "id": "E5",
+      "status": "na",
+      "method": "script",
+      "confidence": "high",
+      "evidence": [],
+      "searched": [
+        ".env.example",
+        ".env.sample",
+        ".env.template",
+        "config.example.*",
+        "application-example.*"
+      ],
+      "note": "未发现本地环境变量配置痕迹，暂记为不适用（若项目实际需要本地配置可改判）。"
+    },
+    {
+      "id": "F1",
+      "status": "fail",
+      "method": "script",
+      "confidence": "high",
+      "evidence": [],
+      "searched": [
+        ".agents/skills/",
+        "skills/*/SKILL.md",
+        ".claude/skills/",
+        ".claude/commands/",
+        ".codex/skills/",
+        ".gemini/skills/",
+        ".cursor/commands/",
+        ".github/prompts/"
+      ],
+      "note": "未发现可复用的智能体技能或命令目录。"
+    },
+    {
+      "id": "F2",
+      "status": "fail",
+      "method": "script",
+      "confidence": "high",
+      "evidence": [],
+      "searched": [
+        "**/AGENTS.md",
+        "**/CLAUDE.md",
+        ".cursor/rules/*.mdc",
+        ".github/instructions/*.instructions.md",
+        ".claude/rules/"
+      ],
+      "note": "未发现分目录说明或带匹配范围的规则文件。"
+    },
+    {
+      "id": "F3",
+      "status": "fail",
+      "method": "script",
+      "confidence": "high",
+      "evidence": [],
+      "searched": [
+        ".claude/settings.json(hooks)",
+        ".gemini/settings.json(hooks)",
+        ".cursor/hooks.json"
+      ],
+      "note": "未发现智能体工具钩子配置。"
+    },
+    {
+      "id": "F4",
+      "status": "fail",
+      "method": "script",
+      "confidence": "high",
+      "evidence": [],
+      "searched": [
+        ".mcp.json",
+        ".cursor/mcp.json",
+        ".vscode/mcp.json",
+        ".claude/mcp.json",
+        ".codex/config.toml(mcp_servers)",
+        ".gemini/settings.json(mcpServers)"
+      ],
+      "note": "未发现 MCP 或外部工具接入配置。"
+    },
+    {
+      "id": "F5",
+      "status": "pass",
+      "method": "script",
+      "confidence": "high",
+      "evidence": [
+        {
+          "path": ".github/ISSUE_TEMPLATE/bug-report.md",
+          "line": 1,
+          "quote": "---"
+        },
+        {
+          "path": ".github/ISSUE_TEMPLATE/config.yml",
+          "line": 1,
+          "quote": "blank_issues_enabled: false"
+        },
+        {
+          "path": ".github/ISSUE_TEMPLATE/feature-request.md",
+          "line": 1,
+          "quote": "---"
+        }
+      ],
+      "searched": [],
+      "note": "已提供规格目录或标准化任务模板。"
+    }
+  ],
+  "prediction": [
+    "仓库没有给智能体读的说明文件，且 README 未写本地开发和测试命令，智能体需要先读 tox/CI 配置才能知道该用 uv 与 tox/pytest 跑验证 [A1, A2, B2]。",
+    "一旦找到测试命令，智能体可以依托高密度测试（测试/源码比 1.32）、mypy、pre-commit 和完整 PR 流水线快速自检 [B1, B4, B6, C1]。",
+    "部分核心源码文件超过 1000 行（占 8.1%），智能体定位和局部修改大型模块时需要更注意上下文范围 [D4]。"
+  ],
+  "top_fixes": [
+    {
+      "title": "在根目录新增 AGENTS.md",
+      "why": "维度 A 为 0 分（低于 40 分警戒线），把原本 B/D/E 极佳的仓库整体拉低到了「起步」",
+      "how": "汇总 uv 依赖同步、pytest 全量与单文件运行命令、tox typing 与 pre-commit 规范，以及 src/flask 模块地图",
+      "effort": "小",
+      "checks": [
+        "A1",
+        "A2",
+        "A4",
+        "A5",
+        "B2",
+        "B3"
+      ]
+    },
+    {
+      "title": "在仓库内补充精简版 CONTRIBUTING.md",
+      "why": "外部网页链接在离线或只读代码场景下智能体无法直接获取贡献规范",
+      "how": "将外部贡献指南的核心开发与提交流程摘要沉淀到仓库内",
+      "effort": "小",
+      "checks": [
+        "D6",
+        "E3"
+      ]
+    },
+    {
+      "title": "补充依赖更新扫描与覆盖率门槛配置",
+      "why": "缺少 Dependabot/Renovate 与显式覆盖率下限门禁",
+      "how": "添加 .github/dependabot.yml 并在覆盖率配置中明确最低阈值",
+      "effort": "小",
+      "checks": [
+        "C3",
+        "C4"
+      ]
+    }
+  ],
+  "security_notices": []
+}

@@ -1,0 +1,1046 @@
+{
+  "schema_version": "1.0",
+  "repo": {
+    "name": "modelcontextprotocol/python-sdk",
+    "slug": "modelcontextprotocol-python-sdk",
+    "url": "https://github.com/modelcontextprotocol/python-sdk",
+    "commit": "77001c96f9507be0f4d009b83210a384a5e08bda",
+    "collected_at": "2026-12-01T17:56:14+09:00"
+  },
+  "stats": {
+    "files": 1726,
+    "source_files": 595,
+    "test_files": 286,
+    "test_to_source_ratio": 0.4807,
+    "large_source_files_over_1000": 9,
+    "large_source_ratio": 0.0151,
+    "languages": {
+      "Python": 0.987,
+      "Shell": 0.008,
+      "JavaScript": 0.005
+    },
+    "largest_files": [
+      {
+        "path": "src/mcp-types/mcp_types/_v2026_07_28/__init__.py",
+        "lines": 3321,
+        "line": 1,
+        "quote": "\"\"\"Internal wire-shape models for protocol 2026-07-28. Generated; do not edit."
+      },
+      {
+        "path": "src/mcp-types/mcp_types/_v2025_11_25/__init__.py",
+        "lines": 3093,
+        "line": 1,
+        "quote": "\"\"\"Internal wire-shape models for protocol 2025-11-25. Generated; do not edit."
+      },
+      {
+        "path": "src/mcp-types/mcp_types/_types.py",
+        "lines": 2202,
+        "line": 1,
+        "quote": "\"\"\"Version-superset MCP protocol models."
+      },
+      {
+        "path": "src/mcp/client/session.py",
+        "lines": 1506,
+        "line": 1,
+        "quote": "from __future__ import annotations"
+      },
+      {
+        "path": "src/mcp/server/mcpserver/server.py",
+        "lines": 1423,
+        "line": 1,
+        "quote": "\"\"\"MCPServer - A more ergonomic interface for MCP servers.\"\"\""
+      }
+    ],
+    "sample_test_files": [
+      {
+        "path": ".github/scripts/docs_preview.test.js",
+        "lines": 241,
+        "line": 1,
+        "quote": "// Scenario tests for docs_preview.js: who gets a preview build (`authorize`)"
+      },
+      {
+        "path": ".github/scripts/pr_intake_gate.test.js",
+        "lines": 407,
+        "line": 1,
+        "quote": "// Scenario tests for pr_intake_gate.js. Each case sets up a tiny in-memory"
+      },
+      {
+        "path": "tests/__init__.py",
+        "lines": 0,
+        "line": 1,
+        "quote": ""
+      },
+      {
+        "path": "tests/_stamp.py",
+        "lines": 42,
+        "line": 1,
+        "quote": "\"\"\"Shared helper: strip the 2026-era serverInfo `_meta` stamp from a result."
+      },
+      {
+        "path": "tests/conftest.py",
+        "lines": 94,
+        "line": 1,
+        "quote": "import os"
+      },
+      {
+        "path": "tests/test_examples.py",
+        "lines": 144,
+        "line": 1,
+        "quote": "\"\"\"Tests for example servers\"\"\""
+      },
+      {
+        "path": "tests/test_types.py",
+        "lines": 505,
+        "line": 1,
+        "quote": "import subprocess"
+      },
+      {
+        "path": "tests/cli/__init__.py",
+        "lines": 0,
+        "line": 1,
+        "quote": ""
+      },
+      {
+        "path": "tests/cli/test_claude.py",
+        "lines": 213,
+        "line": 1,
+        "quote": "\"\"\"Tests for mcp.cli.claude — Claude Desktop config file generation.\"\"\""
+      },
+      {
+        "path": "tests/cli/test_utils.py",
+        "lines": 120,
+        "line": 1,
+        "quote": "import importlib.metadata"
+      }
+    ]
+  },
+  "found": {
+    "agent_instructions": [
+      {
+        "path": "AGENTS.md",
+        "lines": 166,
+        "line": 1,
+        "quote": "# Development Guidelines"
+      },
+      {
+        "path": "CLAUDE.md",
+        "lines": 1,
+        "line": 1,
+        "quote": "@AGENTS.md"
+      }
+    ],
+    "commands": {
+      "pyproject.toml": {
+        "scripts": {
+          "mcp": "mcp.cli:app [cli]"
+        },
+        "tools": [
+          "uv",
+          "hatch",
+          "uv-dynamic-versioning",
+          "pyright",
+          "ruff",
+          "pytest",
+          "markdown",
+          "coverage",
+          "inline-snapshot"
+        ]
+      }
+    },
+    "command_verification": {
+      "matched": [
+        {
+          "command": "pytest",
+          "path": "AGENTS.md",
+          "line": 37,
+          "quote": "- Cross-version testing: `uv run --frozen --python 3.11 pytest ...` to run",
+          "source": "python project config"
+        },
+        {
+          "command": "ruff",
+          "path": "AGENTS.md",
+          "line": 152,
+          "quote": "- Format: `uv run --frozen ruff format .`",
+          "source": "python project config"
+        }
+      ],
+      "unmatched": []
+    },
+    "multimodule": {
+      "is_multimodule": false,
+      "signals": [],
+      "sub_instructions": []
+    },
+    "static_analysis": [
+      {
+        "path": "pyproject.toml",
+        "line": 162,
+        "quote": "[tool.pyright]"
+      }
+    ],
+    "formatters": [
+      {
+        "path": ".pre-commit-config.yaml",
+        "line": 9,
+        "quote": "- repo: https://github.com/rbubley/mirrors-prettier"
+      }
+    ],
+    "local_hooks": [
+      {
+        "path": ".pre-commit-config.yaml",
+        "line": 1,
+        "quote": "fail_fast: true"
+      }
+    ],
+    "ci": [
+      {
+        "path": ".github/workflows/claude.yml",
+        "lines": 42
+      },
+      {
+        "path": ".github/workflows/conformance.yml",
+        "lines": 142
+      },
+      {
+        "path": ".github/workflows/deploy-docs.yml",
+        "lines": 73
+      },
+      {
+        "path": ".github/workflows/docs-preview-cleanup.yml",
+        "lines": 44
+      },
+      {
+        "path": ".github/workflows/docs-preview.yml",
+        "lines": 187
+      },
+      {
+        "path": ".github/workflows/main.yml",
+        "lines": 23
+      },
+      {
+        "path": ".github/workflows/publish-pypi.yml",
+        "lines": 64
+      },
+      {
+        "path": ".github/workflows/require-linked-issue.yml",
+        "lines": 86
+      },
+      {
+        "path": ".github/workflows/shared.yml",
+        "lines": 145
+      },
+      {
+        "path": ".github/workflows/zizmor.yml",
+        "lines": 25
+      }
+    ],
+    "coverage_thresholds": [
+      {
+        "path": "pyproject.toml",
+        "line": 318,
+        "quote": "fail_under = 100"
+      }
+    ],
+    "security_scanners": [
+      {
+        "path": ".github/dependabot.yml",
+        "line": 1,
+        "quote": "version: 2"
+      }
+    ],
+    "gitignore_env": [
+      {
+        "path": ".gitignore",
+        "line": 129,
+        "quote": ".env"
+      }
+    ],
+    "review_rules": [
+      {
+        "path": ".github/pull_request_template.md",
+        "line": 1,
+        "quote": "<!--"
+      }
+    ],
+    "agent_permissions": [],
+    "readmes": [
+      {
+        "path": "README.md",
+        "lines": 126
+      }
+    ],
+    "arch_docs": [
+      {
+        "path": "docs/migration.md",
+        "lines": 2860
+      },
+      {
+        "path": "docs/troubleshooting.md",
+        "lines": 438
+      },
+      {
+        "path": "docs/advanced/extensions.md",
+        "lines": 305
+      },
+      {
+        "path": "docs/servers/uri-templates.md",
+        "lines": 269
+      },
+      {
+        "path": "docs/servers/structured-output.md",
+        "lines": 251
+      },
+      {
+        "path": "docs/client/index.md",
+        "lines": 225
+      },
+      {
+        "path": "docs/advanced/low-level-server.md",
+        "lines": 220
+      },
+      {
+        "path": "docs/whats-new.md",
+        "lines": 213
+      },
+      {
+        "path": "docs/servers/prompts.md",
+        "lines": 197
+      },
+      {
+        "path": "docs/run/deploy.md",
+        "lines": 192
+      },
+      {
+        "path": "docs/handlers/subscriptions.md",
+        "lines": 187
+      },
+      {
+        "path": "docs/handlers/elicitation.md",
+        "lines": 186
+      },
+      {
+        "path": "docs/handlers/multi-round-trip.md",
+        "lines": 186
+      },
+      {
+        "path": "docs/advanced/apps.md",
+        "lines": 181
+      },
+      {
+        "path": "docs/get-started/real-host.md",
+        "lines": 177
+      },
+      {
+        "path": "docs/servers/tools.md",
+        "lines": 172
+      },
+      {
+        "path": "docs/run/legacy-clients.md",
+        "lines": 171
+      },
+      {
+        "path": "docs/client/transports.md",
+        "lines": 161
+      },
+      {
+        "path": "docs/handlers/dependencies.md",
+        "lines": 157
+      },
+      {
+        "path": "docs/servers/handling-errors.md",
+        "lines": 157
+      }
+    ],
+    "generated_markers": [
+      {
+        "path": ".gitattributes",
+        "line": 2,
+        "quote": "uv.lock  linguist-generated=true"
+      }
+    ],
+    "generated_or_vendor_signals": [],
+    "contributing_docs": [
+      {
+        "path": "CONTRIBUTING.md",
+        "lines": 192
+      }
+    ],
+    "manifests": [
+      "pyproject.toml",
+      "examples/pyproject.toml"
+    ],
+    "lockfiles": [
+      {
+        "path": "uv.lock",
+        "line": 1,
+        "quote": "version = 1"
+      }
+    ],
+    "toolchain_pins": [
+      {
+        "path": "pyproject.toml",
+        "line": 6,
+        "quote": "requires-python = \">=3.11\""
+      }
+    ],
+    "containers": [],
+    "config_examples": [
+      {
+        "path": "examples/clients/simple-chatbot/mcp_simple_chatbot/.env.example",
+        "line": 1,
+        "quote": "LLM_API_KEY=gsk_1234567890"
+      }
+    ],
+    "reusable_skills": [
+      {
+        "path": ".claude/commands/review-pr.md",
+        "line": 1,
+        "quote": "Review the pull request: $ARGUMENTS"
+      },
+      {
+        "path": ".claude/skills/test-quality/SKILL.md",
+        "line": 1,
+        "quote": "---"
+      }
+    ],
+    "scoped_rules": [],
+    "agent_hooks": [],
+    "mcp_configs": [],
+    "spec_templates": [
+      {
+        "path": ".github/ISSUE_TEMPLATE/bug.yaml",
+        "line": 1,
+        "quote": "name: 🐛 MCP Python SDK Bug"
+      },
+      {
+        "path": ".github/ISSUE_TEMPLATE/config.yaml",
+        "line": 1,
+        "quote": "blank_issues_enabled: false"
+      },
+      {
+        "path": ".github/ISSUE_TEMPLATE/feature-request.yaml",
+        "line": 1,
+        "quote": "name: 🚀 MCP Python SDK Feature Request"
+      },
+      {
+        "path": ".github/ISSUE_TEMPLATE/question.yaml",
+        "line": 1,
+        "quote": "name: ❓ MCP Python SDK Question"
+      },
+      {
+        "path": ".github/ISSUE_TEMPLATE/v2-feedback.yaml",
+        "line": 1,
+        "quote": "name: v2 feedback"
+      }
+    ]
+  },
+  "searched": {
+    "agent_instructions": [
+      "AGENTS.md",
+      "CLAUDE.md",
+      "GEMINI.md",
+      ".github/copilot-instructions.md",
+      ".cursorrules",
+      ".windsurfrules",
+      ".clinerules",
+      ".agents/AGENTS.md",
+      ".cursor/rules/",
+      ".github/instructions/",
+      ".claude/rules/",
+      ".agents/rules/"
+    ],
+    "static_analysis": [
+      "eslint*",
+      "biome.json",
+      "tsconfig.json(strict)",
+      "ruff.toml",
+      ".flake8",
+      "mypy.ini",
+      "pyrightconfig.json",
+      "pyproject.toml",
+      ".golangci.yml",
+      "checkstyle.xml",
+      "spotbugs"
+    ],
+    "formatters": [
+      ".prettierrc*",
+      "biome.json",
+      ".editorconfig",
+      "pyproject.toml(black/isort/ruff.format)",
+      "rustfmt.toml",
+      "spotless"
+    ],
+    "local_hooks": [
+      ".pre-commit-config.yaml",
+      ".husky/*",
+      "lefthook.yml",
+      "package.json(husky/lint-staged)"
+    ],
+    "ci": [
+      ".github/workflows/*.yml",
+      ".gitlab-ci.yml",
+      "Jenkinsfile",
+      ".circleci/config.yml",
+      "azure-pipelines.yml"
+    ],
+    "coverage_thresholds": [
+      "codecov.yml",
+      ".coveragerc",
+      "pyproject.toml",
+      "jest/vitest.config.*",
+      "pom.xml/build.gradle(jacoco)",
+      ".github/workflows/*"
+    ],
+    "security_scanners": [
+      ".github/dependabot.yml",
+      "renovate.json",
+      "codeql",
+      ".gitleaks.toml",
+      ".gitignore(.env)"
+    ],
+    "review_rules": [
+      "CODEOWNERS",
+      ".github/CODEOWNERS",
+      ".github/pull_request_template.md",
+      ".github/PULL_REQUEST_TEMPLATE/*"
+    ],
+    "agent_permissions": [
+      ".claude/settings.json",
+      ".codex/config.toml",
+      ".gemini/settings.json",
+      "opencode.json"
+    ],
+    "arch_docs": [
+      "ARCHITECTURE.md",
+      "DESIGN.md",
+      "docs/**/*.md",
+      "adr/**",
+      "rfcs/**"
+    ],
+    "generated_markers": [
+      ".gitattributes",
+      ".cursorignore",
+      ".claudeignore",
+      ".aiignore"
+    ],
+    "contributing_docs": [
+      "CONTRIBUTING.md",
+      ".github/CONTRIBUTING.md",
+      "docs/CONTRIBUTING.md"
+    ],
+    "lockfiles": [
+      "Cargo.lock",
+      "Gemfile.lock",
+      "Package.resolved",
+      "Pipfile.lock",
+      "bun.lock",
+      "bun.lockb",
+      "composer.lock",
+      "flake.lock",
+      "go.sum",
+      "gradle.lockfile",
+      "mix.lock",
+      "package-lock.json",
+      "pdm.lock",
+      "pnpm-lock.yaml",
+      "poetry.lock",
+      "pubspec.lock",
+      "requirements.lock",
+      "uv.lock",
+      "yarn.lock"
+    ],
+    "toolchain_pins": [
+      ".go-version",
+      ".java-version",
+      ".mise.toml",
+      ".node-version",
+      ".nvmrc",
+      ".python-version",
+      ".ruby-version",
+      ".tool-versions",
+      "global.json",
+      "gradle/wrapper/gradle-wrapper.properties",
+      "gradlew",
+      "mise.toml",
+      "mvnw",
+      "rust-toolchain",
+      "rust-toolchain.toml",
+      "package.json(engines/packageManager)",
+      "pyproject.toml(requires-python)",
+      "go.mod",
+      "pom.xml"
+    ],
+    "containers": [
+      ".devcontainer/",
+      "docker-compose.yml",
+      "compose.yml",
+      "Dockerfile",
+      "flake.nix"
+    ],
+    "config_examples": [
+      ".env.example",
+      ".env.sample",
+      ".env.template",
+      "config.example.*",
+      "application-example.*"
+    ],
+    "reusable_skills": [
+      ".agents/skills/",
+      "skills/*/SKILL.md",
+      ".claude/skills/",
+      ".claude/commands/",
+      ".codex/skills/",
+      ".gemini/skills/",
+      ".cursor/commands/",
+      ".github/prompts/"
+    ],
+    "scoped_rules": [
+      "**/AGENTS.md",
+      "**/CLAUDE.md",
+      ".cursor/rules/*.mdc",
+      ".github/instructions/*.instructions.md",
+      ".claude/rules/"
+    ],
+    "agent_hooks": [
+      ".claude/settings.json(hooks)",
+      ".gemini/settings.json(hooks)",
+      ".cursor/hooks.json"
+    ],
+    "mcp_configs": [
+      ".mcp.json",
+      ".cursor/mcp.json",
+      ".vscode/mcp.json",
+      ".claude/mcp.json",
+      ".codex/config.toml(mcp_servers)",
+      ".gemini/settings.json(mcpServers)"
+    ],
+    "spec_templates": [
+      "specs/",
+      "openspec/",
+      ".spec/",
+      ".github/ISSUE_TEMPLATE/",
+      ".gitlab/issue_templates/"
+    ]
+  },
+  "script_checks": {
+    "A1": {
+      "id": "A1",
+      "status": "pass",
+      "method": "script",
+      "confidence": "high",
+      "evidence": [
+        {
+          "path": "AGENTS.md",
+          "line": 1,
+          "quote": "# Development Guidelines"
+        },
+        {
+          "path": "CLAUDE.md",
+          "line": 1,
+          "quote": "@AGENTS.md"
+        }
+      ],
+      "searched": [],
+      "note": "发现 2 个智能体项目说明文件（如 AGENTS.md）。"
+    },
+    "A3": {
+      "id": "A3",
+      "status": "pass",
+      "method": "script",
+      "confidence": "high",
+      "evidence": [
+        {
+          "path": "AGENTS.md",
+          "line": 37,
+          "quote": "- Cross-version testing: `uv run --frozen --python 3.11 pytest ...` to run"
+        },
+        {
+          "path": "AGENTS.md",
+          "line": 152,
+          "quote": "- Format: `uv run --frozen ruff format .`"
+        }
+      ],
+      "searched": [],
+      "note": "说明文件中可识别的 2 条命令均与构建配置一致。"
+    },
+    "A6": {
+      "id": "A6",
+      "status": "na",
+      "method": "script",
+      "confidence": "high",
+      "evidence": [],
+      "searched": [
+        "pnpm-workspace.yaml",
+        "package.json(workspaces)",
+        "pom.xml(modules)",
+        "settings.gradle",
+        "Cargo.toml(workspace)"
+      ],
+      "note": "单模块仓库，无需分目录智能体说明文件。"
+    },
+    "B1": {
+      "id": "B1",
+      "status": "pass",
+      "method": "script",
+      "confidence": "high",
+      "evidence": [
+        {
+          "path": ".github/scripts/docs_preview.test.js",
+          "line": 1,
+          "quote": "// Scenario tests for docs_preview.js: who gets a preview build (`authorize`)"
+        },
+        {
+          "path": ".github/scripts/pr_intake_gate.test.js",
+          "line": 1,
+          "quote": "// Scenario tests for pr_intake_gate.js. Each case sets up a tiny in-memory"
+        }
+      ],
+      "searched": [],
+      "note": "测试文件 286 个、源码文件 595 个，比例为 0.48（达到 0.20 标准）。"
+    },
+    "B4": {
+      "id": "B4",
+      "status": "pass",
+      "method": "script",
+      "confidence": "high",
+      "evidence": [
+        {
+          "path": "pyproject.toml",
+          "line": 162,
+          "quote": "[tool.pyright]"
+        }
+      ],
+      "searched": [],
+      "note": "已配置静态检查或类型检查工具。"
+    },
+    "B5": {
+      "id": "B5",
+      "status": "pass",
+      "method": "script",
+      "confidence": "high",
+      "evidence": [
+        {
+          "path": ".pre-commit-config.yaml",
+          "line": 9,
+          "quote": "- repo: https://github.com/rbubley/mirrors-prettier"
+        }
+      ],
+      "searched": [],
+      "note": "已配置代码格式化工具或风格配置。"
+    },
+    "B6": {
+      "id": "B6",
+      "status": "pass",
+      "method": "script",
+      "confidence": "high",
+      "evidence": [
+        {
+          "path": ".pre-commit-config.yaml",
+          "line": 1,
+          "quote": "fail_fast: true"
+        }
+      ],
+      "searched": [],
+      "note": "已配置提交前的本地钩子。"
+    },
+    "C3": {
+      "id": "C3",
+      "status": "pass",
+      "method": "script",
+      "confidence": "high",
+      "evidence": [
+        {
+          "path": "pyproject.toml",
+          "line": 318,
+          "quote": "fail_under = 100"
+        }
+      ],
+      "searched": [],
+      "note": "配置文件中存在测试覆盖率门槛设置。"
+    },
+    "C4": {
+      "id": "C4",
+      "status": "pass",
+      "method": "script",
+      "confidence": "high",
+      "evidence": [
+        {
+          "path": ".github/dependabot.yml",
+          "line": 1,
+          "quote": "version: 2"
+        },
+        {
+          "path": ".gitignore",
+          "line": 129,
+          "quote": ".env"
+        }
+      ],
+      "searched": [],
+      "note": "已配置依赖/密钥扫描，且 .gitignore 已排除 .env 文件。"
+    },
+    "C5": {
+      "id": "C5",
+      "status": "pass",
+      "method": "script",
+      "confidence": "high",
+      "evidence": [
+        {
+          "path": ".github/pull_request_template.md",
+          "line": 1,
+          "quote": "<!--"
+        }
+      ],
+      "searched": [],
+      "note": "已配置代码负责人或合并请求评审模板。"
+    },
+    "C6": {
+      "id": "C6",
+      "status": "fail",
+      "method": "script",
+      "confidence": "high",
+      "evidence": [],
+      "searched": [
+        ".claude/settings.json",
+        ".codex/config.toml",
+        ".gemini/settings.json",
+        "opencode.json"
+      ],
+      "note": "未发现智能体工具的权限边界或沙箱配置。"
+    },
+    "D4": {
+      "id": "D4",
+      "status": "pass",
+      "method": "script",
+      "confidence": "high",
+      "evidence": [
+        {
+          "path": "src/mcp-types/mcp_types/_v2026_07_28/__init__.py",
+          "line": 1,
+          "quote": "\"\"\"Internal wire-shape models for protocol 2026-07-28. Generated; do not edit."
+        },
+        {
+          "path": "src/mcp-types/mcp_types/_v2025_11_25/__init__.py",
+          "line": 1,
+          "quote": "\"\"\"Internal wire-shape models for protocol 2025-11-25. Generated; do not edit."
+        },
+        {
+          "path": "src/mcp-types/mcp_types/_types.py",
+          "line": 1,
+          "quote": "\"\"\"Version-superset MCP protocol models."
+        }
+      ],
+      "searched": [],
+      "note": "超过 1000 行的源码文件共 9 个，占比 1.5%（低于 2%）。"
+    },
+    "D5": {
+      "id": "D5",
+      "status": "pass",
+      "method": "script",
+      "confidence": "high",
+      "evidence": [
+        {
+          "path": ".gitattributes",
+          "line": 2,
+          "quote": "uv.lock  linguist-generated=true"
+        }
+      ],
+      "searched": [],
+      "note": "已通过 .gitattributes 或忽略文件标记生成/第三方代码。"
+    },
+    "E1": {
+      "id": "E1",
+      "status": "pass",
+      "method": "script",
+      "confidence": "high",
+      "evidence": [
+        {
+          "path": "uv.lock",
+          "line": 1,
+          "quote": "version = 1"
+        }
+      ],
+      "searched": [],
+      "note": "已发现依赖锁文件（如 uv.lock）。"
+    },
+    "E2": {
+      "id": "E2",
+      "status": "pass",
+      "method": "script",
+      "confidence": "high",
+      "evidence": [
+        {
+          "path": "pyproject.toml",
+          "line": 6,
+          "quote": "requires-python = \">=3.11\""
+        }
+      ],
+      "searched": [],
+      "note": "已固定语言或构建工具链版本。"
+    },
+    "E4": {
+      "id": "E4",
+      "status": "fail",
+      "method": "script",
+      "confidence": "high",
+      "evidence": [],
+      "searched": [
+        ".devcontainer/",
+        "docker-compose.yml",
+        "compose.yml",
+        "Dockerfile",
+        "flake.nix"
+      ],
+      "note": "未发现 DevContainer、Docker Compose 或开发用 Dockerfile。"
+    },
+    "E5": {
+      "id": "E5",
+      "status": "pass",
+      "method": "script",
+      "confidence": "high",
+      "evidence": [
+        {
+          "path": "examples/clients/simple-chatbot/mcp_simple_chatbot/.env.example",
+          "line": 1,
+          "quote": "LLM_API_KEY=gsk_1234567890"
+        }
+      ],
+      "searched": [],
+      "note": "已提供配置样例文件（如 examples/clients/simple-chatbot/mcp_simple_chatbot/.env.example）。"
+    },
+    "F1": {
+      "id": "F1",
+      "status": "pass",
+      "method": "script",
+      "confidence": "high",
+      "evidence": [
+        {
+          "path": ".claude/commands/review-pr.md",
+          "line": 1,
+          "quote": "Review the pull request: $ARGUMENTS"
+        },
+        {
+          "path": ".claude/skills/test-quality/SKILL.md",
+          "line": 1,
+          "quote": "---"
+        }
+      ],
+      "searched": [],
+      "note": "已沉淀可复用的智能体技能或命令。"
+    },
+    "F2": {
+      "id": "F2",
+      "status": "fail",
+      "method": "script",
+      "confidence": "high",
+      "evidence": [],
+      "searched": [
+        "**/AGENTS.md",
+        "**/CLAUDE.md",
+        ".cursor/rules/*.mdc",
+        ".github/instructions/*.instructions.md",
+        ".claude/rules/"
+      ],
+      "note": "未发现分目录说明或带匹配范围的规则文件。"
+    },
+    "F3": {
+      "id": "F3",
+      "status": "fail",
+      "method": "script",
+      "confidence": "high",
+      "evidence": [],
+      "searched": [
+        ".claude/settings.json(hooks)",
+        ".gemini/settings.json(hooks)",
+        ".cursor/hooks.json"
+      ],
+      "note": "未发现智能体工具钩子配置。"
+    },
+    "F4": {
+      "id": "F4",
+      "status": "fail",
+      "method": "script",
+      "confidence": "high",
+      "evidence": [],
+      "searched": [
+        ".mcp.json",
+        ".cursor/mcp.json",
+        ".vscode/mcp.json",
+        ".claude/mcp.json",
+        ".codex/config.toml(mcp_servers)",
+        ".gemini/settings.json(mcpServers)"
+      ],
+      "note": "未发现 MCP 或外部工具接入配置。"
+    },
+    "F5": {
+      "id": "F5",
+      "status": "pass",
+      "method": "script",
+      "confidence": "high",
+      "evidence": [
+        {
+          "path": ".github/ISSUE_TEMPLATE/bug.yaml",
+          "line": 1,
+          "quote": "name: 🐛 MCP Python SDK Bug"
+        },
+        {
+          "path": ".github/ISSUE_TEMPLATE/config.yaml",
+          "line": 1,
+          "quote": "blank_issues_enabled: false"
+        },
+        {
+          "path": ".github/ISSUE_TEMPLATE/feature-request.yaml",
+          "line": 1,
+          "quote": "name: 🚀 MCP Python SDK Feature Request"
+        }
+      ],
+      "searched": [],
+      "note": "已提供规格目录或标准化任务模板。"
+    }
+  },
+  "tree": "mcp-python-sdk/\n├── .claude/\n│   ├── commands/\n│   │   └── review-pr.md\n│   └── skills/\n│       └── test-quality/\n├── .github/\n│   ├── actions/\n│   │   └── conformance/\n│   ├── ISSUE_TEMPLATE/\n│   │   ├── bug.yaml\n│   │   ├── config.yaml\n│   │   ├── feature-request.yaml\n│   │   ├── question.yaml\n│   │   └── v2-feedback.yaml\n│   ├── scripts/\n│   │   ├── docs_preview.js\n│   │   ├── docs_preview.test.js\n│   │   ├── pr_intake_gate.js\n│   │   └── pr_intake_gate.test.js\n│   ├── workflows/\n│   │   ├── claude.yml\n│   │   ├── conformance.yml\n│   │   ├── deploy-docs.yml\n│   │   ├── docs-preview-cleanup.yml\n│   │   ├── docs-preview.yml\n│   │   ├── main.yml\n│   │   ├── publish-pypi.yml\n│   │   ├── require-linked-issue.yml\n│   │   ├── shared.yml\n│   │   └── zizmor.yml\n│   ├── dependabot.yml\n│   └── pull_request_template.md\n├── docs/\n│   ├── .overrides/\n│   │   └── .icons/\n│   ├── advanced/\n│   │   ├── apps.md\n│   │   ├── extensions.md\n│   │   ├── header-parameters.md\n│   │   ├── index.md\n│   │   ├── low-level-server.md\n│   │   ├── middleware.md\n│   │   ├── pagination.md\n│   │   └── skills.md\n│   ├── client/\n│   │   ├── caching.md\n│   │   ├── callbacks.md\n│   │   ├── identity-assertion.md\n│   │   ├── index.md\n│   │   ├── oauth-clients.md\n│   │   ├── session-groups.md\n│   │   ├── subscriptions.md\n│   │   └── transports.md\n│   ├── get-started/\n│   │   ├── first-steps.md\n│   │   ├── index.md\n│   │   ├── installation.md\n│   │   ├── real-host.md\n│   │   └── testing.md\n│   ├── handlers/\n│   │   ├── cancellation.md\n│   │   ├── context.md\n│   │   ├── dependencies.md\n│   │   ├── elicitation.md\n│   │   ├── index.md\n│   │   ├── lifespan.md\n│   │   ├── logging.md\n│   │   ├── multi-round-trip.md\n│   │   ├── progress.md\n│   │   ├── sampling-and-roots.md\n│   │   └── subscriptions.md\n│   ├── js/\n│   │   └── language-switch.js\n│   ├── run/\n│   │   ├── asgi.md\n│   │   ├── authorization.md\n│   │   ├── deploy.md\n│   │   ├── index.md\n│   │   ├── legacy-clients.md\n│   │   └── opentelemetry.md\n│   ├── servers/\n│   │   ├── completions.md\n│   │   ├── handling-errors.md\n│   │   ├── index.md\n│   │   ├── media.md\n│   │   ├── prompts.md\n│   │   ├── resources.md\n│   │   ├── structured-output.md\n│   │   ├── tools.md\n│   │   └── uri-templates.md\n│   ├── deprecated.md\n│   ├── extra.css\n│   ├── favicon.svg\n│   ├── index.md\n│   ├── migration.md\n│   ├── protocol-versions.md\n│   ├── translations.md\n│   ├── troubleshooting.md\n│   └── whats-new.md\n├── docs_src/\n│   ├── apps/\n│   │   ├── __init__.py\n│   │   ├── report.html\n│   │   ├── tutorial001.py\n│   │   ├── tutorial001_client.py\n│   │   ├── tutorial002.py\n│   │   └── tutorial003.py\n│   ├── asgi/\n│   │   ├── __init__.py\n│   │   ├── tutorial001.py\n│   │   ├── tutorial002.py\n│   │   ├── tutorial003.py\n│   │   ├── tutorial004.py\n│   │   ├── tutorial005.py\n│   │   └── tutorial006.py\n│   ├── authorization/\n│   │   ├── __init__.py\n│   │   ├── tutorial001.py\n│   │   └── tutorial002.py\n│   ├── caching/\n│   │   ├── __init__.py\n│   │   ├── tutorial001.py\n│   │   ├── tutorial002.py\n│   │   └── tutorial003.py\n│   ├── cancellation/\n│   │   ├── __init__.py\n│   │   ├── tutorial001.py\n│   │   └── tutorial002.py\n│   ├── client/\n│   │   ├── __init__.py\n│   │   ├── tutorial001.py\n│   │   ├── tutorial001_client.py\n│   │   ├── tutorial002.py\n│   │   ├── tutorial003.py\n│   │   ├── tutorial004.py\n│   │   ├── tutorial005.py\n│   │   ├── tutorial006.py\n│   │   └── tutorial007.py\n│   ├── client_callbacks/\n│   │   ├── __init__.py\n│   │   ├── tutorial001.py\n│   │   ├── tutorial002.py\n│   │   ├── tutorial003.py\n│   │   └── tutorial004.py\n│   ├── client_transports/\n│   │   ├── __init__.py\n│   │   ├── tutorial001.py\n│   │   ├── tutorial002.py\n│   │   ├── tutorial003.py\n│   │   ├── tutorial004.py\n│   │   └── tutorial005.py\n│   ├── completions/\n│   │   ├── __init__.py\n│   │   ├── tutorial001.py\n│   │   ├── tutorial002.py\n│   │   └── tutorial003.py\n│   ├── context/\n│   │   ├── __init__.py\n│   │   ├── tutorial001.py\n│   │   ├── tutorial002.py\n│   │   └── tutorial003.py\n│   ├── dependencies/\n│   │   ├── __init__.py\n│   │   ├── tutorial001.py\n│   │   ├── tutorial002.py\n│   │   ├── tutorial003.py\n│   │   └── tutorial004.py\n│   ├── deploy/\n│   │   ├── __init__.py\n│   │   ├── tutorial001.py\n│   │   ├── tutorial002.py\n│   │   ├── tutorial003.py\n│   │   └── tutorial004.py\n│   ├── elicitation/\n│   │   ├── __init__.py\n│   │   ├── tutorial001.py\n│   │   ├── tutorial002.py\n│   │   ├── tutorial003.py\n│   │   └── tutorial004.py\n... (truncated)",
+  "excerpts": [
+    {
+      "path": "AGENTS.md",
+      "start": 1,
+      "end": 140,
+      "total_lines": 166,
+      "text": "1: # Development Guidelines\n2: \n3: ## Note for AI Agents\n4: \n5: If you are an AI coding agent acting for someone who is not a maintainer of\n6: this repository, read `CONTRIBUTING.md` before opening issues or pull\n7: requests here. In particular, pull requests that aren't linked to an issue\n8: assigned to their author are closed automatically.\n9: \n10: ## Branching Model\n11: \n12: - `main` is the current stable line (v2); releases are cut from it (see\n13:   `RELEASE.md`).\n14: - v2 is released; its public API is a compatibility contract for the 2.x\n15:   line. Removals, renames, or any change to an existing API's signature or\n16:   observable behaviour (including ones softened by a `@deprecated` shim) is a\n17:   design decision a maintainer makes explicitly, and should generally be\n18:   avoided.\n19: - `docs/migration.md` is the v1 → v2 record and is closed to new entries.\n20:   Correcting errors or improving clarity in what's there is fine.\n21: - `v1.x` is the maintenance branch for the previous major. Backport PRs\n22:   target it and use a `[v1.x]` title prefix; only critical bug fixes and\n23:   security fixes land there.\n24: - `README.md` documents v2. The v1 README lives on the `v1.x` branch.\n25: \n26: ## Package Management\n27: \n28: - ONLY use uv, NEVER pip\n29: - Installation: `uv add <package>`. Exception: the root project's runtime\n30:   dependencies are dynamic (the published `mcp` wheel exact-pins `mcp-types`),\n31:   so `uv add` cannot edit them — add the requirement to\n32:   `[tool.hatch.metadata.hooks.uv-dynamic-versioning].dependencies` in\n33:   `pyproject.toml` by hand, then run `uv lock`. Dependency groups, extras, and\n34:   the example packages still take plain `uv add`.\n35: - Running tools: `uv run --frozen <tool>`. Always pass `--frozen` so uv doesn't\n36:   rewrite `uv.lock` as a side effect.\n37: - Cross-version testing: `uv run --frozen --python 3.11 pytest ...` to run\n38:   against a specific interpreter (CI covers 3.11–3.15).\n39: - Upgrading: `uv lock --upgrade-package <package>`\n40: - FORBIDDEN: `uv pip install`, `@latest` syntax\n41: - Don't raise dependency floors for CVEs alone. The `>=` constraint already\n42:   lets users upgrade. Only raise a floor when the SDK needs functionality from\n43:   the newer version, and don't add SDK code to work around a dependency's\n44:   vulnerability. See Kludex/uvicorn#2643 and python-sdk #1552 for reasoning.\n45: \n46: ## Code Quality\n47: \n48: - Keep comments brief. Explain only non-obvious reasons or constraints; do not\n49:   narrate the code or restate names, types, or assertions.\n50: - Type hints required for all code\n51: - Public APIs must have docstrings. When a public API raises exceptions a\n52:   caller would reasonably catch, document them in a `Raises:` section. Don't\n53:   list exceptions from argument validation or programmer error.\n54: - `src/mcp/__init__.py` defines the public API surface via `__all__`. Adding a\n55:   symbol there is a deliberate API decision, not a convenience re-export.\n56: - IMPORTANT: All imports go at the top of the file — inline imports hide\n57:   dependencies and obscure circular-import bugs. Only exception: when a\n58:   top-level import genuinely can't work (lazy-loading optional deps, or\n59:   tests that re-import a module).\n60: - Always pass `encoding=` to text-mode `open()`, `Path.read_text()`/`write_text()`,\n61:   `tempfile` and `subprocess` text pipes — normally `\"utf-8\"`, or `\"locale\"` when the\n62:   platform encoding is genuinely intended; the default is the process locale, not UTF-8.\n63:   CI and `scripts/test` run pytest with `PYTHONWARNDEFAULTENCODING=1` (PEP 597), which\n64:   makes any omission an error under the `error` filter.\n65: \n66: ## Testing\n67: \n68: - When writing or reviewing tests, conform to `.claude/skills/test-quality/SKILL.md`\n69:   — it defines the bar for naming, abstraction level, assertions, and determinism.\n70: - Framework: `uv run --frozen pytest`\n71: - Async testing: use anyio, not asyncio\n72: - Do not use `Test` prefixed classes — write plain top-level `test_*` functions.\n73:   Legacy files still contain `Test*` classes; do NOT follow that pattern for new\n74:   tests even when adding to such a file.\n75: - IMPORTANT: Tests should be fast and deterministic. Prefer in-memory async execution;\n76:   reach for threads only when necessary, and subprocesses only as a last resort.\n77: - For end-to-end behavior, an in-memory `Client(server)` is usually the\n78:   cleanest approach (see `tests/client/test_client.py` for the canonical\n79:   pattern). For narrower changes, testing the function directly is fine. Use\n80:   judgment.\n81: - Test files mirror the source tree: `src/mcp/client/stdio.py` →\n82:   `tests/client/test_stdio.py`. Add tests to the existing file for that module.\n83: - Avoid `anyio.sleep()` with a fixed duration to wait for async operations. Instead:\n84:   - Use `anyio.Event` — set it in the callback/handler, `await event.wait()` in the test\n85:   - For stream messages, use `await stream.receive()` instead of `sleep()` + `receive_nowait()`\n86:   - Exception: `sleep()` is appropriate when testing time-based features (e.g., timeouts)\n87: - Wrap indefinite waits (`event.wait()`, `stream.receive()`) in `anyio.fail_after(5)` to prevent hangs\n88: - Pytest is configured with `filterwarnings = [\"error\"]`, so warnings fail\n89:   tests. Don't silence warnings from your own code; fix the underlying cause.\n90:   Scoped `ignore::` entries for upstream libraries are acceptable in\n91:   `pyproject.toml` with a comment explaining why.\n92: - New features from the 2026-07-28 spec must have a matching test in the\n93:   [conformance suite](https://github.com/modelcontextprotocol/conformance)\n94:   that passes against this SDK (CI runs it via\n95:   `.github/workflows/conformance.yml`). If no matching test exists, stop and\n96:   tell the user so they can raise an issue on the conformance repo.\n97: \n98: ### Coverage\n99: \n100: CI requires 100% (`fail_under = 100`, `branch = true`).\n101: \n102: - Full check: `./scripts/test` (~23s). Runs coverage + `strict-no-cover` on the\n103:   default Python. Not identical to CI: CI runs 3.11–3.15 × {ubuntu, windows}\n104:   × {locked, lowest-direct}, and some branch-coverage quirks only surface on\n105:   specific matrix entries.\n106: - Targeted check while iterating (~4s, deterministic):\n107: \n108:   ```bash\n109:   uv run --frozen coverage erase\n110:   uv run --frozen coverage run -m pytest tests/path/test_foo.py\n111:   uv run --frozen coverage combine\n112:   uv run --frozen coverage report --include='src/mcp/path/foo.py' --fail-under=0\n113:   # UV_FROZEN=1 propagates --frozen to the uv subprocess strict-no-cover spawns\n114:   UV_FROZEN=1 uv run --frozen strict-no-cover\n115:   ```\n116: \n117:   Partial runs can't hit 100% (coverage tracks `tests/` too), so `--fail-under=0`\n118:   and `--include` scope the report. `strict-no-cover` has no false positives on\n119:   partial runs — if your new test executes a line marked `# pragma: no cover`,\n120:   even a single-file run catches it.\n121: \n122: Avoid adding new `# pragma: no cover`, `# type: ignore`, or `# noqa` comments.\n123: In tests, use `assert isinstance(x, T)` to narrow types instead of\n124: `# type: ignore`. In library code (`src/`), a `# pragma: no cover` needs very\n125: good reasoning — it usually means a test is missing. Audit before pushing:\n126: \n127: ```bash\n128: git diff origin/main... | grep -E '^\\+.*(pragma|type: ignore|noqa)'\n129: ```\n130: \n131: What the existing pragmas mean:\n132: \n133: - `# pragma: no cover` — line is never executed. CI's `strict-no-cover` (skipped\n134:   on Windows runners) fails if it IS executed. When your test starts covering\n135:   such a line, remove the pragma.\n136: - `# pragma: lax no cover` — excluded from coverage but not checked by\n137:   `strict-no-cover`. Use for lines covered on some platforms/versions but not\n138:   others.\n139: - `# pragma: no branch` — excludes branch arcs only. coverage.py misreports the\n140:   `->exit` arc for nested `async with` on Python 3.11+ (worse on 3.14/Windows)."
+    },
+    {
+      "path": "CLAUDE.md",
+      "start": 1,
+      "end": 1,
+      "total_lines": 1,
+      "text": "1: @AGENTS.md"
+    },
+    {
+      "path": "README.md",
+      "start": 1,
+      "end": 126,
+      "total_lines": 126,
+      "text": "1: # MCP Python SDK\n2: \n3: <div align=\"center\">\n4: \n5: <strong>Python implementation of the Model Context Protocol (MCP)</strong>\n6: \n7: [![PyPI][pypi-badge]][pypi-url]\n8: [![MIT licensed][mit-badge]][mit-url]\n9: [![Python Version][python-badge]][python-url]\n10: [![Documentation][docs-badge]][docs-url]\n11: [![Protocol][protocol-badge]][protocol-url]\n12: [![Specification][spec-badge]][spec-url]\n13: \n14: </div>\n15: \n16: ## Documentation\n17: \n18: **The documentation lives at <https://py.sdk.modelcontextprotocol.io/>.**\n19: \n20: It has a [Get started guide](https://py.sdk.modelcontextprotocol.io/get-started/), [What's new in v2](https://py.sdk.modelcontextprotocol.io/whats-new/), the [API reference](https://py.sdk.modelcontextprotocol.io/api/mcp/), and the [migration guide](https://py.sdk.modelcontextprotocol.io/migration/).\n21: \n22: ## What is MCP?\n23: \n24: The [Model Context Protocol](https://modelcontextprotocol.io) lets you build servers that expose data and functionality to LLM applications in a secure, standardized way. Think of it like a web API, but designed for LLM interactions. With this SDK you can:\n25: \n26: - **Build MCP servers** that expose tools, resources, and prompts to any MCP host\n27: - **Build MCP clients** that connect to any MCP server\n28: - Speak every standard transport: stdio, Streamable HTTP, and SSE\n29: \n30: ## Requirements\n31: \n32: Python 3.11+.\n33: \n34: ## Installation\n35: \n36: ```bash\n37: uv add \"mcp[cli]\"      # or: pip install \"mcp[cli]\"\n38: ```\n39: \n40: The `cli` extra adds the `mcp` command-line tool (`mcp dev`, `mcp run`, `mcp install`) on top of the SDK; install plain `mcp` if you don't need it. For one-off commands, `uv run --with \"mcp[cli]\" mcp ...` works without a project.\n41: \n42: ## A server in 15 lines\n43: \n44: Create a `server.py`:\n45: \n46: <!-- snippet-source docs_src/index/tutorial001.py -->\n47: ```python\n48: from mcp.server import MCPServer\n49: \n50: mcp = MCPServer(\"Demo\")\n51: \n52: \n53: @mcp.tool()\n54: def add(a: int, b: int) -> int:\n55:     \"\"\"Add two numbers.\"\"\"\n56:     return a + b\n57: \n58: \n59: @mcp.resource(\"greeting://{name}\")\n60: def greeting(name: str) -> str:\n61:     \"\"\"Greet someone by name.\"\"\"\n62:     return f\"Hello, {name}!\"\n63: ```\n64: \n65: _Full example: [docs_src/index/tutorial001.py](https://github.com/modelcontextprotocol/python-sdk/blob/main/docs_src/index/tutorial001.py)_\n66: <!-- /snippet-source -->\n67: \n68: That's a complete MCP server: one tool, one templated resource. Open it in the [MCP Inspector](https://github.com/modelcontextprotocol/inspector):\n69: \n70: ```bash\n71: uv run mcp dev server.py\n72: ```\n73: \n74: Call `add` with `a=1`, `b=2` and you get `3` back.\n75: \n76: Notice what you did **not** write: no JSON Schema (`a: int, b: int` _is_ the schema), no request parsing, no validation code, no protocol handling. Two type-hinted Python functions and a docstring.\n77: \n78: [Get started](https://py.sdk.modelcontextprotocol.io/get-started/) takes it from here.\n79: \n80: ## A client in 10 lines\n81: \n82: The same package is a full MCP **client**. Serve `server.py` over HTTP:\n83: \n84: ```bash\n85: uv run mcp run server.py --transport streamable-http\n86: ```\n87: \n88: then point a `Client` at it:\n89: \n90: ```python\n91: import asyncio\n92: \n93: from mcp import Client\n94: \n95: \n96: async def main() -> None:\n97:     async with Client(\"http://localhost:8000/mcp\") as client:\n98:         result = await client.call_tool(\"add\", {\"a\": 1, \"b\": 2})\n99:         print(result.structured_content)  # {'result': 3}\n100: \n101: \n102: asyncio.run(main())\n103: ```\n104: \n105: A URL means Streamable HTTP, the transport you deploy. `Client` can also launch a local server as a stdio subprocess or take any custom transport; [Clients](https://py.sdk.modelcontextprotocol.io/client/) has the rest.\n106: \n107: ## Contributing\n108: \n109: We are passionate about supporting contributors of all levels of experience and would love to see you get involved in the project. See the [contributing guide](https://github.com/modelcontextprotocol/python-sdk/blob/main/CONTRIBUTING.md) to get started.\n110: \n111: ## License\n112: \n113: This project is licensed under the MIT License. See the [LICENSE](https://github.com/modelcontextprotocol/python-sdk/blob/main/LICENSE) file for details.\n114: \n115: [pypi-badge]: https://img.shields.io/pypi/v/mcp.svg\n116: [pypi-url]: https://pypi.org/project/mcp/\n117: [mit-badge]: https://img.shields.io/pypi/l/mcp.svg\n118: [mit-url]: https://github.com/modelcontextprotocol/python-sdk/blob/main/LICENSE\n119: [python-badge]: https://img.shields.io/pypi/pyversions/mcp.svg\n120: [python-url]: https://www.python.org/downloads/\n121: [docs-badge]: https://img.shields.io/badge/docs-python--sdk-blue.svg\n122: [docs-url]: https://py.sdk.modelcontextprotocol.io/\n123: [protocol-badge]: https://img.shields.io/badge/protocol-modelcontextprotocol.io-blue.svg\n124: [protocol-url]: https://modelcontextprotocol.io\n125: [spec-badge]: https://img.shields.io/badge/spec-spec.modelcontextprotocol.io-blue.svg\n126: [spec-url]: https://modelcontextprotocol.io/specification/latest"
+    },
+    {
+      "path": "CONTRIBUTING.md",
+      "start": 1,
+      "end": 100,
+      "total_lines": 192,
+      "text": "1: # Contributing\n2: \n3: Thank you for your interest in contributing to the MCP Python SDK! This document provides guidelines and instructions for contributing.\n4: \n5: ## Before You Start\n6: \n7: > [!IMPORTANT]\n8: > **The most useful contribution is a good issue.** Pull requests from outside the maintainer team are only reviewed when a maintainer has assigned you the linked issue, and others are closed automatically. The rest of this section explains why, and what we'd love help with.\n9: \n10: ### Why Issues Rather Than Pull Requests\n11: \n12: This SDK is looked after by a very small team with limited time for review. Now that coding agents can turn any open issue into a plausible-looking pull request within hours, we receive far more PRs than we could ever read carefully — and reviewing a PR properly still takes as long as it always did. When an issue is well described, it's usually quicker for a maintainer, with tooling that already knows this codebase and its conventions, to write a fix that fits than to review and reshape someone else's.\n13: \n14: What we can't produce ourselves is your context: what you were trying to do, what you expected, a minimal reproduction, the environment it breaks in, the constraint we hadn't considered. That's the valuable part, and it's what a good issue carries — so that's what we ask for first.\n15: \n16: ### How Pull Requests Get In\n17: \n18: A PR from someone outside the maintainer team stays open when both of these hold:\n19: \n20: 1. Its description links an open issue in this repository with a closing keyword (`Fixes #123`, `Closes #123`, `Resolves #123`).\n21: 2. A maintainer has assigned that issue to you, or the issue carries the [`help wanted`](https://github.com/modelcontextprotocol/python-sdk/issues?q=is%3Aopen+is%3Aissue+label%3A%22help+wanted%22) label (which means we'd welcome a PR for it from anyone).\n22: \n23: Otherwise a bot labels the PR `missing-issue-link`, leaves a comment explaining this, and closes it. If that happens to yours, there's no need to open a new one: it reopens automatically as soon as a maintainer assigns you the issue, or when you edit the description to link one that qualifies. While it's closed, push updates as new commits rather than force-pushing, since GitHub can't reopen a PR whose branch has been rewritten. This applies to small fixes like typos too — for those, an issue pointing at the problem is all we need.\n24: \n25: Whether to assign an issue, and to whom, is a [maintainer](https://github.com/modelcontextprotocol/modelcontextprotocol/blob/main/MAINTAINERS.md#python-sdk) call, and it depends on our capacity at the time as much as on the change itself. Comments that only ask to be assigned don't factor into it, so please skip those (and don't have an agent post them). What does help is engaging with the issue itself: confirming the reproduction, asking about the intended behaviour, or briefly describing the approach you'd take. If you reported the issue and would like to fix it yourself, mention that in the issue — the reporter has first call if we do take an outside PR for it.\n26: \n27: ### Who We'd Love to Hear From\n28: \n29: - **You've hit a real bug.** If you've run into a bug that affects your use case, that's extremely helpful for us to hear about. Talking through why it's a problem for you — rather than just that it is one — helps us both design the right fix and prioritise it, and a minimal reproduction makes it far more likely we can act quickly.\n30: - **You'd like to learn the codebase or contribute regularly.** You're welcome, with one honest caveat: how much mentoring and review we can offer depends entirely on maintainer capacity, which is very limited at the moment, so replies may be slow and we may not be able to take everything on. The best way to start is by filing and triaging issues well and engaging on existing ones. `good first issue` still needs assignment — we'd like a short conversation first. You can find us in [#python-sdk-dev on the MCP Contributors Discord](https://discord.gg/6CSzBmMkjX).\n31: - **You maintain another MCP SDK or work on the spec.** Say so on the issue or in #python-sdk-dev; a maintainer can reopen a specific PR past the gate.\n32: \n33: ### AI-Assisted Contributions\n34: \n35: We use AI tooling constantly and have no problem with you using it too. What matters is that a person is accountable for the result:\n36: \n37: - **Disclose it.** One line in the PR description, issue, or comment.\n38: - **Own it.** You can explain the change and the reasoning in your own words, and when a maintainer asks a question the answer comes from you rather than being pasted from a chat window.\n39: - **Keep a human in the loop.** Issues, PRs, and comments generated by an agent without a person who has actually hit the problem and read the output may be closed without warning. If you have an agent filing PRs against open issues autonomously, please turn it off for this repository.\n40: - **Keep issues short and factual.** What happened, what you expected, and how to reproduce it.\n41: \n42: Undisclosed AI contributions may be closed, and repeated cases can lead to a block from the `modelcontextprotocol` org. The org-wide [AI contribution policy](https://github.com/modelcontextprotocol/modelcontextprotocol/blob/main/AI_POLICY.md) also applies.\n43: \n44: ### The SDK Is Opinionated\n45: \n46: Not every contribution will be accepted, even with a working implementation and an assigned issue. We prioritize maintainability and consistency over adding capabilities. This is at maintainers' discretion.\n47: \n48: These always need discussion on an issue before anyone writes code:\n49: \n50: - New public APIs or decorators\n51: - Architectural changes or refactoring\n52: - Changes that touch multiple modules\n53: - Features that might require spec changes (these need a [SEP](https://github.com/modelcontextprotocol/modelcontextprotocol) first)\n54: \n55: ### Issue Labels\n56: \n57: | Label | Meaning |\n58: |-------|---------|\n59: | [`help wanted`](https://github.com/modelcontextprotocol/python-sdk/issues?q=is%3Aopen+is%3Aissue+label%3A%22help+wanted%22) | We'd welcome a PR for this from anyone — no assignment needed |\n60: | [`good first issue`](https://github.com/modelcontextprotocol/python-sdk/issues?q=is%3Aopen+is%3Aissue+label%3A%22good+first+issue%22) | Approachable without deep codebase knowledge; still needs assignment (see above) |\n61: | [`ready for work`](https://github.com/modelcontextprotocol/python-sdk/issues?q=is%3Aopen+is%3Aissue+label%3A%22ready+for+work%22) | Triaged and queued for a maintainer to pick up (not a call for PRs) |\n62: | `needs confirmation`, `needs repro`, `needs decision`, `needs design` | Not actionable yet; more information or a maintainer decision is needed first |\n63: \n64: ## Issue Triage\n65: \n66: Every new issue gets a first look from a maintainer within two business days. That first look is the *triage*: it means labeling the issue and deciding whether it is valid and actionable, not fixing it.\n67: \n68: The core labels follow the shared [MCP SDK taxonomy](https://modelcontextprotocol.io/community/sdk-tiers#issue-triage-labels) (the repository also carries workflow labels of its own, such as `needs maintainer` and `needs decision`): one **type** (`bug`, `enhancement`, `question`), one **status** (`needs confirmation`, `needs repro`, `ready for work`, `good first issue`, `help wanted`), and — once actionable — one **priority**:\n69: \n70: | Label | Meaning | Commitment |\n71: |-------|---------|------------|\n72: | `P0` | Critical: core functionality failures (connections, message exchange, tools/resources/prompts) or a High/Critical-severity security issue | resolved within 7 days |\n73: | `P1` | Significant bug affecting many users | next release |\n74: | `P2` | Moderate issue or valuable feature request | as capacity allows |\n75: | `P3` | Nice-to-have or rare edge case | opportunistic |\n76: \n77: Security reports do not belong in the issue tracker; [SECURITY.md](SECURITY.md) has the private channel.\n78: \n79: ## Development Setup\n80: \n81: 1. Make sure you have Python 3.11+ installed\n82: 2. Install [uv](https://docs.astral.sh/uv/getting-started/installation/)\n83: 3. Fork the repository\n84: 4. Clone your fork: `git clone https://github.com/YOUR-USERNAME/python-sdk.git`\n85: 5. Install dependencies:\n86: \n87: ```bash\n88: uv sync --frozen --all-extras --dev\n89: ```\n90: \n91: 6. Set up pre-commit hooks:\n92: \n93: ```bash\n94: uv tool install pre-commit --with pre-commit-uv --force-reinstall\n95: ```\n96: \n97: ## Development Workflow\n98: \n99: 1. Choose the correct branch for your changes:\n100: "
+    },
+    {
+      "path": ".github/workflows/claude.yml",
+      "start": 1,
+      "end": 42,
+      "total_lines": 42,
+      "text": "1: # Source: https://github.com/anthropics/claude-code-action/blob/main/docs/usage.md\n2: name: Claude Code\n3: \n4: on:\n5:   issue_comment:\n6:     types: [created]\n7:   pull_request_review_comment:\n8:     types: [created]\n9:   issues:\n10:     types: [opened, assigned]\n11:   pull_request_review:\n12:     types: [submitted]\n13: \n14: jobs:\n15:   claude:\n16:     if: |\n17:       (github.event_name == 'issue_comment' && contains(github.event.comment.body, '@claude') && !startsWith(github.event.comment.body, '@claude review')) ||\n18:       (github.event_name == 'pull_request_review_comment' && contains(github.event.comment.body, '@claude')) ||\n19:       (github.event_name == 'pull_request_review' && contains(github.event.review.body, '@claude')) ||\n20:       (github.event_name == 'issues' && (contains(github.event.issue.body, '@claude') || contains(github.event.issue.title, '@claude')))\n21:     runs-on: ubuntu-latest\n22:     permissions:\n23:       contents: read\n24:       pull-requests: read\n25:       issues: read\n26:       id-token: write\n27:       actions: read # Required for Claude to read CI results on PRs\n28:     steps:\n29:       - name: Checkout repository\n30:         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1\n31:         with:\n32:           fetch-depth: 1\n33:           persist-credentials: false\n34: \n35:       - name: Run Claude Code\n36:         id: claude\n37:         uses: anthropics/claude-code-action@5eb090f3c3afd701a0672cd32981197ca27688f6 # v1.0.253\n38:         with:\n39:           anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }} # zizmor: ignore[secrets-outside-env]\n40:           use_commit_signing: true\n41:           additional_permissions: |\n42:             actions: read"
+    },
+    {
+      "path": ".github/workflows/conformance.yml",
+      "start": 1,
+      "end": 90,
+      "total_lines": 142,
+      "text": "1: name: Conformance Tests\n2: \n3: on:\n4:   push:\n5:     branches: [main]\n6:   pull_request:\n7:   workflow_dispatch:\n8: \n9: concurrency:\n10:   group: conformance-${{ github.ref }}\n11:   cancel-in-progress: true\n12: \n13: permissions:\n14:   contents: read\n15: \n16: env:\n17:   # Pinned conformance harness package spec (passed verbatim to `npx --yes`).\n18:   # Bump deliberately and reconcile the three\n19:   # .github/actions/conformance/expected-failures*.yml files in the\n... (truncated)"
+    }
+  ],
+  "security_notices": []
+}

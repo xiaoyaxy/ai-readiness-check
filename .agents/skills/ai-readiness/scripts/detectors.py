@@ -340,9 +340,14 @@ def extract_mentioned_commands(root: Path, doc_paths: Sequence[str], commands: D
 
 def detect_multimodule(root: Path, all_files: Sequence[str]) -> Dict[str, Any]:
     signals: List[Dict[str, Any]] = []
-    for fname in ("pnpm-workspace.yaml", "lerna.json", "nx.json", "turbo.json", "go.work"):
+    for fname in ("lerna.json", "nx.json", "turbo.json", "go.work"):
         if (root / fname).is_file():
             signals.append(make_hit(root, fname))
+
+    if (root / "pnpm-workspace.yaml").is_file():
+        hit = find_line_matching(root / "pnpm-workspace.yaml", re.compile(r"^\s*packages\s*:"))
+        if hit:
+            signals.append({"path": "pnpm-workspace.yaml", "line": hit[0], "quote": hit[1]})
 
     for fname, rx in (
         ("package.json", re.compile(r'"workspaces"\s*:')),

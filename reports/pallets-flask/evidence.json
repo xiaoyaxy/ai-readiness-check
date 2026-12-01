@@ -1,0 +1,963 @@
+{
+  "schema_version": "1.0",
+  "repo": {
+    "name": "pallets/flask",
+    "slug": "pallets-flask",
+    "url": "https://github.com/pallets/flask",
+    "commit": "49943b5a94413a530761350f04e896f76e8d620e",
+    "collected_at": "2026-12-01T17:56:14+09:00"
+  },
+  "stats": {
+    "files": 236,
+    "source_files": 37,
+    "test_files": 49,
+    "test_to_source_ratio": 1.3243,
+    "large_source_files_over_1000": 3,
+    "large_source_ratio": 0.0811,
+    "languages": {
+      "Python": 0.946,
+      "Shell": 0.027,
+      "SQL": 0.027
+    },
+    "largest_files": [
+      {
+        "path": "src/flask/app.py",
+        "lines": 1686,
+        "line": 1,
+        "quote": "from __future__ import annotations"
+      },
+      {
+        "path": "src/flask/cli.py",
+        "lines": 1126,
+        "line": 1,
+        "quote": "from __future__ import annotations"
+      },
+      {
+        "path": "src/flask/sansio/app.py",
+        "lines": 1014,
+        "line": 1,
+        "quote": "from __future__ import annotations"
+      },
+      {
+        "path": "src/flask/sansio/scaffold.py",
+        "lines": 800,
+        "line": 1,
+        "quote": "from __future__ import annotations"
+      },
+      {
+        "path": "src/flask/sansio/blueprints.py",
+        "lines": 692,
+        "line": 1,
+        "quote": "from __future__ import annotations"
+      }
+    ],
+    "sample_test_files": [
+      {
+        "path": "examples/javascript/tests/conftest.py",
+        "lines": 15,
+        "line": 1,
+        "quote": "import pytest"
+      },
+      {
+        "path": "examples/javascript/tests/test_js_example.py",
+        "lines": 27,
+        "line": 1,
+        "quote": "import pytest"
+      },
+      {
+        "path": "examples/tutorial/tests/conftest.py",
+        "lines": 62,
+        "line": 1,
+        "quote": "import os"
+      },
+      {
+        "path": "examples/tutorial/tests/data.sql",
+        "lines": 8,
+        "line": 1,
+        "quote": "INSERT INTO user (username, password)"
+      },
+      {
+        "path": "examples/tutorial/tests/test_auth.py",
+        "lines": 69,
+        "line": 1,
+        "quote": "import pytest"
+      },
+      {
+        "path": "examples/tutorial/tests/test_blog.py",
+        "lines": 83,
+        "line": 1,
+        "quote": "import pytest"
+      },
+      {
+        "path": "examples/tutorial/tests/test_db.py",
+        "lines": 29,
+        "line": 1,
+        "quote": "import sqlite3"
+      },
+      {
+        "path": "examples/tutorial/tests/test_factory.py",
+        "lines": 12,
+        "line": 1,
+        "quote": "from flaskr import create_app"
+      },
+      {
+        "path": "tests/conftest.py",
+        "lines": 112,
+        "line": 1,
+        "quote": "import os"
+      },
+      {
+        "path": "tests/test_appctx.py",
+        "lines": 259,
+        "line": 1,
+        "quote": "import pytest"
+      }
+    ]
+  },
+  "found": {
+    "agent_instructions": [],
+    "commands": {
+      "pyproject.toml": {
+        "scripts": {
+          "flask": "flask.cli:main"
+        },
+        "tools": [
+          "flit",
+          "uv",
+          "pytest",
+          "coverage",
+          "mypy",
+          "ruff",
+          "codespell",
+          "tox"
+        ]
+      }
+    },
+    "command_verification": {
+      "matched": [],
+      "unmatched": []
+    },
+    "multimodule": {
+      "is_multimodule": false,
+      "signals": [],
+      "sub_instructions": []
+    },
+    "static_analysis": [
+      {
+        "path": "pyproject.toml",
+        "line": 126,
+        "quote": "[tool.mypy]"
+      }
+    ],
+    "formatters": [
+      {
+        "path": ".editorconfig",
+        "line": 1,
+        "quote": "root = true"
+      },
+      {
+        "path": ".pre-commit-config.yaml",
+        "line": 6,
+        "quote": "- id: ruff-format"
+      }
+    ],
+    "local_hooks": [
+      {
+        "path": ".pre-commit-config.yaml",
+        "line": 1,
+        "quote": "repos:"
+      }
+    ],
+    "ci": [
+      {
+        "path": ".github/workflows/lock.yaml",
+        "lines": 26
+      },
+      {
+        "path": ".github/workflows/pre-commit.yaml",
+        "lines": 29
+      },
+      {
+        "path": ".github/workflows/publish.yaml",
+        "lines": 62
+      },
+      {
+        "path": ".github/workflows/tests.yaml",
+        "lines": 64
+      },
+      {
+        "path": ".github/workflows/zizmor.yaml",
+        "lines": 22
+      }
+    ],
+    "coverage_thresholds": [],
+    "security_scanners": [],
+    "gitignore_env": [],
+    "review_rules": [
+      {
+        "path": ".github/pull_request_template.md",
+        "line": 1,
+        "quote": "<!--"
+      }
+    ],
+    "agent_permissions": [],
+    "readmes": [
+      {
+        "path": "README.md",
+        "lines": 53
+      }
+    ],
+    "arch_docs": [
+      {
+        "path": "docs/design.rst",
+        "lines": 229
+      },
+      {
+        "path": "docs/quickstart.rst",
+        "lines": 858
+      },
+      {
+        "path": "docs/config.rst",
+        "lines": 839
+      },
+      {
+        "path": "docs/api.rst",
+        "lines": 708
+      },
+      {
+        "path": "docs/tutorial/tests.rst",
+        "lines": 559
+      },
+      {
+        "path": "docs/cli.rst",
+        "lines": 556
+      },
+      {
+        "path": "docs/errorhandling.rst",
+        "lines": 523
+      },
+      {
+        "path": "docs/tutorial/blog.rst",
+        "lines": 336
+      },
+      {
+        "path": "docs/views.rst",
+        "lines": 324
+      },
+      {
+        "path": "docs/testing.rst",
+        "lines": 318
+      },
+      {
+        "path": "docs/web-security.rst",
+        "lines": 316
+      },
+      {
+        "path": "docs/blueprints.rst",
+        "lines": 315
+      },
+      {
+        "path": "docs/extensiondev.rst",
+        "lines": 305
+      },
+      {
+        "path": "docs/tutorial/views.rst",
+        "lines": 305
+      },
+      {
+        "path": "docs/templating.rst",
+        "lines": 261
+      },
+      {
+        "path": "docs/patterns/javascript.rst",
+        "lines": 261
+      },
+      {
+        "path": "docs/patterns/celery.rst",
+        "lines": 242
+      },
+      {
+        "path": "docs/tutorial/database.rst",
+        "lines": 219
+      },
+      {
+        "path": "docs/patterns/sqlalchemy.rst",
+        "lines": 213
+      },
+      {
+        "path": "docs/patterns/appdispatch.rst",
+        "lines": 189
+      }
+    ],
+    "generated_markers": [],
+    "generated_or_vendor_signals": [],
+    "contributing_docs": [],
+    "manifests": [
+      "pyproject.toml"
+    ],
+    "lockfiles": [
+      {
+        "path": "uv.lock",
+        "line": 1,
+        "quote": "version = 1"
+      }
+    ],
+    "toolchain_pins": [
+      {
+        "path": "pyproject.toml",
+        "line": 22,
+        "quote": "requires-python = \">=3.11\""
+      }
+    ],
+    "containers": [
+      {
+        "path": ".devcontainer/devcontainer.json",
+        "line": 1,
+        "quote": "{"
+      },
+      {
+        "path": ".devcontainer/on-create-command.sh",
+        "line": 1,
+        "quote": "#!/bin/bash"
+      }
+    ],
+    "config_examples": [],
+    "reusable_skills": [],
+    "scoped_rules": [],
+    "agent_hooks": [],
+    "mcp_configs": [],
+    "spec_templates": [
+      {
+        "path": ".github/ISSUE_TEMPLATE/bug-report.md",
+        "line": 1,
+        "quote": "---"
+      },
+      {
+        "path": ".github/ISSUE_TEMPLATE/config.yml",
+        "line": 1,
+        "quote": "blank_issues_enabled: false"
+      },
+      {
+        "path": ".github/ISSUE_TEMPLATE/feature-request.md",
+        "line": 1,
+        "quote": "---"
+      }
+    ]
+  },
+  "searched": {
+    "agent_instructions": [
+      "AGENTS.md",
+      "CLAUDE.md",
+      "GEMINI.md",
+      ".github/copilot-instructions.md",
+      ".cursorrules",
+      ".windsurfrules",
+      ".clinerules",
+      ".agents/AGENTS.md",
+      ".cursor/rules/",
+      ".github/instructions/",
+      ".claude/rules/",
+      ".agents/rules/"
+    ],
+    "static_analysis": [
+      "eslint*",
+      "biome.json",
+      "tsconfig.json(strict)",
+      "ruff.toml",
+      ".flake8",
+      "mypy.ini",
+      "pyrightconfig.json",
+      "pyproject.toml",
+      ".golangci.yml",
+      "checkstyle.xml",
+      "spotbugs"
+    ],
+    "formatters": [
+      ".prettierrc*",
+      "biome.json",
+      ".editorconfig",
+      "pyproject.toml(black/isort/ruff.format)",
+      "rustfmt.toml",
+      "spotless"
+    ],
+    "local_hooks": [
+      ".pre-commit-config.yaml",
+      ".husky/*",
+      "lefthook.yml",
+      "package.json(husky/lint-staged)"
+    ],
+    "ci": [
+      ".github/workflows/*.yml",
+      ".gitlab-ci.yml",
+      "Jenkinsfile",
+      ".circleci/config.yml",
+      "azure-pipelines.yml"
+    ],
+    "coverage_thresholds": [
+      "codecov.yml",
+      ".coveragerc",
+      "pyproject.toml",
+      "jest/vitest.config.*",
+      "pom.xml/build.gradle(jacoco)",
+      ".github/workflows/*"
+    ],
+    "security_scanners": [
+      ".github/dependabot.yml",
+      "renovate.json",
+      "codeql",
+      ".gitleaks.toml",
+      ".gitignore(.env)"
+    ],
+    "review_rules": [
+      "CODEOWNERS",
+      ".github/CODEOWNERS",
+      ".github/pull_request_template.md",
+      ".github/PULL_REQUEST_TEMPLATE/*"
+    ],
+    "agent_permissions": [
+      ".claude/settings.json",
+      ".codex/config.toml",
+      ".gemini/settings.json",
+      "opencode.json"
+    ],
+    "arch_docs": [
+      "ARCHITECTURE.md",
+      "DESIGN.md",
+      "docs/**/*.md",
+      "adr/**",
+      "rfcs/**"
+    ],
+    "generated_markers": [
+      ".gitattributes",
+      ".cursorignore",
+      ".claudeignore",
+      ".aiignore"
+    ],
+    "contributing_docs": [
+      "CONTRIBUTING.md",
+      ".github/CONTRIBUTING.md",
+      "docs/CONTRIBUTING.md"
+    ],
+    "lockfiles": [
+      "Cargo.lock",
+      "Gemfile.lock",
+      "Package.resolved",
+      "Pipfile.lock",
+      "bun.lock",
+      "bun.lockb",
+      "composer.lock",
+      "flake.lock",
+      "go.sum",
+      "gradle.lockfile",
+      "mix.lock",
+      "package-lock.json",
+      "pdm.lock",
+      "pnpm-lock.yaml",
+      "poetry.lock",
+      "pubspec.lock",
+      "requirements.lock",
+      "uv.lock",
+      "yarn.lock"
+    ],
+    "toolchain_pins": [
+      ".go-version",
+      ".java-version",
+      ".mise.toml",
+      ".node-version",
+      ".nvmrc",
+      ".python-version",
+      ".ruby-version",
+      ".tool-versions",
+      "global.json",
+      "gradle/wrapper/gradle-wrapper.properties",
+      "gradlew",
+      "mise.toml",
+      "mvnw",
+      "rust-toolchain",
+      "rust-toolchain.toml",
+      "package.json(engines/packageManager)",
+      "pyproject.toml(requires-python)",
+      "go.mod",
+      "pom.xml"
+    ],
+    "containers": [
+      ".devcontainer/",
+      "docker-compose.yml",
+      "compose.yml",
+      "Dockerfile",
+      "flake.nix"
+    ],
+    "config_examples": [
+      ".env.example",
+      ".env.sample",
+      ".env.template",
+      "config.example.*",
+      "application-example.*"
+    ],
+    "reusable_skills": [
+      ".agents/skills/",
+      "skills/*/SKILL.md",
+      ".claude/skills/",
+      ".claude/commands/",
+      ".codex/skills/",
+      ".gemini/skills/",
+      ".cursor/commands/",
+      ".github/prompts/"
+    ],
+    "scoped_rules": [
+      "**/AGENTS.md",
+      "**/CLAUDE.md",
+      ".cursor/rules/*.mdc",
+      ".github/instructions/*.instructions.md",
+      ".claude/rules/"
+    ],
+    "agent_hooks": [
+      ".claude/settings.json(hooks)",
+      ".gemini/settings.json(hooks)",
+      ".cursor/hooks.json"
+    ],
+    "mcp_configs": [
+      ".mcp.json",
+      ".cursor/mcp.json",
+      ".vscode/mcp.json",
+      ".claude/mcp.json",
+      ".codex/config.toml(mcp_servers)",
+      ".gemini/settings.json(mcpServers)"
+    ],
+    "spec_templates": [
+      "specs/",
+      "openspec/",
+      ".spec/",
+      ".github/ISSUE_TEMPLATE/",
+      ".gitlab/issue_templates/"
+    ]
+  },
+  "script_checks": {
+    "A1": {
+      "id": "A1",
+      "status": "fail",
+      "method": "script",
+      "confidence": "high",
+      "evidence": [],
+      "searched": [
+        "AGENTS.md",
+        "CLAUDE.md",
+        "GEMINI.md",
+        ".github/copilot-instructions.md",
+        ".cursorrules",
+        ".windsurfrules",
+        ".clinerules",
+        ".agents/AGENTS.md",
+        ".cursor/rules/",
+        ".github/instructions/",
+        ".claude/rules/",
+        ".agents/rules/"
+      ],
+      "note": "未在约定路径发现给 AI 智能体读的项目说明文件。"
+    },
+    "A3": {
+      "id": "A3",
+      "status": "fail",
+      "method": "script",
+      "confidence": "high",
+      "evidence": [],
+      "searched": [
+        "AGENTS.md",
+        "CLAUDE.md",
+        "GEMINI.md",
+        ".github/copilot-instructions.md",
+        ".cursorrules",
+        ".windsurfrules",
+        ".clinerules",
+        ".agents/AGENTS.md",
+        ".cursor/rules/",
+        ".github/instructions/",
+        ".claude/rules/",
+        ".agents/rules/"
+      ],
+      "note": "缺少智能体说明文件，无可核对的说明命令。"
+    },
+    "A6": {
+      "id": "A6",
+      "status": "na",
+      "method": "script",
+      "confidence": "high",
+      "evidence": [],
+      "searched": [
+        "pnpm-workspace.yaml",
+        "package.json(workspaces)",
+        "pom.xml(modules)",
+        "settings.gradle",
+        "Cargo.toml(workspace)"
+      ],
+      "note": "单模块仓库，无需分目录智能体说明文件。"
+    },
+    "B1": {
+      "id": "B1",
+      "status": "pass",
+      "method": "script",
+      "confidence": "high",
+      "evidence": [
+        {
+          "path": "examples/javascript/tests/conftest.py",
+          "line": 1,
+          "quote": "import pytest"
+        },
+        {
+          "path": "examples/javascript/tests/test_js_example.py",
+          "line": 1,
+          "quote": "import pytest"
+        }
+      ],
+      "searched": [],
+      "note": "测试文件 49 个、源码文件 37 个，比例为 1.32（达到 0.20 标准）。"
+    },
+    "B4": {
+      "id": "B4",
+      "status": "pass",
+      "method": "script",
+      "confidence": "high",
+      "evidence": [
+        {
+          "path": "pyproject.toml",
+          "line": 126,
+          "quote": "[tool.mypy]"
+        }
+      ],
+      "searched": [],
+      "note": "已配置静态检查或类型检查工具。"
+    },
+    "B5": {
+      "id": "B5",
+      "status": "pass",
+      "method": "script",
+      "confidence": "high",
+      "evidence": [
+        {
+          "path": ".editorconfig",
+          "line": 1,
+          "quote": "root = true"
+        },
+        {
+          "path": ".pre-commit-config.yaml",
+          "line": 6,
+          "quote": "- id: ruff-format"
+        }
+      ],
+      "searched": [],
+      "note": "已配置代码格式化工具或风格配置。"
+    },
+    "B6": {
+      "id": "B6",
+      "status": "pass",
+      "method": "script",
+      "confidence": "high",
+      "evidence": [
+        {
+          "path": ".pre-commit-config.yaml",
+          "line": 1,
+          "quote": "repos:"
+        }
+      ],
+      "searched": [],
+      "note": "已配置提交前的本地钩子。"
+    },
+    "C3": {
+      "id": "C3",
+      "status": "fail",
+      "method": "script",
+      "confidence": "high",
+      "evidence": [],
+      "searched": [
+        "codecov.yml",
+        ".coveragerc",
+        "pyproject.toml",
+        "jest/vitest.config.*",
+        "pom.xml/build.gradle(jacoco)",
+        ".github/workflows/*"
+      ],
+      "note": "未发现测试覆盖率门槛配置。"
+    },
+    "C4": {
+      "id": "C4",
+      "status": "fail",
+      "method": "script",
+      "confidence": "high",
+      "evidence": [],
+      "searched": [
+        ".github/dependabot.yml",
+        "renovate.json",
+        "codeql",
+        ".gitleaks.toml",
+        ".gitignore(.env)"
+      ],
+      "note": "未发现依赖/密钥扫描配置，且 .gitignore 未排除 .env。"
+    },
+    "C5": {
+      "id": "C5",
+      "status": "pass",
+      "method": "script",
+      "confidence": "high",
+      "evidence": [
+        {
+          "path": ".github/pull_request_template.md",
+          "line": 1,
+          "quote": "<!--"
+        }
+      ],
+      "searched": [],
+      "note": "已配置代码负责人或合并请求评审模板。"
+    },
+    "C6": {
+      "id": "C6",
+      "status": "fail",
+      "method": "script",
+      "confidence": "high",
+      "evidence": [],
+      "searched": [
+        ".claude/settings.json",
+        ".codex/config.toml",
+        ".gemini/settings.json",
+        "opencode.json"
+      ],
+      "note": "未发现智能体工具的权限边界或沙箱配置。"
+    },
+    "D4": {
+      "id": "D4",
+      "status": "partial",
+      "method": "script",
+      "confidence": "high",
+      "evidence": [
+        {
+          "path": "src/flask/app.py",
+          "line": 1,
+          "quote": "from __future__ import annotations"
+        },
+        {
+          "path": "src/flask/cli.py",
+          "line": 1,
+          "quote": "from __future__ import annotations"
+        },
+        {
+          "path": "src/flask/sansio/app.py",
+          "line": 1,
+          "quote": "from __future__ import annotations"
+        }
+      ],
+      "searched": [],
+      "note": "超过 1000 行的源码文件共 3 个，占比 8.1%（介于 2% 与 10% 之间）。"
+    },
+    "D5": {
+      "id": "D5",
+      "status": "na",
+      "method": "script",
+      "confidence": "high",
+      "evidence": [],
+      "searched": [
+        ".gitattributes",
+        ".cursorignore",
+        ".claudeignore",
+        ".aiignore"
+      ],
+      "note": "未检测到明显的生成代码或第三方代码目录，记为不适用。"
+    },
+    "E1": {
+      "id": "E1",
+      "status": "pass",
+      "method": "script",
+      "confidence": "high",
+      "evidence": [
+        {
+          "path": "uv.lock",
+          "line": 1,
+          "quote": "version = 1"
+        }
+      ],
+      "searched": [],
+      "note": "已发现依赖锁文件（如 uv.lock）。"
+    },
+    "E2": {
+      "id": "E2",
+      "status": "pass",
+      "method": "script",
+      "confidence": "high",
+      "evidence": [
+        {
+          "path": "pyproject.toml",
+          "line": 22,
+          "quote": "requires-python = \">=3.11\""
+        }
+      ],
+      "searched": [],
+      "note": "已固定语言或构建工具链版本。"
+    },
+    "E4": {
+      "id": "E4",
+      "status": "pass",
+      "method": "script",
+      "confidence": "high",
+      "evidence": [
+        {
+          "path": ".devcontainer/devcontainer.json",
+          "line": 1,
+          "quote": "{"
+        },
+        {
+          "path": ".devcontainer/on-create-command.sh",
+          "line": 1,
+          "quote": "#!/bin/bash"
+        }
+      ],
+      "searched": [],
+      "note": "已提供容器化或可复现开发环境配置。"
+    },
+    "E5": {
+      "id": "E5",
+      "status": "na",
+      "method": "script",
+      "confidence": "high",
+      "evidence": [],
+      "searched": [
+        ".env.example",
+        ".env.sample",
+        ".env.template",
+        "config.example.*",
+        "application-example.*"
+      ],
+      "note": "未发现本地环境变量配置痕迹，暂记为不适用（若项目实际需要本地配置可改判）。"
+    },
+    "F1": {
+      "id": "F1",
+      "status": "fail",
+      "method": "script",
+      "confidence": "high",
+      "evidence": [],
+      "searched": [
+        ".agents/skills/",
+        "skills/*/SKILL.md",
+        ".claude/skills/",
+        ".claude/commands/",
+        ".codex/skills/",
+        ".gemini/skills/",
+        ".cursor/commands/",
+        ".github/prompts/"
+      ],
+      "note": "未发现可复用的智能体技能或命令目录。"
+    },
+    "F2": {
+      "id": "F2",
+      "status": "fail",
+      "method": "script",
+      "confidence": "high",
+      "evidence": [],
+      "searched": [
+        "**/AGENTS.md",
+        "**/CLAUDE.md",
+        ".cursor/rules/*.mdc",
+        ".github/instructions/*.instructions.md",
+        ".claude/rules/"
+      ],
+      "note": "未发现分目录说明或带匹配范围的规则文件。"
+    },
+    "F3": {
+      "id": "F3",
+      "status": "fail",
+      "method": "script",
+      "confidence": "high",
+      "evidence": [],
+      "searched": [
+        ".claude/settings.json(hooks)",
+        ".gemini/settings.json(hooks)",
+        ".cursor/hooks.json"
+      ],
+      "note": "未发现智能体工具钩子配置。"
+    },
+    "F4": {
+      "id": "F4",
+      "status": "fail",
+      "method": "script",
+      "confidence": "high",
+      "evidence": [],
+      "searched": [
+        ".mcp.json",
+        ".cursor/mcp.json",
+        ".vscode/mcp.json",
+        ".claude/mcp.json",
+        ".codex/config.toml(mcp_servers)",
+        ".gemini/settings.json(mcpServers)"
+      ],
+      "note": "未发现 MCP 或外部工具接入配置。"
+    },
+    "F5": {
+      "id": "F5",
+      "status": "pass",
+      "method": "script",
+      "confidence": "high",
+      "evidence": [
+        {
+          "path": ".github/ISSUE_TEMPLATE/bug-report.md",
+          "line": 1,
+          "quote": "---"
+        },
+        {
+          "path": ".github/ISSUE_TEMPLATE/config.yml",
+          "line": 1,
+          "quote": "blank_issues_enabled: false"
+        },
+        {
+          "path": ".github/ISSUE_TEMPLATE/feature-request.md",
+          "line": 1,
+          "quote": "---"
+        }
+      ],
+      "searched": [],
+      "note": "已提供规格目录或标准化任务模板。"
+    }
+  },
+  "tree": "flask/\n├── .devcontainer/\n│   ├── devcontainer.json\n│   └── on-create-command.sh\n├── .github/\n│   ├── ISSUE_TEMPLATE/\n│   │   ├── bug-report.md\n│   │   ├── config.yml\n│   │   └── feature-request.md\n│   ├── workflows/\n│   │   ├── lock.yaml\n│   │   ├── pre-commit.yaml\n│   │   ├── publish.yaml\n│   │   ├── tests.yaml\n│   │   └── zizmor.yaml\n│   └── pull_request_template.md\n├── docs/\n│   ├── _static/\n│   │   ├── debugger.png\n│   │   ├── flask-icon.svg\n│   │   ├── flask-logo.svg\n│   │   ├── flask-name.svg\n│   │   └── pycharm-run-config.png\n│   ├── deploying/\n│   │   ├── apache-httpd.rst\n│   │   ├── asgi.rst\n│   │   ├── eventlet.rst\n│   │   ├── gevent.rst\n│   │   ├── gunicorn.rst\n│   │   ├── index.rst\n│   │   ├── mod_wsgi.rst\n│   │   ├── nginx.rst\n│   │   ├── proxy_fix.rst\n│   │   ├── uwsgi.rst\n│   │   └── waitress.rst\n│   ├── patterns/\n│   │   ├── appdispatch.rst\n│   │   ├── appfactories.rst\n│   │   ├── caching.rst\n│   │   ├── celery.rst\n│   │   ├── deferredcallbacks.rst\n│   │   ├── favicon.rst\n│   │   ├── fileuploads.rst\n│   │   ├── flashing.rst\n│   │   ├── index.rst\n│   │   ├── javascript.rst\n│   │   ├── jquery.rst\n│   │   ├── lazyloading.rst\n│   │   ├── methodoverrides.rst\n│   │   ├── mongoengine.rst\n│   │   ├── packages.rst\n│   │   ├── requestchecksum.rst\n│   │   ├── singlepageapplications.rst\n│   │   ├── sqlalchemy.rst\n│   │   ├── sqlite3.rst\n│   │   ├── streaming.rst\n│   │   ├── subclassing.rst\n│   │   ├── templateinheritance.rst\n│   │   ├── urlprocessors.rst\n│   │   ├── viewdecorators.rst\n│   │   └── wtforms.rst\n│   ├── tutorial/\n│   │   ├── blog.rst\n│   │   ├── database.rst\n│   │   ├── deploy.rst\n│   │   ├── factory.rst\n│   │   ├── flaskr_edit.png\n│   │   ├── flaskr_index.png\n│   │   ├── flaskr_login.png\n│   │   ├── index.rst\n│   │   ├── install.rst\n│   │   ├── layout.rst\n│   │   ├── next.rst\n│   │   ├── static.rst\n│   │   ├── templates.rst\n│   │   ├── tests.rst\n│   │   └── views.rst\n│   ├── api.rst\n│   ├── appcontext.rst\n│   ├── async-await.rst\n│   ├── blueprints.rst\n│   ├── changes.rst\n│   ├── cli.rst\n│   ├── conf.py\n│   ├── config.rst\n│   ├── contributing.rst\n│   ├── debugging.rst\n│   ├── design.rst\n│   ├── errorhandling.rst\n│   ├── extensiondev.rst\n│   ├── extensions.rst\n│   ├── gevent.rst\n│   ├── index.rst\n│   ├── installation.rst\n│   ├── license.rst\n│   ├── lifecycle.rst\n│   ├── logging.rst\n│   ├── make.bat\n│   └── ... (10 more)\n├── examples/\n│   ├── celery/\n│   │   ├── src/\n│   │   ├── make_celery.py\n│   │   ├── pyproject.toml\n│   │   ├── README.md\n│   │   └── requirements.txt\n│   ├── javascript/\n│   │   ├── js_example/\n│   │   ├── tests/\n│   │   ├── .gitignore\n│   │   ├── LICENSE.txt\n│   │   ├── pyproject.toml\n│   │   └── README.rst\n│   └── tutorial/\n│       ├── flaskr/\n│       ├── tests/\n│       ├── .gitignore\n│       ├── LICENSE.txt\n│       ├── pyproject.toml\n│       └── README.rst\n├── src/\n│   └── flask/\n│       ├── json/\n│       ├── sansio/\n│       ├── __init__.py\n│       ├── __main__.py\n│       ├── app.py\n│       ├── blueprints.py\n│       ├── cli.py\n│       ├── config.py\n│       ├── ctx.py\n│       ├── debughelpers.py\n│       ├── globals.py\n│       ├── helpers.py\n│       ├── logging.py\n│       ├── py.typed\n│       ├── sessions.py\n│       ├── signals.py\n│       ├── templating.py\n│       ├── testing.py\n│       ├── typing.py\n│       ├── views.py\n│       └── wrappers.py\n├── tests/\n│   ├── static/\n│   │   ├── config.json\n│   │   ├── config.toml\n│   │   └── index.html\n│   ├── templates/\n│   │   ├── nested/\n│   │   ├── _macro.html\n│   │   ├── context_template.html\n│   │   ├── escaping_template.html\n│   │   ├── mail.txt\n│   │   ├── non_escaping_template.txt\n│   │   ├── simple_template.html\n│   │   ├── template_filter.html\n│   │   └── template_test.html\n│   ├── test_apps/\n│   │   ├── blueprintapp/\n│   │   ├── cliapp/\n│   │   ├── helloworld/\n│   │   ├── subdomaintestmodule/\n│   │   ├── .env\n│   │   └── .flaskenv\n│   ├── type_check/\n│   │   ├── typing_app_decorators.py\n│   │   ├── typing_error_handler.py\n│   │   └── typing_route.py\n│   ├── conftest.py\n│   ├── test_appctx.py\n│   ├── test_async.py\n│   ├── test_basic.py\n│   ├── test_blueprints.py\n│   ├── test_cli.py\n│   ├── test_config.py\n│   ├── test_converters.py\n│   ├── test_helpers.py\n│   ├── test_instance_config.py\n│   ├── test_json.py\n... (truncated)",
+  "excerpts": [
+    {
+      "path": "README.md",
+      "start": 1,
+      "end": 53,
+      "total_lines": 53,
+      "text": "1: <div align=\"center\"><img src=\"https://raw.githubusercontent.com/pallets/flask/refs/heads/stable/docs/_static/flask-name.svg\" alt=\"\" height=\"150\"></div>\n2: \n3: # Flask\n4: \n5: Flask is a lightweight [WSGI] web application framework. It is designed\n6: to make getting started quick and easy, with the ability to scale up to\n7: complex applications. It began as a simple wrapper around [Werkzeug]\n8: and [Jinja], and has become one of the most popular Python web\n9: application frameworks.\n10: \n11: Flask offers suggestions, but doesn't enforce any dependencies or\n12: project layout. It is up to the developer to choose the tools and\n13: libraries they want to use. There are many extensions provided by the\n14: community that make adding new functionality easy.\n15: \n16: [WSGI]: https://wsgi.readthedocs.io/\n17: [Werkzeug]: https://werkzeug.palletsprojects.com/\n18: [Jinja]: https://jinja.palletsprojects.com/\n19: \n20: ## A Simple Example\n21: \n22: ```python\n23: # save this as app.py\n24: from flask import Flask\n25: \n26: app = Flask(__name__)\n27: \n28: @app.route(\"/\")\n29: def hello():\n30:     return \"Hello, World!\"\n31: ```\n32: \n33: ```\n34: $ flask run\n35:   * Running on http://127.0.0.1:5000/ (Press CTRL+C to quit)\n36: ```\n37: \n38: ## Donate\n39: \n40: The Pallets organization develops and supports Flask and the libraries\n41: it uses. In order to grow the community of contributors and users, and\n42: allow the maintainers to devote more time to the projects, [please\n43: donate today].\n44: \n45: [please donate today]: https://palletsprojects.com/donate\n46: \n47: ## Contributing\n48: \n49: See our [detailed contributing documentation][contrib] for many ways to\n50: contribute, including reporting issues, requesting features, asking or answering\n51: questions, and making PRs.\n52: \n53: [contrib]: https://palletsprojects.com/contributing/"
+    },
+    {
+      "path": ".github/workflows/lock.yaml",
+      "start": 1,
+      "end": 26,
+      "total_lines": 26,
+      "text": "1: name: Lock inactive closed issues\n2: # Lock closed issues that have not received any further activity for two weeks.\n3: # This does not close open issues, only humans may do that. It is easier to\n4: # respond to new issues with fresh examples rather than continuing discussions\n5: # on old issues.\n6: \n7: on:\n8:   schedule:\n9:     - cron: '0 0 * * *'\n10: permissions: {}\n11: concurrency:\n12:   group: lock\n13:   cancel-in-progress: true\n14: jobs:\n15:   lock:\n16:     runs-on: ubuntu-latest\n17:     permissions:\n18:       issues: write\n19:       pull-requests: write\n20:       discussions: write\n21:     steps:\n22:       - uses: dessant/lock-threads@89ae32b08ed1a541efecbab17912962a5e38981c # v6.0.2\n23:         with:\n24:           issue-inactive-days: 14\n25:           pr-inactive-days: 14\n26:           discussion-inactive-days: 14"
+    },
+    {
+      "path": ".github/workflows/pre-commit.yaml",
+      "start": 1,
+      "end": 29,
+      "total_lines": 29,
+      "text": "1: name: pre-commit\n2: on:\n3:   pull_request:\n4:   push:\n5:     branches: [main, stable]\n6: permissions: {}\n7: concurrency:\n8:   group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}\n9:   cancel-in-progress: true\n10: jobs:\n11:   main:\n12:     runs-on: ubuntu-latest\n13:     steps:\n14:       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1\n15:         with:\n16:           persist-credentials: false\n17:       - uses: astral-sh/setup-uv@c771a70e6277c0a99b617c7a806ffedaca235ff9 # v9.0.0\n18:         with:\n19:           enable-cache: true\n20:           prune-cache: false\n21:       - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0\n22:         id: setup-python\n23:         with:\n24:           python-version-file: pyproject.toml\n25:       - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0\n26:         with:\n27:           path: ~/.cache/pre-commit\n28:           key: pre-commit|${{ hashFiles('pyproject.toml', '.pre-commit-config.yaml') }}\n29:       - run: uv run --locked --no-default-groups --group pre-commit pre-commit run --show-diff-on-failure --color=always --all-files"
+    },
+    {
+      "path": ".github/workflows/publish.yaml",
+      "start": 1,
+      "end": 62,
+      "total_lines": 62,
+      "text": "1: name: Publish\n2: on:\n3:   push:\n4:     tags: ['*']\n5: permissions: {}\n6: concurrency:\n7:   group: publish-${{ github.event.push.ref }}\n8:   cancel-in-progress: true\n9: jobs:\n10:   build:\n11:     runs-on: ubuntu-latest\n12:     outputs:\n13:       artifact-id: ${{ steps.upload-artifact.outputs.artifact-id }}\n14:     steps:\n15:       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1\n16:         with:\n17:           persist-credentials: false\n18:       - uses: astral-sh/setup-uv@c771a70e6277c0a99b617c7a806ffedaca235ff9 # v9.0.0\n19:         with:\n20:           enable-cache: false\n21:           prune-cache: false\n22:       - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0\n23:         with:\n24:           python-version-file: pyproject.toml\n25:       - run: echo \"SOURCE_DATE_EPOCH=$(git log -1 --pretty=%ct)\" >> $GITHUB_ENV\n26:       - run: uv build\n27:       - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1\n28:         id: upload-artifact\n29:         with:\n30:           name: dist\n31:           path: dist/\n32:           if-no-files-found: error\n33:   create-release:\n34:     needs: [build]\n35:     runs-on: ubuntu-latest\n36:     permissions:\n37:       contents: write\n38:     steps:\n39:       - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1\n40:         with:\n41:           artifact-ids: ${{ needs.build.outputs.artifact-id }}\n42:           path: dist/\n43:       - name: create release\n44:         run: gh release create --draft --repo ${GITHUB_REPOSITORY} ${GITHUB_REF_NAME} dist/*\n45:         env:\n46:           GH_TOKEN: ${{ github.token }}\n47:   publish-pypi:\n48:     needs: [build]\n49:     environment:\n50:       name: publish\n51:       url: https://pypi.org/project/Flask/${{ github.ref_name }}\n52:     runs-on: ubuntu-latest\n53:     permissions:\n54:       id-token: write\n55:     steps:\n56:       - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1\n57:         with:\n58:           artifact-ids: ${{ needs.build.outputs.artifact-id }}\n59:           path: dist/\n60:       - uses: pypa/gh-action-pypi-publish@dc37677b2e1c63e2034f94d8a5b11f265b73ba33 # v1.14.2\n61:         with:\n62:           packages-dir: \"dist/\""
+    },
+    {
+      "path": "docs/design.rst",
+      "start": 1,
+      "end": 80,
+      "total_lines": 229,
+      "text": "1: Design Decisions in Flask\n2: =========================\n3: \n4: If you are curious why Flask does certain things the way it does and not\n5: differently, this section is for you.  This should give you an idea about\n6: some of the design decisions that may appear arbitrary and surprising at\n7: first, especially in direct comparison with other frameworks.\n8: \n9: \n10: The Explicit Application Object\n11: -------------------------------\n12: \n13: A Python web application based on WSGI has to have one central callable\n14: object that implements the actual application.  In Flask this is an\n15: instance of the :class:`~flask.Flask` class.  Each Flask application has\n16: to create an instance of this class itself and pass it the name of the\n17: module, but why can't Flask do that itself?\n18: \n19: Without such an explicit application object the following code::\n20: \n21:     from flask import Flask\n22:     app = Flask(__name__)\n23: \n24:     @app.route('/')\n25:     def index():\n26:         return 'Hello World!'\n27: \n28: Would look like this instead::\n29: \n30:     from hypothetical_flask import route\n31: \n32:     @route('/')\n33:     def index():\n34:         return 'Hello World!'\n35: \n36: There are three major reasons for this.  The most important one is that\n37: implicit application objects require that there may only be one instance at\n38: the time.  There are ways to fake multiple applications with a single\n39: application object, like maintaining a stack of applications, but this\n40: causes some problems I won't outline here in detail.  Now the question is:\n41: when does a microframework need more than one application at the same\n42: time?  A good example for this is unit testing.  When you want to test\n43: something it can be very helpful to create a minimal application to test\n44: specific behavior.  When the application object is deleted everything it\n45: allocated will be freed again.\n46: \n47: Another thing that becomes possible when you have an explicit object lying\n48: around in your code is that you can subclass the base class\n49: (:class:`~flask.Flask`) to alter specific behavior.  This would not be\n50: possible without hacks if the object were created ahead of time for you\n51: based on a class that is not exposed to you.\n52: \n53: But there is another very important reason why Flask depends on an\n54: explicit instantiation of that class: the package name.  Whenever you\n55: create a Flask instance you usually pass it `__name__` as package name.\n56: Flask depends on that information to properly load resources relative\n57: to your module.  With Python's outstanding support for reflection it can\n58: then access the package to figure out where the templates and static files\n59: are stored (see :meth:`~flask.Flask.open_resource`).  Now obviously there\n60: are frameworks around that do not need any configuration and will still be\n61: able to load templates relative to your application module.  But they have\n62: to use the current working directory for that, which is a very unreliable\n63: way to determine where the application is.  The current working directory\n64: is process-wide and if you are running multiple applications in one\n65: process (which could happen in a webserver without you knowing) the paths\n66: will be off.  Worse: many webservers do not set the working directory to\n67: the directory of your application but to the document root which does not\n68: have to be the same folder.\n69: \n70: The third reason is \"explicit is better than implicit\".  That object is\n71: your WSGI application, you don't have to remember anything else.  If you\n72: want to apply a WSGI middleware, just wrap it and you're done (though\n73: there are better ways to do that so that you do not lose the reference\n74: to the application object :meth:`~flask.Flask.wsgi_app`).\n75: \n76: Furthermore this design makes it possible to use a factory function to\n77: create the application which is very helpful for unit testing and similar\n78: things (:doc:`/patterns/appfactories`).\n79: \n80: The Routing System"
+    },
+    {
+      "path": "docs/quickstart.rst",
+      "start": 1,
+      "end": 80,
+      "total_lines": 858,
+      "text": "1: Quickstart\n2: ==========\n3: \n4: Eager to get started? This page gives a good introduction to Flask.\n5: Follow :doc:`installation` to set up a project and install Flask first.\n6: \n7: \n8: A Minimal Application\n9: ---------------------\n10: \n11: A minimal Flask application looks something like this:\n12: \n13: .. code-block:: python\n14: \n15:     from flask import Flask\n16: \n17:     app = Flask(__name__)\n18: \n19:     @app.route(\"/\")\n20:     def hello_world():\n21:         return \"<p>Hello, World!</p>\"\n22: \n23: So what did that code do?\n24: \n25: 1.  First we imported the :class:`~flask.Flask` class. An instance of\n26:     this class will be our WSGI application.\n27: 2.  Next we create an instance of this class. The first argument is the\n28:     name of the application's module or package. ``__name__`` is a\n29:     convenient shortcut for this that is appropriate for most cases.\n30:     This is needed so that Flask knows where to look for resources such\n31:     as templates and static files.\n32: 3.  We then use the :meth:`~flask.Flask.route` decorator to tell Flask\n33:     what URL should trigger our function.\n34: 4.  The function returns the message we want to display in the user's\n35:     browser. The default content type is HTML, so HTML in the string\n36:     will be rendered by the browser.\n37: \n38: Save it as :file:`hello.py` or something similar. Make sure to not call\n39: your application :file:`flask.py` because this would conflict with Flask\n40: itself.\n41: \n42: To run the application, use the ``flask`` command or\n43: ``python -m flask``. You need to tell the Flask where your application\n44: is with the ``--app`` option.\n45: \n46: .. code-block:: text\n47: \n48:     $ flask --app hello run\n49:      * Serving Flask app 'hello'\n50:      * Running on http://127.0.0.1:5000 (Press CTRL+C to quit)\n51: \n52: .. admonition:: Application Discovery Behavior\n53: \n54:     As a shortcut, if the file is named ``app.py`` or ``wsgi.py``, you\n55:     don't have to use ``--app``. See :doc:`/cli` for more details.\n56: \n57: This launches a very simple builtin server, which is good enough for\n58: testing but probably not what you want to use in production. For\n59: deployment options see :doc:`deploying/index`.\n60: \n61: Now head over to http://127.0.0.1:5000/, and you should see your hello\n62: world greeting.\n63: \n64: If another program is already using port 5000, you'll see\n65: ``OSError: [Errno 98]`` or ``OSError: [WinError 10013]`` when the\n66: server tries to start. See :ref:`address-already-in-use` for how to\n67: handle that.\n68: \n69: .. _public-server:\n70: \n71: .. admonition:: Externally Visible Server\n72: \n73:    If you run the server you will notice that the server is only accessible\n74:    from your own computer, not from any other in the network.  This is the\n75:    default because in debugging mode a user of the application can execute\n76:    arbitrary Python code on your computer.\n77: \n78:    If you have the debugger disabled or trust the users on your network,\n79:    you can make the server publicly available simply by adding\n80:    ``--host=0.0.0.0`` to the command line::"
+    }
+  ],
+  "security_notices": []
+}

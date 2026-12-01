@@ -1,0 +1,991 @@
+{
+  "schema_version": "1.0",
+  "repo": {
+    "name": "pmndrs/zustand",
+    "slug": "pmndrs-zustand",
+    "url": "https://github.com/pmndrs/zustand",
+    "commit": "5d66d53be80363b94491868b41325ea058fd16bb",
+    "collected_at": "2026-12-01T17:56:14+09:00"
+  },
+  "stats": {
+    "files": 144,
+    "source_files": 36,
+    "test_files": 16,
+    "test_to_source_ratio": 0.4444,
+    "large_source_files_over_1000": 0,
+    "large_source_ratio": 0.0,
+    "languages": {
+      "TypeScript": 0.556,
+      "JavaScript": 0.444
+    },
+    "largest_files": [
+      {
+        "path": "src/middleware/devtools.ts",
+        "lines": 740,
+        "line": 1,
+        "quote": "import type {} from '@redux-devtools/extension'"
+      },
+      {
+        "path": "src/middleware/persist.ts",
+        "lines": 401,
+        "line": 1,
+        "quote": "import type {"
+      },
+      {
+        "path": "examples/demo/src/components/Scene.jsx",
+        "lines": 244,
+        "line": 1,
+        "quote": "import { Mesh, PlaneGeometry, Group, Vector3, MathUtils } from 'three'"
+      },
+      {
+        "path": "eslint.config.mjs",
+        "lines": 110,
+        "line": 1,
+        "quote": "import eslint from '@eslint/js'"
+      },
+      {
+        "path": "rollup.config.mjs",
+        "lines": 105,
+        "line": 1,
+        "quote": "/* global process*/"
+      }
+    ],
+    "sample_test_files": [
+      {
+        "path": "tests/basic.test.tsx",
+        "lines": 744,
+        "line": 1,
+        "quote": "import {"
+      },
+      {
+        "path": "tests/devtools.test.tsx",
+        "lines": 3520,
+        "line": 1,
+        "quote": "import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'"
+      },
+      {
+        "path": "tests/immer.test.tsx",
+        "lines": 74,
+        "line": 1,
+        "quote": "import { describe, expect, it } from 'vitest'"
+      },
+      {
+        "path": "tests/middlewareTypes.test.tsx",
+        "lines": 859,
+        "line": 1,
+        "quote": "import { describe, expect, expectTypeOf, it } from 'vitest'"
+      },
+      {
+        "path": "tests/persistAsync.test.tsx",
+        "lines": 1244,
+        "line": 1,
+        "quote": "/// <reference types=\"node\" />"
+      },
+      {
+        "path": "tests/persistPromiseLike.test.ts",
+        "lines": 189,
+        "line": 1,
+        "quote": "import { runInNewContext } from 'node:vm'"
+      },
+      {
+        "path": "tests/persistSync.test.tsx",
+        "lines": 760,
+        "line": 1,
+        "quote": "/// <reference types=\"node\" />"
+      },
+      {
+        "path": "tests/setup.ts",
+        "lines": 1,
+        "line": 1,
+        "quote": "import '@testing-library/jest-dom/vitest'"
+      },
+      {
+        "path": "tests/shallow.test.tsx",
+        "lines": 190,
+        "line": 1,
+        "quote": "import { useState } from 'react'"
+      },
+      {
+        "path": "tests/ssr.test.tsx",
+        "lines": 113,
+        "line": 1,
+        "quote": "import React, { useEffect } from 'react'"
+      }
+    ]
+  },
+  "found": {
+    "agent_instructions": [],
+    "commands": {
+      "package.json": {
+        "prebuild": "shx rm -rf dist",
+        "build": "pnpm run prebuild && pnpm run \"/^build:.*/\" && pnpm run postbuild",
+        "build-watch": "pnpm run \"/^build:.*/\" --watch",
+        "build:base": "rollup -c",
+        "build:vanilla": "rollup -c --config-vanilla",
+        "build:react": "rollup -c --config-react",
+        "build:middleware": "rollup -c --config-middleware",
+        "build:middleware:immer": "rollup -c --config-middleware_immer",
+        "build:shallow": "rollup -c --config-shallow",
+        "build:vanilla:shallow": "rollup -c --config-vanilla_shallow",
+        "build:react:shallow": "rollup -c --config-react_shallow",
+        "build:traditional": "rollup -c --config-traditional",
+        "postbuild": "pnpm run patch-d-ts && pnpm run copy && pnpm run patch-old-ts && pnpm run patch-esm-ts",
+        "fix": "pnpm run fix:lint && pnpm run fix:format",
+        "fix:format": "prettier . --write",
+        "fix:lint": "eslint . --fix",
+        "test": "pnpm run \"/^test:.*/\"",
+        "test:format": "prettier . --list-different",
+        "test:types": "tsc --noEmit",
+        "test:lint": "eslint .",
+        "test:spec": "vitest run",
+        "patch-d-ts": "node --input-type=module -e \"import { entries } from './rollup.config.mjs'; import shelljs from 'shelljs'; const { find, sed } = shelljs; find('dist/**/*.d.ts').forEach(f => { entries.forEach(({ find, replacement }) => { sed('-i', new RegExp(' from \\'' + find.source.slice(0, -1) + '\\';$'), ' from \\'' + replacement + '\\';', f); }); sed('-i', / from '(\\.[^']+)\\.ts';$/, ' from \\'\\$1\\';', f); });\"",
+        "copy": "shx cp -r dist/src/* dist/esm && shx cp -r dist/src/* dist && shx rm -rf dist/src && shx rm -rf dist/{src,tests} && shx cp package.json README.md LICENSE dist && json -I -f dist/package.json -e \"this.private=false; this.devDependencies=undefined; this.optionalDependencies=undefined; this.scripts=undefined; this.prettier=undefined;\"",
+        "patch-old-ts": "shx touch dist/ts_version_4.5_and_above_is_required.d.ts",
+        "patch-esm-ts": "node -e \"require('shelljs').find('dist/esm/**/*.d.ts').forEach(f=>{var f2=f.replace(/\\.ts$/,'.mts');require('fs').renameSync(f,f2);require('shelljs').sed('-i',/ from '(\\.[^']+)';$/,' from \\'\\$1.mjs\\';',f2);require('shelljs').sed('-i',/^declare module '(\\.[^']+)'/,'declare module \\'\\$1.mjs\\'',f2)})\""
+      }
+    },
+    "command_verification": {
+      "matched": [],
+      "unmatched": []
+    },
+    "multimodule": {
+      "is_multimodule": false,
+      "signals": [],
+      "sub_instructions": []
+    },
+    "static_analysis": [
+      {
+        "path": "eslint.config.mjs",
+        "line": 1,
+        "quote": "import eslint from '@eslint/js'"
+      },
+      {
+        "path": "examples/demo/eslint.config.js",
+        "line": 1,
+        "quote": "import eslint from '@eslint/js'"
+      },
+      {
+        "path": "tsconfig.json",
+        "line": 4,
+        "quote": "\"strict\": true,"
+      }
+    ],
+    "formatters": [
+      {
+        "path": "package.json",
+        "line": 92,
+        "quote": "\"prettier\": {"
+      }
+    ],
+    "local_hooks": [],
+    "ci": [
+      {
+        "path": ".github/workflows/compressed-size.yml",
+        "lines": 27
+      },
+      {
+        "path": ".github/workflows/docs.yml",
+        "lines": 43
+      },
+      {
+        "path": ".github/workflows/preview-release.yml",
+        "lines": 29
+      },
+      {
+        "path": ".github/workflows/publish.yml",
+        "lines": 29
+      },
+      {
+        "path": ".github/workflows/test-multiple-builds.yml",
+        "lines": 56
+      },
+      {
+        "path": ".github/workflows/test-multiple-versions.yml",
+        "lines": 43
+      },
+      {
+        "path": ".github/workflows/test-old-typescript.yml",
+        "lines": 70
+      },
+      {
+        "path": ".github/workflows/test.yml",
+        "lines": 29
+      }
+    ],
+    "coverage_thresholds": [],
+    "security_scanners": [
+      {
+        "path": ".github/dependabot.yml",
+        "line": 1,
+        "quote": "version: 2"
+      }
+    ],
+    "gitignore_env": [],
+    "review_rules": [
+      {
+        "path": ".github/pull_request_template.md",
+        "line": 1,
+        "quote": "## Related Bug Reports or Discussions"
+      }
+    ],
+    "agent_permissions": [],
+    "readmes": [
+      {
+        "path": "README.md",
+        "lines": 512
+      }
+    ],
+    "arch_docs": [
+      {
+        "path": "docs/learn/guides/tutorial-tic-tac-toe.md",
+        "lines": 1429
+      },
+      {
+        "path": "docs/reference/middlewares/persist.md",
+        "lines": 1002
+      },
+      {
+        "path": "docs/reference/hooks/use-store-with-equality-fn.md",
+        "lines": 959
+      },
+      {
+        "path": "docs/reference/hooks/use-store.md",
+        "lines": 923
+      },
+      {
+        "path": "docs/reference/integrations/persisting-store-data.md",
+        "lines": 884
+      },
+      {
+        "path": "docs/learn/guides/testing.md",
+        "lines": 741
+      },
+      {
+        "path": "docs/reference/apis/create-with-equality-fn.md",
+        "lines": 607
+      },
+      {
+        "path": "docs/reference/apis/create.md",
+        "lines": 572
+      },
+      {
+        "path": "docs/learn/guides/advanced-typescript.md",
+        "lines": 547
+      },
+      {
+        "path": "docs/reference/apis/create-store.md",
+        "lines": 518
+      },
+      {
+        "path": "docs/learn/getting-started/comparison.md",
+        "lines": 483
+      },
+      {
+        "path": "docs/reference/middlewares/devtools.md",
+        "lines": 413
+      },
+      {
+        "path": "docs/learn/guides/beginner-typescript.md",
+        "lines": 378
+      },
+      {
+        "path": "docs/reference/migrations/migrating-to-v4.md",
+        "lines": 362
+      },
+      {
+        "path": "docs/learn/guides/nextjs.md",
+        "lines": 316
+      },
+      {
+        "path": "docs/reference/hooks/use-shallow.md",
+        "lines": 300
+      },
+      {
+        "path": "docs/reference/apis/shallow.md",
+        "lines": 248
+      },
+      {
+        "path": "docs/reference/migrations/migrating-to-v5.md",
+        "lines": 241
+      },
+      {
+        "path": "docs/reference/middlewares/immer.md",
+        "lines": 238
+      },
+      {
+        "path": "docs/learn/guides/ssr-and-hydration.md",
+        "lines": 198
+      }
+    ],
+    "generated_markers": [
+      {
+        "path": ".prettierignore",
+        "line": 1,
+        "quote": "dist"
+      }
+    ],
+    "generated_or_vendor_signals": [
+      "docs/reference/migrations/migrating-to-v4.md",
+      "docs/reference/migrations/migrating-to-v5.md"
+    ],
+    "contributing_docs": [
+      {
+        "path": "CONTRIBUTING.md",
+        "lines": 92
+      }
+    ],
+    "manifests": [
+      "package.json"
+    ],
+    "lockfiles": [
+      {
+        "path": "pnpm-lock.yaml",
+        "line": 1,
+        "quote": "lockfileVersion: '9.0'"
+      }
+    ],
+    "toolchain_pins": [
+      {
+        "path": "package.json",
+        "line": 89,
+        "quote": "\"engines\": {"
+      }
+    ],
+    "containers": [],
+    "config_examples": [],
+    "reusable_skills": [],
+    "scoped_rules": [],
+    "agent_hooks": [],
+    "mcp_configs": [],
+    "spec_templates": [
+      {
+        "path": ".github/ISSUE_TEMPLATE/bug_report.md",
+        "line": 1,
+        "quote": "---"
+      },
+      {
+        "path": ".github/ISSUE_TEMPLATE/config.yml",
+        "line": 1,
+        "quote": "blank_issues_enabled: false"
+      }
+    ]
+  },
+  "searched": {
+    "agent_instructions": [
+      "AGENTS.md",
+      "CLAUDE.md",
+      "GEMINI.md",
+      ".github/copilot-instructions.md",
+      ".cursorrules",
+      ".windsurfrules",
+      ".clinerules",
+      ".agents/AGENTS.md",
+      ".cursor/rules/",
+      ".github/instructions/",
+      ".claude/rules/",
+      ".agents/rules/"
+    ],
+    "static_analysis": [
+      "eslint*",
+      "biome.json",
+      "tsconfig.json(strict)",
+      "ruff.toml",
+      ".flake8",
+      "mypy.ini",
+      "pyrightconfig.json",
+      "pyproject.toml",
+      ".golangci.yml",
+      "checkstyle.xml",
+      "spotbugs"
+    ],
+    "formatters": [
+      ".prettierrc*",
+      "biome.json",
+      ".editorconfig",
+      "pyproject.toml(black/isort/ruff.format)",
+      "rustfmt.toml",
+      "spotless"
+    ],
+    "local_hooks": [
+      ".pre-commit-config.yaml",
+      ".husky/*",
+      "lefthook.yml",
+      "package.json(husky/lint-staged)"
+    ],
+    "ci": [
+      ".github/workflows/*.yml",
+      ".gitlab-ci.yml",
+      "Jenkinsfile",
+      ".circleci/config.yml",
+      "azure-pipelines.yml"
+    ],
+    "coverage_thresholds": [
+      "codecov.yml",
+      ".coveragerc",
+      "pyproject.toml",
+      "jest/vitest.config.*",
+      "pom.xml/build.gradle(jacoco)",
+      ".github/workflows/*"
+    ],
+    "security_scanners": [
+      ".github/dependabot.yml",
+      "renovate.json",
+      "codeql",
+      ".gitleaks.toml",
+      ".gitignore(.env)"
+    ],
+    "review_rules": [
+      "CODEOWNERS",
+      ".github/CODEOWNERS",
+      ".github/pull_request_template.md",
+      ".github/PULL_REQUEST_TEMPLATE/*"
+    ],
+    "agent_permissions": [
+      ".claude/settings.json",
+      ".codex/config.toml",
+      ".gemini/settings.json",
+      "opencode.json"
+    ],
+    "arch_docs": [
+      "ARCHITECTURE.md",
+      "DESIGN.md",
+      "docs/**/*.md",
+      "adr/**",
+      "rfcs/**"
+    ],
+    "generated_markers": [
+      ".gitattributes",
+      ".cursorignore",
+      ".claudeignore",
+      ".aiignore"
+    ],
+    "contributing_docs": [
+      "CONTRIBUTING.md",
+      ".github/CONTRIBUTING.md",
+      "docs/CONTRIBUTING.md"
+    ],
+    "lockfiles": [
+      "Cargo.lock",
+      "Gemfile.lock",
+      "Package.resolved",
+      "Pipfile.lock",
+      "bun.lock",
+      "bun.lockb",
+      "composer.lock",
+      "flake.lock",
+      "go.sum",
+      "gradle.lockfile",
+      "mix.lock",
+      "package-lock.json",
+      "pdm.lock",
+      "pnpm-lock.yaml",
+      "poetry.lock",
+      "pubspec.lock",
+      "requirements.lock",
+      "uv.lock",
+      "yarn.lock"
+    ],
+    "toolchain_pins": [
+      ".go-version",
+      ".java-version",
+      ".mise.toml",
+      ".node-version",
+      ".nvmrc",
+      ".python-version",
+      ".ruby-version",
+      ".tool-versions",
+      "global.json",
+      "gradle/wrapper/gradle-wrapper.properties",
+      "gradlew",
+      "mise.toml",
+      "mvnw",
+      "rust-toolchain",
+      "rust-toolchain.toml",
+      "package.json(engines/packageManager)",
+      "pyproject.toml(requires-python)",
+      "go.mod",
+      "pom.xml"
+    ],
+    "containers": [
+      ".devcontainer/",
+      "docker-compose.yml",
+      "compose.yml",
+      "Dockerfile",
+      "flake.nix"
+    ],
+    "config_examples": [
+      ".env.example",
+      ".env.sample",
+      ".env.template",
+      "config.example.*",
+      "application-example.*"
+    ],
+    "reusable_skills": [
+      ".agents/skills/",
+      "skills/*/SKILL.md",
+      ".claude/skills/",
+      ".claude/commands/",
+      ".codex/skills/",
+      ".gemini/skills/",
+      ".cursor/commands/",
+      ".github/prompts/"
+    ],
+    "scoped_rules": [
+      "**/AGENTS.md",
+      "**/CLAUDE.md",
+      ".cursor/rules/*.mdc",
+      ".github/instructions/*.instructions.md",
+      ".claude/rules/"
+    ],
+    "agent_hooks": [
+      ".claude/settings.json(hooks)",
+      ".gemini/settings.json(hooks)",
+      ".cursor/hooks.json"
+    ],
+    "mcp_configs": [
+      ".mcp.json",
+      ".cursor/mcp.json",
+      ".vscode/mcp.json",
+      ".claude/mcp.json",
+      ".codex/config.toml(mcp_servers)",
+      ".gemini/settings.json(mcpServers)"
+    ],
+    "spec_templates": [
+      "specs/",
+      "openspec/",
+      ".spec/",
+      ".github/ISSUE_TEMPLATE/",
+      ".gitlab/issue_templates/"
+    ]
+  },
+  "script_checks": {
+    "A1": {
+      "id": "A1",
+      "status": "fail",
+      "method": "script",
+      "confidence": "high",
+      "evidence": [],
+      "searched": [
+        "AGENTS.md",
+        "CLAUDE.md",
+        "GEMINI.md",
+        ".github/copilot-instructions.md",
+        ".cursorrules",
+        ".windsurfrules",
+        ".clinerules",
+        ".agents/AGENTS.md",
+        ".cursor/rules/",
+        ".github/instructions/",
+        ".claude/rules/",
+        ".agents/rules/"
+      ],
+      "note": "未在约定路径发现给 AI 智能体读的项目说明文件。"
+    },
+    "A3": {
+      "id": "A3",
+      "status": "fail",
+      "method": "script",
+      "confidence": "high",
+      "evidence": [],
+      "searched": [
+        "AGENTS.md",
+        "CLAUDE.md",
+        "GEMINI.md",
+        ".github/copilot-instructions.md",
+        ".cursorrules",
+        ".windsurfrules",
+        ".clinerules",
+        ".agents/AGENTS.md",
+        ".cursor/rules/",
+        ".github/instructions/",
+        ".claude/rules/",
+        ".agents/rules/"
+      ],
+      "note": "缺少智能体说明文件，无可核对的说明命令。"
+    },
+    "A6": {
+      "id": "A6",
+      "status": "na",
+      "method": "script",
+      "confidence": "high",
+      "evidence": [],
+      "searched": [
+        "pnpm-workspace.yaml",
+        "package.json(workspaces)",
+        "pom.xml(modules)",
+        "settings.gradle",
+        "Cargo.toml(workspace)"
+      ],
+      "note": "单模块仓库，无需分目录智能体说明文件。"
+    },
+    "B1": {
+      "id": "B1",
+      "status": "pass",
+      "method": "script",
+      "confidence": "high",
+      "evidence": [
+        {
+          "path": "tests/basic.test.tsx",
+          "line": 1,
+          "quote": "import {"
+        },
+        {
+          "path": "tests/devtools.test.tsx",
+          "line": 1,
+          "quote": "import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'"
+        }
+      ],
+      "searched": [],
+      "note": "测试文件 16 个、源码文件 36 个，比例为 0.44（达到 0.20 标准）。"
+    },
+    "B4": {
+      "id": "B4",
+      "status": "pass",
+      "method": "script",
+      "confidence": "high",
+      "evidence": [
+        {
+          "path": "eslint.config.mjs",
+          "line": 1,
+          "quote": "import eslint from '@eslint/js'"
+        },
+        {
+          "path": "examples/demo/eslint.config.js",
+          "line": 1,
+          "quote": "import eslint from '@eslint/js'"
+        },
+        {
+          "path": "tsconfig.json",
+          "line": 4,
+          "quote": "\"strict\": true,"
+        }
+      ],
+      "searched": [],
+      "note": "已配置静态检查或类型检查工具。"
+    },
+    "B5": {
+      "id": "B5",
+      "status": "pass",
+      "method": "script",
+      "confidence": "high",
+      "evidence": [
+        {
+          "path": "package.json",
+          "line": 92,
+          "quote": "\"prettier\": {"
+        }
+      ],
+      "searched": [],
+      "note": "已配置代码格式化工具或风格配置。"
+    },
+    "B6": {
+      "id": "B6",
+      "status": "fail",
+      "method": "script",
+      "confidence": "high",
+      "evidence": [],
+      "searched": [
+        ".pre-commit-config.yaml",
+        ".husky/*",
+        "lefthook.yml",
+        "package.json(husky/lint-staged)"
+      ],
+      "note": "未发现本地预提交钩子配置。"
+    },
+    "C3": {
+      "id": "C3",
+      "status": "fail",
+      "method": "script",
+      "confidence": "high",
+      "evidence": [],
+      "searched": [
+        "codecov.yml",
+        ".coveragerc",
+        "pyproject.toml",
+        "jest/vitest.config.*",
+        "pom.xml/build.gradle(jacoco)",
+        ".github/workflows/*"
+      ],
+      "note": "未发现测试覆盖率门槛配置。"
+    },
+    "C4": {
+      "id": "C4",
+      "status": "partial",
+      "method": "script",
+      "confidence": "high",
+      "evidence": [
+        {
+          "path": ".github/dependabot.yml",
+          "line": 1,
+          "quote": "version: 2"
+        }
+      ],
+      "searched": [],
+      "note": "仅满足部分要求，缺少.gitignore 中排除 .env 的规则。"
+    },
+    "C5": {
+      "id": "C5",
+      "status": "pass",
+      "method": "script",
+      "confidence": "high",
+      "evidence": [
+        {
+          "path": ".github/pull_request_template.md",
+          "line": 1,
+          "quote": "## Related Bug Reports or Discussions"
+        }
+      ],
+      "searched": [],
+      "note": "已配置代码负责人或合并请求评审模板。"
+    },
+    "C6": {
+      "id": "C6",
+      "status": "fail",
+      "method": "script",
+      "confidence": "high",
+      "evidence": [],
+      "searched": [
+        ".claude/settings.json",
+        ".codex/config.toml",
+        ".gemini/settings.json",
+        "opencode.json"
+      ],
+      "note": "未发现智能体工具的权限边界或沙箱配置。"
+    },
+    "D4": {
+      "id": "D4",
+      "status": "pass",
+      "method": "script",
+      "confidence": "high",
+      "evidence": [
+        {
+          "path": "src/middleware/devtools.ts",
+          "line": 1,
+          "quote": "import type {} from '@redux-devtools/extension'"
+        },
+        {
+          "path": "src/middleware/persist.ts",
+          "line": 1,
+          "quote": "import type {"
+        },
+        {
+          "path": "examples/demo/src/components/Scene.jsx",
+          "line": 1,
+          "quote": "import { Mesh, PlaneGeometry, Group, Vector3, MathUtils } from 'three'"
+        }
+      ],
+      "searched": [],
+      "note": "超过 1000 行的源码文件共 0 个，占比 0.0%（低于 2%）。"
+    },
+    "D5": {
+      "id": "D5",
+      "status": "pass",
+      "method": "script",
+      "confidence": "high",
+      "evidence": [
+        {
+          "path": ".prettierignore",
+          "line": 1,
+          "quote": "dist"
+        }
+      ],
+      "searched": [],
+      "note": "已通过 .gitattributes 或忽略文件标记生成/第三方代码。"
+    },
+    "E1": {
+      "id": "E1",
+      "status": "pass",
+      "method": "script",
+      "confidence": "high",
+      "evidence": [
+        {
+          "path": "pnpm-lock.yaml",
+          "line": 1,
+          "quote": "lockfileVersion: '9.0'"
+        }
+      ],
+      "searched": [],
+      "note": "已发现依赖锁文件（如 pnpm-lock.yaml）。"
+    },
+    "E2": {
+      "id": "E2",
+      "status": "pass",
+      "method": "script",
+      "confidence": "high",
+      "evidence": [
+        {
+          "path": "package.json",
+          "line": 89,
+          "quote": "\"engines\": {"
+        }
+      ],
+      "searched": [],
+      "note": "已固定语言或构建工具链版本。"
+    },
+    "E4": {
+      "id": "E4",
+      "status": "fail",
+      "method": "script",
+      "confidence": "high",
+      "evidence": [],
+      "searched": [
+        ".devcontainer/",
+        "docker-compose.yml",
+        "compose.yml",
+        "Dockerfile",
+        "flake.nix"
+      ],
+      "note": "未发现 DevContainer、Docker Compose 或开发用 Dockerfile。"
+    },
+    "E5": {
+      "id": "E5",
+      "status": "na",
+      "method": "script",
+      "confidence": "high",
+      "evidence": [],
+      "searched": [
+        ".env.example",
+        ".env.sample",
+        ".env.template",
+        "config.example.*",
+        "application-example.*"
+      ],
+      "note": "未发现本地环境变量配置痕迹，暂记为不适用（若项目实际需要本地配置可改判）。"
+    },
+    "F1": {
+      "id": "F1",
+      "status": "fail",
+      "method": "script",
+      "confidence": "high",
+      "evidence": [],
+      "searched": [
+        ".agents/skills/",
+        "skills/*/SKILL.md",
+        ".claude/skills/",
+        ".claude/commands/",
+        ".codex/skills/",
+        ".gemini/skills/",
+        ".cursor/commands/",
+        ".github/prompts/"
+      ],
+      "note": "未发现可复用的智能体技能或命令目录。"
+    },
+    "F2": {
+      "id": "F2",
+      "status": "fail",
+      "method": "script",
+      "confidence": "high",
+      "evidence": [],
+      "searched": [
+        "**/AGENTS.md",
+        "**/CLAUDE.md",
+        ".cursor/rules/*.mdc",
+        ".github/instructions/*.instructions.md",
+        ".claude/rules/"
+      ],
+      "note": "未发现分目录说明或带匹配范围的规则文件。"
+    },
+    "F3": {
+      "id": "F3",
+      "status": "fail",
+      "method": "script",
+      "confidence": "high",
+      "evidence": [],
+      "searched": [
+        ".claude/settings.json(hooks)",
+        ".gemini/settings.json(hooks)",
+        ".cursor/hooks.json"
+      ],
+      "note": "未发现智能体工具钩子配置。"
+    },
+    "F4": {
+      "id": "F4",
+      "status": "fail",
+      "method": "script",
+      "confidence": "high",
+      "evidence": [],
+      "searched": [
+        ".mcp.json",
+        ".cursor/mcp.json",
+        ".vscode/mcp.json",
+        ".claude/mcp.json",
+        ".codex/config.toml(mcp_servers)",
+        ".gemini/settings.json(mcpServers)"
+      ],
+      "note": "未发现 MCP 或外部工具接入配置。"
+    },
+    "F5": {
+      "id": "F5",
+      "status": "pass",
+      "method": "script",
+      "confidence": "high",
+      "evidence": [
+        {
+          "path": ".github/ISSUE_TEMPLATE/bug_report.md",
+          "line": 1,
+          "quote": "---"
+        },
+        {
+          "path": ".github/ISSUE_TEMPLATE/config.yml",
+          "line": 1,
+          "quote": "blank_issues_enabled: false"
+        }
+      ],
+      "searched": [],
+      "note": "已提供规格目录或标准化任务模板。"
+    }
+  },
+  "tree": "zustand/\n├── .github/\n│   ├── DISCUSSION_TEMPLATE/\n│   │   └── bug-report.yml\n│   ├── ISSUE_TEMPLATE/\n│   │   ├── bug_report.md\n│   │   └── config.yml\n│   ├── workflows/\n│   │   ├── compressed-size.yml\n│   │   ├── docs.yml\n│   │   ├── preview-release.yml\n│   │   ├── publish.yml\n│   │   ├── test-multiple-builds.yml\n│   │   ├── test-multiple-versions.yml\n│   │   ├── test-old-typescript.yml\n│   │   └── test.yml\n│   ├── dependabot.yml\n│   ├── FUNDING.yml\n│   └── pull_request_template.md\n├── docs/\n│   ├── learn/\n│   │   ├── getting-started/\n│   │   ├── guides/\n│   │   └── index.md\n│   ├── reference/\n│   │   ├── apis/\n│   │   ├── hooks/\n│   │   ├── integrations/\n│   │   ├── middlewares/\n│   │   ├── migrations/\n│   │   ├── previous-versions/\n│   │   └── index.md\n│   ├── bear.jpg\n│   ├── favicon.ico\n│   └── index.md\n├── examples/\n│   ├── demo/\n│   │   ├── public/\n│   │   ├── src/\n│   │   ├── .gitignore\n│   │   ├── eslint.config.js\n│   │   ├── index.html\n│   │   ├── package.json\n│   │   └── vite.config.js\n│   └── starter/\n│       ├── src/\n│       ├── index.html\n│       ├── package.json\n│       ├── README.md\n│       ├── tsconfig.json\n│       └── vite.config.ts\n├── src/\n│   ├── middleware/\n│   │   ├── combine.ts\n│   │   ├── devtools.ts\n│   │   ├── immer.ts\n│   │   ├── persist.ts\n│   │   ├── redux.ts\n│   │   ├── ssrSafe.ts\n│   │   └── subscribeWithSelector.ts\n│   ├── react/\n│   │   └── shallow.ts\n│   ├── vanilla/\n│   │   └── shallow.ts\n│   ├── index.ts\n│   ├── middleware.ts\n│   ├── react.ts\n│   ├── shallow.ts\n│   ├── traditional.ts\n│   ├── types.d.ts\n│   └── vanilla.ts\n├── tests/\n│   ├── vanilla/\n│   │   ├── basic.test.ts\n│   │   ├── shallow.test.tsx\n│   │   └── subscribe.test.tsx\n│   ├── basic.test.tsx\n│   ├── devtools.test.tsx\n│   ├── immer.test.tsx\n│   ├── middlewareTypes.test.tsx\n│   ├── persistAsync.test.tsx\n│   ├── persistPromiseLike.test.ts\n│   ├── persistSync.test.tsx\n│   ├── setup.ts\n│   ├── shallow.test.tsx\n│   ├── ssr.test.tsx\n│   ├── subscribe.test.tsx\n│   ├── test-utils.ts\n│   └── types.test.tsx\n├── .gitignore\n├── .prettierignore\n├── CONTRIBUTING.md\n├── eslint.config.mjs\n├── FUNDING.json\n├── LICENSE\n├── package.json\n├── pnpm-lock.yaml\n├── pnpm-workspace.yaml\n├── README.md\n├── rollup.config.mjs\n├── tsconfig.json\n└── vitest.config.mts",
+  "excerpts": [
+    {
+      "path": "README.md",
+      "start": 1,
+      "end": 140,
+      "total_lines": 512,
+      "text": "1: <p align=\"center\">\n2:   <img src=\"./docs/bear.jpg\" />\n3: </p>\n4: \n5: [![Build Status](https://img.shields.io/github/actions/workflow/status/pmndrs/zustand/test.yml?branch=main&style=flat&colorA=000000&colorB=000000)](https://github.com/pmndrs/zustand/actions?query=workflow%3ATest)\n6: [![Build Size](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fdeno.bundlejs.com%2F%3Fq%3Dzustand&query=%24.size.uncompressedSize&style=flat&label=bundle%20size&colorA=000000&colorB=000000)](https://bundlejs.com/?q=zustand)\n7: [![Version](https://img.shields.io/npm/v/zustand?style=flat&colorA=000000&colorB=000000)](https://www.npmjs.com/package/zustand)\n8: [![Downloads](https://img.shields.io/npm/dt/zustand.svg?style=flat&colorA=000000&colorB=000000)](https://www.npmjs.com/package/zustand)\n9: [![Discord Shield](https://img.shields.io/discord/740090768164651008?style=flat&colorA=000000&colorB=000000&label=discord&logo=discord&logoColor=ffffff)](https://discord.gg/poimandres)\n10: \n11: <a href=\"https://dai-shi.github.io/zustand-banner-sponsorship/sponsors/\" target=\"_blank\" rel=\"noopener\">\n12:   <p align=\"center\">\n13:     <img src=\"https://dai-shi.github.io/zustand-banner-sponsorship/api/banner.png\" />\n14:   </p>\n15: </a>\n16: \n17: A small, fast and scalable bearbones state-management solution using simplified flux principles. Has a comfy API based on hooks, isn't boilerplatey or opinionated.\n18: \n19: Don't disregard it because it's cute. It has quite the claws, lots of time was spent dealing with common pitfalls, like the dreaded [zombie child problem](https://react-redux.js.org/api/hooks#stale-props-and-zombie-children), [react concurrency](https://github.com/bvaughn/rfcs/blob/useMutableSource/text/0000-use-mutable-source.md), and [context loss](https://github.com/facebook/react/issues/13332) between mixed renderers. It may be the one state-manager in the React space that gets all of these right.\n20: \n21: You can try a live [demo](https://zustand-demo.pmnd.rs/) and read the [docs](https://zustand.docs.pmnd.rs/).\n22: \n23: ```bash\n24: npm install zustand\n25: ```\n26: \n27: :warning: This readme is written for JavaScript users. If you are a TypeScript user, be sure to check out our [TypeScript Usage section](#typescript-usage).\n28: \n29: ## First create a store\n30: \n31: Your store is a hook! You can put anything in it: primitives, objects, functions. State has to be updated immutably and the `set` function [merges state](./docs/learn/guides/immutable-state-and-merging.md) to help it.\n32: \n33: ```jsx\n34: import { create } from 'zustand'\n35: \n36: const useBearStore = create((set) => ({\n37:   bears: 0,\n38:   increasePopulation: () => set((state) => ({ bears: state.bears + 1 })),\n39:   removeAllBears: () => set({ bears: 0 }),\n40: }))\n41: ```\n42: \n43: ## Then bind your components, and that's it!\n44: \n45: Use the hook anywhere, no providers are needed. Select your state and the component will re-render on changes.\n46: \n47: ```jsx\n48: function BearCounter() {\n49:   const bears = useBearStore((state) => state.bears)\n50:   return <h1>{bears} around here ...</h1>\n51: }\n52: \n53: function Controls() {\n54:   const increasePopulation = useBearStore((state) => state.increasePopulation)\n55:   return <button onClick={increasePopulation}>one up</button>\n56: }\n57: ```\n58: \n59: ### Why zustand over redux?\n60: \n61: - Simple and un-opinionated\n62: - Makes hooks the primary means of consuming state\n63: - Doesn't wrap your app in context providers\n64: - [Can inform components transiently (without causing render)](#transient-updates-for-often-occurring-state-changes)\n65: \n66: ### Why zustand over context?\n67: \n68: - Less boilerplate\n69: - Renders components only on changes\n70: - Centralized, action-based state management\n71: \n72: ---\n73: \n74: # Recipes\n75: \n76: ## Fetching everything\n77: \n78: You can, but bear in mind that it will cause the component to update on every state change!\n79: \n80: ```jsx\n81: const state = useBearStore()\n82: ```\n83: \n84: ## Selecting multiple state slices\n85: \n86: It detects changes with strict-equality (old === new) by default, this is efficient for atomic state picks.\n87: \n88: ```jsx\n89: const nuts = useBearStore((state) => state.nuts)\n90: const honey = useBearStore((state) => state.honey)\n91: ```\n92: \n93: If you want to construct a single object with multiple state-picks inside, similar to redux's mapStateToProps, you can use [useShallow](./docs/learn/guides/prevent-rerenders-with-use-shallow.md) to prevent unnecessary rerenders when the selector output does not change according to shallow equal.\n94: \n95: ```jsx\n96: import { create } from 'zustand'\n97: import { useShallow } from 'zustand/react/shallow'\n98: \n99: const useBearStore = create((set) => ({\n100:   nuts: 0,\n101:   honey: 0,\n102:   treats: {},\n103:   // ...\n104: }))\n105: \n106: // Object pick, re-renders the component when either state.nuts or state.honey change\n107: const { nuts, honey } = useBearStore(\n108:   useShallow((state) => ({ nuts: state.nuts, honey: state.honey })),\n109: )\n110: \n111: // Array pick, re-renders the component when either state.nuts or state.honey change\n112: const [nuts, honey] = useBearStore(\n113:   useShallow((state) => [state.nuts, state.honey]),\n114: )\n115: \n116: // Mapped picks, re-renders the component when state.treats changes in order, count or keys\n117: const treats = useBearStore(useShallow((state) => Object.keys(state.treats)))\n118: ```\n119: \n120: For more control over re-rendering, you may provide any custom equality function (this example requires the use of [`createWithEqualityFn`](./docs/reference/migrations/migrating-to-v5.md#using-custom-equality-functions-such-as-shallow)).\n121: \n122: ```jsx\n123: const treats = useBearStore(\n124:   (state) => state.treats,\n125:   (oldTreats, newTreats) => compare(oldTreats, newTreats),\n126: )\n127: ```\n128: \n129: ## Overwriting state\n130: \n131: The `set` function has a second argument, `false` by default. Instead of merging, it will replace the state model. Be careful not to wipe out parts you rely on, like actions.\n132: \n133: ```jsx\n134: const useFishStore = create((set) => ({\n135:   salmon: 1,\n136:   tuna: 2,\n137:   deleteEverything: () => set({}, true), // clears the entire store, actions included\n138:   deleteTuna: () => set(({ tuna, ...rest }) => rest, true),\n139: }))\n140: ```"
+    },
+    {
+      "path": "CONTRIBUTING.md",
+      "start": 1,
+      "end": 92,
+      "total_lines": 92,
+      "text": "1: # Contributing\n2: \n3: ## General Guideline\n4: \n5: ### Reporting Issues\n6: \n7: If you have found what you think is a bug, please [start a discussion](https://github.com/pmndrs/zustand/discussions/new?category=bug-report).\n8: \n9: For any usage questions, please [start a discussion](https://github.com/pmndrs/zustand/discussions/new?category=q-a).\n10: \n11: ### Suggesting New Features\n12: \n13: If you are here to suggest a feature, first [start a discussion](https://github.com/pmndrs/zustand/discussions/new?category=ideas) if it does not already exist. From there, we will discuss use-cases for the feature and then finally discuss how it could be implemented.\n14: \n15: ### Committing\n16: \n17: We are applying [conventional commit spec](https://www.conventionalcommits.org/en/v1.0.0/) here. In short, that means a commit has to be one of the following types:\n18: \n19: Your commit type must be one of the following:\n20: \n21: - **feat**: A new feature.\n22: - **fix**: A bug fix.\n23: - **refactor**: A code change that neither fixes a bug nor adds a feature.\n24: - **chore**: Changes to the build process, configuration, dependencies, CI/CD pipelines, or other auxiliary tools and libraries.\n25: - **docs**: Documentation-only changes.\n26: - **test**: Adding missing or correcting existing tests.\n27: \n28: If you are unfamiliar with the usage of conventional commits,\n29: the short version is to simply specify the type as a first word,\n30: and follow it with a colon and a space, then start your message\n31: from a lowercase letter, like this:\n32: \n33: ```\n34: feat: add a 'foo' type support\n35: ```\n36: \n37: You can also specify the scope of the commit in the parentheses after a type:\n38: \n39: ```\n40: fix(react): change the 'bar' parameter type\n41: ```\n42: \n43: ### Development\n44: \n45: If you would like to contribute by fixing an open issue or developing a new feature you can use this suggested workflow:\n46: \n47: #### General\n48: \n49: 1. Fork this repository.\n50: 2. Create a new feature branch based off the `main` branch.\n51: 3. Follow the [Core](#Core) and/or the [Documentation](#Documentation) guide below and come back to this once done.\n52: 4. Run `pnpm run fix:format` to format the code.\n53: 5. Git stage your required changes and commit (review the commit guidelines below).\n54: 6. Start or continue the relevant discussion, share your fork branch, and wait for maintainer guidance. We don't accept direct PRs, but a maintainer may open a PR from your fork branch for review.\n55: \n56: ##### Core\n57: \n58: 1. Run `pnpm install` to install dependencies.\n59: 2. Create failing tests for your fix or new feature in the [`tests`](./tests/) folder.\n60: 3. Implement your changes.\n61: 4. Run `pnpm run build` to build the library. _(Pro-tip: `pnpm run build-watch` runs the build in watch mode)_\n62: 5. Run the tests by running `pnpm run test` and ensure that they pass.\n63: 6. You can use `pnpm link` to sym-link this package and test it locally on your own project. Alternatively, you may use CodeSandbox CI's canary releases to test the changes in your own project. (requires a PR to be created first)\n64: 7. Follow step 4 and onwards from the [General](#General) guide above to bring it to the finish line.\n65: \n66: ### Pull Requests\n67: \n68: We don't accept direct pull requests from contributors. Please use a discussion to report bugs, ask questions, or propose features, and share a branch from your fork when a maintainer asks for code.\n69: \n70: If a maintainer opens a pull request from your fork branch, please try to keep it focused in scope and avoid including unrelated commits.\n71: \n72: When a pull request is opened from your fork branch, we'll try to get back to you as soon as possible. We may suggest some changes or request improvements, therefore, please check ✅ [\"Allow edits from maintainers\"](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/creating-a-pull-request-from-a-fork) on your PR.\n73: \n74: ## Zustand-specific Guideline\n75: \n76: ##### Documentation\n77: \n78: Our [docs](https://zustand.docs.pmnd.rs) are based on [`pmndrs/docs`](https://github.com/pmndrs/docs).\n79: \n80: 1. Separately, clone the `pmndrs/docs`. (you don't need to fork it).\n81: 2. Inside the `pmndrs/docs` directory:\n82:    1. Create a `.env` file in the root directory with the next environment variables: `MDX=docs/zustand/docs` and `HOME_REDIRECT=/getting-started/introduction`.\n83:    2. Run `npm install` to install dependencies.\n84:    3. Run `npm run dev` to start the dev server.\n85:    4. Navigate to [`http://localhost:3000`](http://localhost:3000) to view the documents.\n86: 3. Go Back to the forked repository:\n87:    1. Run `pnpm install` to install dependencies.\n88:    2. Navigate to the [`docs`](./docs/) folder and make necessary changes to the documents.\n89:    3. Add your changes to the documents and see them live reloaded in the browser. (if you don't see changes, try `control + c`, then run `npm run dev` in the cloned `pmndrs/docs` repository)\n90: 4. Follow step 4 and onwards from the [General](#General) guide above to bring it to the finish line.\n91: \n92: Thank you for contributing! :heart:"
+    },
+    {
+      "path": ".github/workflows/compressed-size.yml",
+      "start": 1,
+      "end": 27,
+      "total_lines": 27,
+      "text": "1: name: Compressed Size\n2: \n3: on:\n4:   pull_request:\n5:     types: [opened, synchronize]\n6: \n7: permissions:\n8:   contents: read\n9: \n10: jobs:\n11:   compressed_size:\n12:     runs-on: ubuntu-latest\n13:     permissions:\n14:       contents: read\n15:       pull-requests: write\n16:     steps:\n17:       - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2\n18:         with:\n19:           persist-credentials: false\n20:       - uses: pnpm/action-setup@0e279bb959325dab635dd2c09392533439d90093 # v6.0.8\n21:       - uses: actions/setup-node@48b55a011bda9f5d6aeb4c2d9c7362e8dae4041e # v6.4.0\n22:         with:\n23:           node-version: 'lts/*'\n24:           cache: 'pnpm'\n25:       - uses: preactjs/compressed-size-action@66325aad6443cb7cf89c4bfcd414aea2367cda94 # v2.9.1\n26:         with:\n27:           pattern: './dist/**/*.{js,mjs}'"
+    },
+    {
+      "path": ".github/workflows/docs.yml",
+      "start": 1,
+      "end": 43,
+      "total_lines": 43,
+      "text": "1: name: Build documentation and deploy to GitHub Pages\n2: \n3: on:\n4:   push:\n5:     branches: [main]\n6:   workflow_dispatch:\n7: \n8: permissions:\n9:   contents: read\n10: \n11: # Cancel previous run (see: https://docs.github.com/en/actions/using-workflows/workflow-syntax-for-github-actions#concurrency)\n12: concurrency:\n13:   group: ${{ github.workflow }}-${{ github.ref }}\n14:   cancel-in-progress: true\n15: \n16: jobs:\n17:   build:\n18:     uses: pmndrs/docs/.github/workflows/build.yml@v4\n19:     with:\n20:       mdx: 'docs'\n21:       libname: 'Zustand'\n22:       home_redirect: '/learn/getting-started/introduction'\n23:       icon: '/favicon.ico'\n24:       logo: '/bear.jpg'\n25:       github: 'https://github.com/pmndrs/zustand'\n26: \n27:   deploy:\n28:     needs: build\n29:     runs-on: ubuntu-latest\n30: \n31:     # Grant GITHUB_TOKEN the permissions required to make a Pages deployment\n32:     permissions:\n33:       pages: write # to deploy to Pages\n34:       id-token: write # to verify the deployment originates from an appropriate source\n35: \n36:     # Deploy to the github-pages environment\n37:     environment:\n38:       name: github-pages\n39:       url: ${{ steps.deployment.outputs.page_url }}\n40: \n41:     steps:\n42:       - id: deployment\n43:         uses: actions/deploy-pages@cd2ce8fcbc39b97be8ca5fce6e763baed58fa128 # v5.0.0"
+    },
+    {
+      "path": ".github/workflows/preview-release.yml",
+      "start": 1,
+      "end": 29,
+      "total_lines": 29,
+      "text": "1: name: Preview Release\n2: \n3: on:\n4:   push:\n5:     branches: [main]\n6:   pull_request:\n7:     types: [opened, synchronize]\n8: \n9: permissions:\n10:   contents: read\n11: \n12: jobs:\n13:   preview_release:\n14:     runs-on: ubuntu-latest\n15:     permissions:\n16:       contents: read\n17:       pull-requests: write\n18:     steps:\n19:       - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2\n20:         with:\n21:           persist-credentials: false\n22:       - uses: pnpm/action-setup@0e279bb959325dab635dd2c09392533439d90093 # v6.0.8\n23:       - uses: actions/setup-node@48b55a011bda9f5d6aeb4c2d9c7362e8dae4041e # v6.4.0\n24:         with:\n25:           node-version: 'lts/*'\n26:           cache: 'pnpm'\n27:       - run: pnpm install\n28:       - run: pnpm run build\n29:       - run: pnpm dlx pkg-pr-new publish './dist' --compact --template './examples/*'"
+    },
+    {
+      "path": "docs/learn/guides/tutorial-tic-tac-toe.md",
+      "start": 1,
+      "end": 80,
+      "total_lines": 1429,
+      "text": "1: ---\n2: title: 'Tutorial: Tic-Tac-Toe'\n3: description: Building a game\n4: nav: 3\n5: ---\n6: \n7: # Tutorial: Tic-Tac-Toe\n8: \n9: ## Building a game\n10: \n11: You will build a small tic-tac-toe game during this tutorial. This tutorial does assume existing\n12: React knowledge. The techniques you'll learn in the tutorial are fundamental to building any React\n13: app, and fully understanding it will give you a deep understanding of React and Zustand.\n14: \n15: > [!NOTE]\n16: > This tutorial is crafted for those who learn best through hands-on experience and want to swiftly\n17: > create something tangible. It draws inspiration from React's tic-tac-toe tutorial.\n18: \n19: The tutorial is divided into several sections:\n20: \n21: - Setup for the tutorial will give you a starting point to follow the tutorial.\n22: - Overview will teach you the fundamentals of React: components, props, and state.\n23: - Completing the game will teach you the most common techniques in React development.\n24: - Adding time travel will give you a deeper insight into the unique strengths of React.\n25: \n26: ### What are you building?\n27: \n28: In this tutorial, you'll build an interactive tic-tac-toe game with React and Zustand.\n29: \n30: You can see what it will look like when you're finished here:\n31: \n32: ```jsx\n33: import { create } from 'zustand'\n34: import { combine } from 'zustand/middleware'\n35: \n36: const useGameStore = create(\n37:   combine(\n38:     {\n39:       history: [Array(9).fill(null)],\n40:       currentMove: 0,\n41:     },\n42:     (set, get) => {\n43:       return {\n44:         setHistory: (nextHistory) => {\n45:           set((state) => ({\n46:             history:\n47:               typeof nextHistory === 'function'\n48:                 ? nextHistory(state.history)\n49:                 : nextHistory,\n50:           }))\n51:         },\n52:         setCurrentMove: (nextCurrentMove) => {\n53:           set((state) => ({\n54:             currentMove:\n55:               typeof nextCurrentMove === 'function'\n56:                 ? nextCurrentMove(state.currentMove)\n57:                 : nextCurrentMove,\n58:           }))\n59:         },\n60:       }\n61:     },\n62:   ),\n63: )\n64: \n65: function Square({ value, onSquareClick }) {\n66:   return (\n67:     <button\n68:       style={{\n69:         display: 'inline-flex',\n70:         alignItems: 'center',\n71:         justifyContent: 'center',\n72:         padding: 0,\n73:         backgroundColor: '#fff',\n74:         border: '1px solid #999',\n75:         outline: 0,\n76:         borderRadius: 0,\n77:         fontSize: '1rem',\n78:         fontWeight: 'bold',\n79:       }}\n80:       onClick={onSquareClick}"
+    },
+    {
+      "path": "docs/reference/middlewares/persist.md",
+      "start": 1,
+      "end": 80,
+      "total_lines": 1002,
+      "text": "1: ---\n2: title: persist\n3: description: How to persist a store\n4: nav: 28\n5: ---\n6: \n7: # persist\n8: \n9: `persist` middleware lets you persist a store's state across page reloads or application\n10: restarts.\n11: \n12: ```js\n13: const nextStateCreatorFn = persist(stateCreatorFn, persistOptions)\n14: ```\n15: \n16: - [Types](#types)\n17:   - [Signature](#signature)\n18:   - [Mutator](#mutator)\n19: - [Reference](#reference)\n20: - [Usage](#usage)\n21:   - [Persisting a state](#persisting-a-state)\n22:   - [Persisting a state partially](#persisting-a-state-partially)\n23:   - [Persisting a state with custom storage](#persisting-a-state-with-custom-storage)\n24:   - [Persisting a state through versioning and migrations](#persisting-a-state-through-versioning-and-migrations)\n25:   - [Persisting a state with nested objects](#persisting-a-state-with-nested-objects)\n26:   - [Persisting a state and hydrate it manually](#persisting-a-state-and-hydrate-it-manually)\n27: - [Troubleshooting](#troubleshooting)\n28: \n29: ## Types\n30: \n31: ### Signature\n32: \n33: ```ts\n34: persist<T, U = T>(stateCreatorFn: StateCreator<T, [], []>, persistOptions: PersistOptions<T, U>): StateCreator<T, [['zustand/persist', U]], []>\n35: ```\n36: \n37: ### Mutator\n38: \n39: ```ts\n40: ;['zustand/persist', U]\n41: ```\n42: \n43: ## Reference\n44: \n45: ### `persist(stateCreatorFn, persistOptions)`\n46: \n47: #### Parameters\n48: \n49: - `stateCreatorFn`: A function that takes `set` function, `get` function and `store` as arguments.\n50:   Usually, you will return an object with the methods you want to expose.\n51: - `persistOptions`: An object to define storage options.\n52:   - `name`: A unique name of the item for your store in the storage.\n53:   - **optional** `storage`: A `PersistStorage` object used to read and write the persisted state.\n54:     Defaults to `createJSONStorage(() => localStorage)`. The getter function passed to\n55:     `createJSONStorage` is evaluated lazily (only when the storage is first accessed), which\n56:     prevents errors in environments where storage APIs like `localStorage` are unavailable at\n57:     module evaluation time — for example, during server-side rendering (SSR).\n58:     > **Warning:** `createJSONStorage` relies on `JSON.parse` and `JSON.stringify` and does not\n59:     > perform any runtime validation. The value read from storage is cast directly to your state\n60:     > type without checking its shape, so corrupt, stale, or tampered data will not be caught at\n61:     > runtime. For production use, implement a custom `PersistStorage` that validates the\n62:     > deserialized value — for example with a schema validation library such as\n63:     > [Zod](https://zod.dev).\n64:   - **optional** `partialize`: A function to filter state fields before persisting it.\n65:   - **optional** `onRehydrateStorage`: A function or function returning a function that allows\n66:     custom logic before and after state rehydration.\n67:   - **optional** `version`: A version number for the persisted state. If the stored state version\n68:     doesn't match, it won't be used.\n69:   - **optional** `migrate`: A function to migrate persisted state if the version mismatch occurs.\n70:   - **optional** `merge`: A function for custom logic when merging persisted state with the current\n71:     state during rehydration. Defaults to a shallow merge.\n72:   - **optional** `skipHydration`: Defaults to `false`. If `true`, the middleware won't\n73:     automatically rehydrate the state on initialization. Use `rehydrate` function manually in this\n74:     case. This is useful for server-side rendering (SSR) applications.\n75: \n76: #### Returns\n77: \n78: `persist` returns a state creator function.\n79: \n80: ## Usage"
+    }
+  ],
+  "security_notices": []
+}
