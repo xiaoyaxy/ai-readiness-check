@@ -8,19 +8,19 @@
 
 ## 展示报告：5 个开源仓库横向体检
 
+- **在线演示（GitHub Pages 汇总页）**：https://xiaoyaxy.github.io/ai-readiness-check/
+- **案例说明（问题、架构、三大取舍与评测）**：[docs/case-study.md](docs/case-study.md)
+- **评测数据与真实 Bad Case**：[eval/results.md](eval/results.md) · [eval/badcases.md](eval/badcases.md)
+
 > 声明：以下报告仅评估各仓库在特定提交下对 AI 编程智能体的就绪程度，不代表对项目质量的评价。
 
-| 仓库 | 类型 | 提交（短） | 等级 | 总分 | A 说明 | B 验证 | C 门禁 | D 理解 | E 环境 | F 复用 | 报告 |
+| 仓库 | 类型 | 提交（短） | 等级 | 总分 | A 说明 | B 验证 | C 门禁 | D 理解 | E 环境 | F 复用 | 在线报告 |
 |---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---|
-| `modelcontextprotocol/python-sdk` | AI 原生 Python SDK | `77001c9` | **就绪** | **89** | 100 | 100 | 83 | 100 | 80 | 40 | [report.html](reports/modelcontextprotocol-python-sdk/report.html) |
-| `pmndrs/zustand` | 主流前端状态库 | `5d66d53` | 起步 | 54 | 20 | 67 | 58 | 92 | 75 | 20 | [report.html](reports/pmndrs-zustand/report.html) |
-| `pallets/flask` | 主流 Python 后端框架 | `49943b5` | 起步 | 49 | 0 | 75 | 50 | 80 | 88 | 20 | [report.html](reports/pallets-flask/report.html) |
-| `spring-projects/spring-petclinic` | 传统 Java 业务示例 | `6b2ad3e` | 起步 | 45 | 30 | 58 | 33 | 70 | 75 | 0 | [report.html](reports/spring-projects-spring-petclinic/report.html) |
-| `elunez/eladmin` | 国内后台管理系统 | `646c58c` | 未就绪 | 12 | 8 | 0 | 0 | 50 | 25 | 0 | [report.html](reports/elunez-eladmin/report.html) |
-
-- 汇总对比页：[reports/index.html](reports/index.html)
-- 设计取舍与评测案例说明：[docs/case-study.md](docs/case-study.md)
-- 评测数据与真实 Bad Case：[eval/results.md](eval/results.md) · [eval/badcases.md](eval/badcases.md)
+| `modelcontextprotocol/python-sdk` | AI 原生 Python SDK | `77001c9` | **就绪** | **89** | 100 | 100 | 83 | 100 | 80 | 40 | [查看报告](https://xiaoyaxy.github.io/ai-readiness-check/modelcontextprotocol-python-sdk/report.html) |
+| `pmndrs/zustand` | 主流前端状态库 | `5d66d53` | 起步 | 54 | 20 | 67 | 58 | 92 | 75 | 20 | [查看报告](https://xiaoyaxy.github.io/ai-readiness-check/pmndrs-zustand/report.html) |
+| `pallets/flask` | 主流 Python 后端框架 | `49943b5` | 起步 | 49 | 0 | 75 | 50 | 80 | 88 | 20 | [查看报告](https://xiaoyaxy.github.io/ai-readiness-check/pallets-flask/report.html) |
+| `spring-projects/spring-petclinic` | 传统 Java 业务示例 | `6b2ad3e` | 起步 | 45 | 30 | 58 | 33 | 70 | 75 | 0 | [查看报告](https://xiaoyaxy.github.io/ai-readiness-check/spring-projects-spring-petclinic/report.html) |
+| `elunez/eladmin` | 国内后台管理系统 | `646c58c` | 未就绪 | 12 | 8 | 0 | 0 | 50 | 25 | 0 | [查看报告](https://xiaoyaxy.github.io/ai-readiness-check/elunez-eladmin/report.html) |
 
 ---
 
